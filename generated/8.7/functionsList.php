@@ -909,7 +909,6 @@ return [
     'socket_addrinfo_bind',
     'socket_addrinfo_connect',
     'socket_addrinfo_lookup',
-    'socket_atmark',
     'socket_bind',
     'socket_connect',
     'socket_create',

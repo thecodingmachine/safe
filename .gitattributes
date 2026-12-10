@@ -3,6 +3,7 @@
 /.github export-ignore
 /.gitignore export-ignore
 /CONTRIBUTING.md export-ignore
+/composer.lock export-ignore
 /docker-compose.yml export-ignore
 /generator export-ignore
 /performance export-ignore

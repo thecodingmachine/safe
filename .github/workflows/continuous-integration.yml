@@ -46,6 +46,14 @@ jobs:
           repository: "php/doc-en"
           fetch-depth: 0
 
+      - name: "Check out php/doc-extensions"
+        uses: "actions/checkout@v6"
+        if: steps.cache-php-docs.outputs.cache-hit != 'true'
+        with:
+          path: "generator/docs/php/doc-extensions"
+          repository: "php/doc-extensions"
+          fetch-depth: 0
+
   generator_tests:
     name: "Generator Tests"
     runs-on: "ubuntu-24.04"

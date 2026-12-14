@@ -7,7 +7,7 @@ namespace Safe;
 final class VersionManager
 {
     /**
-     * @return array<string, array{doc-en: string, doc-base: string}>
+     * @return array<string, array{doc-en: string, doc-base: string, doc-extensions: string|null}>
      */
     public static function load(): array
     {
@@ -30,7 +30,9 @@ final class VersionManager
         foreach ($versions as $version => $commits) {
             if (!\is_string($version) || !\is_array($commits)
                 || !isset($commits['doc-en'], $commits['doc-base'])
+                || !\array_key_exists('doc-extensions', $commits)
                 || !\is_string($commits['doc-en']) || !\is_string($commits['doc-base'])
+                || !(null === $commits['doc-extensions'] || \is_string($commits['doc-extensions']))
             ) {
                 throw new \RuntimeException(\sprintf('Invalid version entry %s in %s', (string) $version, self::path()));
             }
@@ -38,6 +40,7 @@ final class VersionManager
             $normalizedVersions[$version] = [
                 'doc-en' => $commits['doc-en'],
                 'doc-base' => $commits['doc-base'],
+                'doc-extensions' => $commits['doc-extensions'],
             ];
         }
 
@@ -45,7 +48,7 @@ final class VersionManager
     }
 
     /**
-     * @param array<string, array{doc-en: string, doc-base: string}> $versions
+     * @param array<string, array{doc-en: string, doc-base: string, doc-extensions: string|null}> $versions
      */
     public static function save(array $versions): void
     {
@@ -61,7 +64,7 @@ final class VersionManager
     }
 
     /**
-     * @param array<string, array{doc-en: string, doc-base: string}> $versions
+     * @param array<string, array{doc-en: string, doc-base: string, doc-extensions: string|null}> $versions
      */
     public static function latestVersion(array $versions): string
     {

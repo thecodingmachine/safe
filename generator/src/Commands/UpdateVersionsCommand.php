@@ -28,6 +28,7 @@ final class UpdateVersionsCommand extends Command
         $repositories = [
             'doc-en' => PathHelper::docsDirectory().'/php/doc-en',
             'doc-base' => PathHelper::docsDirectory().'/php/doc-base',
+            'doc-extensions' => PathHelper::docsDirectory().'/php/doc-extensions',
         ];
 
         foreach ($repositories as $repository => $directory) {

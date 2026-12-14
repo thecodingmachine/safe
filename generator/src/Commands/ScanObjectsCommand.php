@@ -29,7 +29,7 @@ final class ScanObjectsCommand extends Command
     protected function initialize(InputInterface $input, OutputInterface $output): void
     {
         $this->io = new SymfonyStyle($input, $output);
-        $this->scanner = new Scanner(DocPage::referenceDir());
+        $this->scanner = new Scanner([DocPage::referenceDir()]);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

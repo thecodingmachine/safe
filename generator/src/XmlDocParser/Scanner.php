@@ -26,7 +26,10 @@ class Scanner
      */
     private ?array $ignoredModules = null;
 
-    public function __construct(private readonly string $path)
+    /**
+     * @param string[] $paths
+     */
+    public function __construct(private readonly array $paths)
     {
     }
 
@@ -35,10 +38,14 @@ class Scanner
      */
     public function getFunctionsPaths(): array
     {
-        $finder = new Finder();
-        $finder->in($this->path.'/*/functions/')->name('*.xml')->sortByName();
+        $functionPaths = [];
+        foreach ($this->paths as $path) {
+            $finder = new Finder();
+            $finder->in($path.'/*/functions/')->name('*.xml')->sortByName();
+            $functionPaths += iterator_to_array($finder);
+        }
 
-        return iterator_to_array($finder);
+        return $functionPaths;
     }
 
     /**
@@ -46,10 +53,14 @@ class Scanner
      */
     public function getMethodsPaths(): array
     {
-        $finder = new Finder();
-        $finder->in($this->path)->notPath('functions')->name('*.xml')->sortByName();
+        $methodPaths = [];
+        foreach ($this->paths as $path) {
+            $finder = new Finder();
+            $finder->in($path)->notPath('functions')->name('*.xml')->sortByName();
+            $methodPaths += iterator_to_array($finder);
+        }
 
-        return iterator_to_array($finder);
+        return $methodPaths;
     }
 
     /**

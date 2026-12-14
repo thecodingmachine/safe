@@ -20,6 +20,11 @@ class DocPage
         return PathHelper::docsDirectory().'/php/doc-en/reference';
     }
 
+    public static function extensionsReferenceDir(): string
+    {
+        return PathHelper::docsDirectory().'/php/doc-extensions/reference';
+    }
+
     // Ignore function if it was removed before PHP 8.1
     private function getIsDeprecated(string $file): bool
     {
@@ -123,6 +128,8 @@ class DocPage
             '/php/doc-base/entities/*.ent',
             '/php/doc-en/*.ent',
             '/php/doc-en/entities/*.ent',
+            '/php/doc-extensions/*.ent',
+            '/php/doc-extensions/entities/*.ent',
         ];
 
         foreach ($patterns as $pattern) {

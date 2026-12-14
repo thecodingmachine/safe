@@ -1,30 +1,37 @@
 {
     "8.1": {
         "doc-en": "9097ea48f608dbbbf795235a31af82b85bd94430",
-        "doc-base": "03bc5fa4060c36c8af4ef3d64b8e272929d6ac0a"
+        "doc-base": "03bc5fa4060c36c8af4ef3d64b8e272929d6ac0a",
+        "doc-extensions": null
     },
     "8.2": {
         "doc-en": "8f4e8cf3de08208e71eb0117f1c970c27e9120c9",
-        "doc-base": "26046559ed4cbe962cd86813516dfb143449b145"
+        "doc-base": "26046559ed4cbe962cd86813516dfb143449b145",
+        "doc-extensions": null
     },
     "8.3": {
         "doc-en": "4b00c7916e62f2599d06965251e206532c3368c9",
-        "doc-base": "59bc2bb7061a9803294c5b1e0190d45ce6577151"
+        "doc-base": "59bc2bb7061a9803294c5b1e0190d45ce6577151",
+        "doc-extensions": null
     },
     "8.4": {
         "doc-en": "d553fa36940639b0889ec4358fa3bbb92f123b69",
-        "doc-base": "dfcbb8664db0a8f2cc8184835702a4c60abd59d8"
+        "doc-base": "dfcbb8664db0a8f2cc8184835702a4c60abd59d8",
+        "doc-extensions": null
     },
     "8.5": {
         "doc-en": "ce397343296708654c8cdac774e23a9ee47ab27d",
-        "doc-base": "2f8a49e992af23ef26749d7c2cf12157669d7d31"
+        "doc-base": "2f8a49e992af23ef26749d7c2cf12157669d7d31",
+        "doc-extensions": null
     },
     "8.6": {
         "doc-en": "99a687b41b2d9578f5c6c6702a76d545feb8ecec",
-        "doc-base": "a99f4372a97499886afc5ddde0f75cdfdd138e4a"
+        "doc-base": "a99f4372a97499886afc5ddde0f75cdfdd138e4a",
+        "doc-extensions": null
     },
     "8.7": {
-        "doc-en": "6415100cdc598a1d094a7128b97699cc5bc73bdc",
-        "doc-base": "ff79f59808477c12215d2ba934cbfc4396094dfa"
+        "doc-en": "b4a394daf24c54de8f5be16e45bc54e5ed7bd9e4",
+        "doc-base": "ff79f59808477c12215d2ba934cbfc4396094dfa",
+        "doc-extensions": "ee9166267b0e0313b1ccddc97f50065f26f44136"
     }
 }

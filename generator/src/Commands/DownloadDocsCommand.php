@@ -42,6 +42,7 @@ final class DownloadDocsCommand extends Command
 
         $this->clone($output, 'php/doc-base');
         $this->clone($output, 'php/doc-en');
+        $this->clone($output, 'php/doc-extensions');
 
         return self::SUCCESS;
     }

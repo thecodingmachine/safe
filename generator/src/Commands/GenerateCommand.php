@@ -62,6 +62,7 @@ class GenerateCommand extends Command
         foreach ($versions as $version => $commits) {
             $commit = $commits['doc-en'];
             $docBaseCommit = $commits['doc-base'];
+            $docExtensionsCommit = $commits['doc-extensions'];
             $output->writeln('===============================================');
             $output->writeln('Generating safe wrappers for PHP ' . $version);
             $output->writeln('===============================================');
@@ -70,8 +71,15 @@ class GenerateCommand extends Command
             // functions that we need to generate safe wrappers for.
             $this->checkout(DocPage::referenceDir(), $commit);
             $this->checkout(PathHelper::docsDirectory() . '/php/doc-base', $docBaseCommit);
+            if ($docExtensionsCommit !== null) {
+                $this->checkout(DocPage::extensionsReferenceDir(), $docExtensionsCommit);
+            }
 
-            $scanner = new Scanner(DocPage::referenceDir());
+            $scannerPaths = [DocPage::referenceDir()];
+            if ($docExtensionsCommit !== null) {
+                $scannerPaths[] = DocPage::extensionsReferenceDir();
+            }
+            $scanner = new Scanner($scannerPaths);
             $res = $scanner->getMethods($scanner->getFunctionsPaths(), $pastFunctionNames, $output);
             $output->writeln(
                 'Functions have been ignored and must be dealt with manually: ' .
@@ -97,6 +105,9 @@ class GenerateCommand extends Command
         // of a `generate` run, we don't have docs stuck in the past
         $this->checkout(DocPage::referenceDir(), $allVersions[$latestVersion]['doc-en']);
         $this->checkout(PathHelper::docsDirectory() . '/php/doc-base', $allVersions[$latestVersion]['doc-base']);
+        if ($allVersions[$latestVersion]['doc-extensions'] !== null) {
+            $this->checkout(DocPage::extensionsReferenceDir(), $allVersions[$latestVersion]['doc-extensions']);
+        }
 
         foreach (\array_keys($modules) as $moduleName) {
             $fileCreator->deduplicateAndGenerateVersionSplitters($moduleName, FileCreator::getSafeRootDir() . "/generated/", \array_keys($versions));

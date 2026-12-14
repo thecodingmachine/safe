@@ -121,10 +121,9 @@ class MethodTest extends TestCase
         $this->assertEquals('', $method->getReturnDocBlock());
         $this->assertEquals('void', $method->getSignatureReturnType());
 
-        $docPage = new DocPage(DocPage::referenceDir() . '/sqlsrv/functions/sqlsrv-next-result.xml');
+        $docPage = new DocPage(DocPage::referenceDir() . '/mysqli/mysqli_stmt/fetch.xml');
         $xmlObject = $docPage->getMethodSynopsis();
         $method = new Method($xmlObject[0], $docPage->loadAndResolveFile(), $docPage->getModule(), new PhpStanFunctionMapReader(), ErrorType::FALSY);
-        // $this->assertEquals("@return bool|null Returns TRUE if the next result was successfully retrieved, FALSE if an error\n   occurred, and NULL if there are no more results to retrieve.\n", $method->getReturnDocBlock());
         $this->assertEquals("@return bool|null\n", $method->getReturnDocBlock());
         $this->assertEquals('?bool', $method->getSignatureReturnType());
     }

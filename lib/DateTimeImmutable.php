@@ -3,6 +3,7 @@
 namespace Safe;
 
 use Safe\Exceptions\DatetimeException;
+use Safe\Internal\ErrorCapture;
 
 /**
  * This class is used to implement a safe version of the DatetimeImmutable class.
@@ -55,7 +56,7 @@ class DateTimeImmutable extends \DateTimeImmutable
     {
         $datetime = \DateTimeImmutable::createFromFormat($format, $time, $timezone);
         if ($datetime === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($datetime);
     }
@@ -70,7 +71,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var string|false $result */
         $result = $this->innerDateTime->format($format);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return $result;
     }
@@ -86,7 +87,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateInterval|false $result */
         $result = $this->innerDateTime->diff($datetime2, $absolute);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return $result;
     }
@@ -99,10 +100,15 @@ class DateTimeImmutable extends \DateTimeImmutable
     #[\ReturnTypeWillChange]
     public function modify($modify): self
     {
-        /** @var \DateTimeImmutable|false $result */
-        $result = $this->innerDateTime->modify($modify);
+        $errorCapture = new ErrorCapture();
+        try {
+            /** @var \DateTimeImmutable|false $result */
+            $result = $this->innerDateTime->modify($modify);
+        } finally {
+            $errorCapture->release();
+        }
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError($errorCapture->lastError());
         }
         return self::createFromRegular($result); //we have to recreate a safe datetime because modify create a new instance of \DateTimeImmutable
     }
@@ -120,7 +126,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateTimeImmutable|false $result */
         $result = $this->innerDateTime->setDate($year, $month, $day);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($result); //we have to recreate a safe datetime because modify create a new instance of \DateTimeImmutable
     }
@@ -138,7 +144,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateTimeImmutable|false $result */
         $result = $this->innerDateTime->setISODate($year, $week, $day);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($result); //we have to recreate a safe datetime because modify create a new instance of \DateTimeImmutable
     }
@@ -157,7 +163,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateTimeImmutable|false $result */
         $result = $this->innerDateTime->setTime($hour, $minute, $second, $microseconds);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($result);
     }
@@ -173,7 +179,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateTimeImmutable|false $result */
         $result = $this->innerDateTime->setTimestamp($unixtimestamp);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($result);
     }
@@ -189,7 +195,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateTimeImmutable|false $result */
         $result = $this->innerDateTime->setTimezone($timezone);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($result);
     }
@@ -205,7 +211,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var \DateTimeImmutable|false $result */
         $result = $this->innerDateTime->sub($interval);
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($result);
     }
@@ -218,7 +224,7 @@ class DateTimeImmutable extends \DateTimeImmutable
         /** @var int|false $result */
         $result = $this->innerDateTime->getOffset();
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return $result;
     }

@@ -20,6 +20,7 @@ use Safe\Exceptions\PcreException;
 use Safe\Exceptions\SimplexmlException;
 use Safe\Exceptions\FilesystemException;
 use Safe\Exceptions\HashException;
+use Safe\Internal\ErrorCapture;
 
 use const PREG_NO_ERROR;
 
@@ -56,10 +57,14 @@ function json_decode(string $json, ?bool $associative = null, int $depth = 512, 
  */
 function apcu_fetch($key)
 {
-    error_clear_last();
-    $result = \apcu_fetch($key, $success);
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \apcu_fetch($key, $success);
+    } finally {
+        $errorCapture->release();
+    }
     if ($success === false) {
-        throw ApcuException::createFromPhpError();
+        throw ApcuException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -206,10 +211,14 @@ function openssl_encrypt(string $data, string $method, string $key, int $options
  */
 function socket_write(\Socket $socket, string $buffer, int $length = 0): int
 {
-    error_clear_last();
-    $result = $length === 0 ? \socket_write($socket, $buffer) : \socket_write($socket, $buffer, $length);
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = $length === 0 ? \socket_write($socket, $buffer) : \socket_write($socket, $buffer, $length);
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -230,10 +239,14 @@ function socket_write(\Socket $socket, string $buffer, int $length = 0): int
  */
 function simplexml_import_dom(\DOMNode $node, string $class_name = \SimpleXMLElement::class): \SimpleXMLElement
 {
-    error_clear_last();
-    $result = \simplexml_import_dom($node, $class_name);
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \simplexml_import_dom($node, $class_name);
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === null) {
-        throw SimplexmlException::createFromPhpError();
+        throw SimplexmlException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -258,10 +271,14 @@ function simplexml_import_dom(\DOMNode $node, string $class_name = \SimpleXMLEle
  */
 function simplexml_load_file(string $filename, string $class_name = \SimpleXMLElement::class, int $options = 0, string $namespace_or_prefix = "", bool $is_prefix = false): \SimpleXMLElement
 {
-    error_clear_last();
-    $result = \simplexml_load_file($filename, $class_name, $options, $namespace_or_prefix, $is_prefix);
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \simplexml_load_file($filename, $class_name, $options, $namespace_or_prefix, $is_prefix);
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === false) {
-        throw SimplexmlException::createFromPhpError();
+        throw SimplexmlException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -287,10 +304,14 @@ function simplexml_load_file(string $filename, string $class_name = \SimpleXMLEl
  */
 function simplexml_load_string(string $data, string $class_name = \SimpleXMLElement::class, int $options = 0, string $namespace_or_prefix = "", bool $is_prefix = false): \SimpleXMLElement
 {
-    error_clear_last();
-    $result = \simplexml_load_string($data, $class_name, $options, $namespace_or_prefix, $is_prefix);
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \simplexml_load_string($data, $class_name, $options, $namespace_or_prefix, $is_prefix);
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === false) {
-        throw SimplexmlException::createFromPhpError();
+        throw SimplexmlException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -307,10 +328,14 @@ function simplexml_load_string(string $data, string $class_name = \SimpleXMLElem
  */
 function sys_getloadavg(): array
 {
-    error_clear_last();
-    $result = \sys_getloadavg();
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \sys_getloadavg();
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -326,10 +351,14 @@ function sys_getloadavg(): array
  */
 function posix_getpgid(int $process_id): int
 {
-    error_clear_last();
-    $result = \posix_getpgid($process_id);
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \posix_getpgid($process_id);
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === false) {
-        throw PosixException::createFromPhpError();
+        throw PosixException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -361,11 +390,14 @@ function posix_getpgid(int $process_id): int
  */
 function fputcsv($stream, array $fields, string $separator = ",", string $enclosure = "\"", string $escape = "\\", string $eol = "\n"): int
 {
-    error_clear_last();
-    $result = \fputcsv($stream, $fields, $separator, $enclosure, $escape, $eol);
-
+    $errorCapture = new ErrorCapture();
+    try {
+        $result = \fputcsv($stream, $fields, $separator, $enclosure, $escape, $eol);
+    } finally {
+        $errorCapture->release();
+    }
     if ($result === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($errorCapture->lastError());
     }
     return $result;
 }
@@ -397,10 +429,14 @@ function fputcsv($stream, array $fields, string $separator = ",", string $enclos
  */
 function fgetcsv($stream, ?int $length = null, string $separator = ",", string $enclosure = "\"", string $escape = "\\"): array|false
 {
-    error_clear_last();
-    $safeResult = \fgetcsv($stream, $length, $separator, $enclosure, $escape);
+    $errorCapture = new ErrorCapture();
+    try {
+        $safeResult = \fgetcsv($stream, $length, $separator, $enclosure, $escape);
+    } finally {
+        $errorCapture->release();
+    }
     if ($safeResult === false && \feof($stream) === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($errorCapture->lastError());
     }
     return $safeResult;
 }
@@ -426,11 +462,14 @@ function fgetcsv($stream, ?int $length = null, string $separator = ",", string $
  */
 function passthru(string $command, ?int &$result_code = null): void
 {
-    error_clear_last();
-
-    $safeResult = \passthru($command, $result_code);
+    $errorCapture = new ErrorCapture();
+    try {
+        $safeResult = \passthru($command, $result_code);
+    } finally {
+        $errorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($errorCapture->lastError());
     }
 }
 
@@ -454,10 +493,14 @@ function passthru(string $command, ?int &$result_code = null): void
  */
 function hash_file(string $algo, string $filename, bool $binary = false, array $options = []): string
 {
-    error_clear_last();
-    $safeResult = \hash_file($algo, $filename, $binary, $options);
+    $errorCapture = new ErrorCapture();
+    try {
+        $safeResult = \hash_file($algo, $filename, $binary, $options);
+    } finally {
+        $errorCapture->release();
+    }
     if ($safeResult === false) {
-        throw HashException::createFromPhpError();
+        throw HashException::createFromPhpError($errorCapture->lastError());
     }
     return $safeResult;
 }
@@ -487,10 +530,14 @@ function hash_file(string $algo, string $filename, bool $binary = false, array $
  */
 function hash_hmac_file(string $algo, string $filename, string $key, bool $binary = false): string
 {
-    error_clear_last();
-    $safeResult = \hash_hmac_file($algo, $filename, $key, $binary);
+    $errorCapture = new ErrorCapture();
+    try {
+        $safeResult = \hash_hmac_file($algo, $filename, $key, $binary);
+    } finally {
+        $errorCapture->release();
+    }
     if ($safeResult === false) {
-        throw HashException::createFromPhpError();
+        throw HashException::createFromPhpError($errorCapture->lastError());
     }
     return $safeResult;
 }
@@ -509,10 +556,14 @@ function hash_hmac_file(string $algo, string $filename, string $key, bool $binar
  */
 function ftp_raw(\FTP\Connection $ftp, string $command): array
 {
-    error_clear_last();
-    $safeResult = \ftp_raw($ftp, $command);
+    $errorCapture = new ErrorCapture();
+    try {
+        $safeResult = \ftp_raw($ftp, $command);
+    } finally {
+        $errorCapture->release();
+    }
     if ($safeResult === null) {
-        throw FtpException::createFromPhpError();
+        throw FtpException::createFromPhpError($errorCapture->lastError());
     }
     return $safeResult;
 }

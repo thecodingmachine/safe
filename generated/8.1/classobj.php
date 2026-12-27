@@ -13,9 +13,13 @@ use Safe\Exceptions\ClassobjException;
  */
 function class_alias(string $class, string $alias, bool $autoload = true): void
 {
-    error_clear_last();
-    $safeResult = \class_alias($class, $alias, $autoload);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \class_alias($class, $alias, $autoload);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ClassobjException::createFromPhpError();
+        throw ClassobjException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

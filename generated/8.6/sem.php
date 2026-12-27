@@ -13,10 +13,14 @@ use Safe\Exceptions\SemException;
  */
 function msg_get_queue(int $key, int $permissions = 0666): \SysvMessageQueue
 {
-    error_clear_last();
-    $safeResult = \msg_get_queue($key, $permissions);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_get_queue($key, $permissions);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -29,10 +33,14 @@ function msg_get_queue(int $key, int $permissions = 0666): \SysvMessageQueue
  */
 function msg_queue_exists(int $key): void
 {
-    error_clear_last();
-    $safeResult = \msg_queue_exists($key);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_queue_exists($key);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -51,10 +59,14 @@ function msg_queue_exists(int $key): void
  */
 function msg_receive(\SysvMessageQueue $queue, int $desired_message_type, ?int &$received_message_type, int $max_message_size, &$message, bool $unserialize = true, int $flags = 0, ?int &$error_code = null): void
 {
-    error_clear_last();
-    $safeResult = \msg_receive($queue, $desired_message_type, $received_message_type, $max_message_size, $message, $unserialize, $flags, $error_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_receive($queue, $desired_message_type, $received_message_type, $max_message_size, $message, $unserialize, $flags, $error_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -66,10 +78,14 @@ function msg_receive(\SysvMessageQueue $queue, int $desired_message_type, ?int &
  */
 function msg_remove_queue(\SysvMessageQueue $queue): void
 {
-    error_clear_last();
-    $safeResult = \msg_remove_queue($queue);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_remove_queue($queue);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -86,10 +102,14 @@ function msg_remove_queue(\SysvMessageQueue $queue): void
  */
 function msg_send(\SysvMessageQueue $queue, int $message_type, $message, bool $serialize = true, bool $blocking = true, ?int &$error_code = null): void
 {
-    error_clear_last();
-    $safeResult = \msg_send($queue, $message_type, $message, $serialize, $blocking, $error_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_send($queue, $message_type, $message, $serialize, $blocking, $error_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -102,10 +122,14 @@ function msg_send(\SysvMessageQueue $queue, int $message_type, $message, bool $s
  */
 function msg_set_queue(\SysvMessageQueue $queue, array $data): void
 {
-    error_clear_last();
-    $safeResult = \msg_set_queue($queue, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_set_queue($queue, $data);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -118,10 +142,14 @@ function msg_set_queue(\SysvMessageQueue $queue, array $data): void
  */
 function msg_stat_queue(\SysvMessageQueue $queue): array
 {
-    error_clear_last();
-    $safeResult = \msg_stat_queue($queue);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \msg_stat_queue($queue);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -135,10 +163,14 @@ function msg_stat_queue(\SysvMessageQueue $queue): array
  */
 function sem_acquire(\SysvSemaphore $semaphore, bool $non_blocking = false): void
 {
-    error_clear_last();
-    $safeResult = \sem_acquire($semaphore, $non_blocking);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sem_acquire($semaphore, $non_blocking);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -154,10 +186,14 @@ function sem_acquire(\SysvSemaphore $semaphore, bool $non_blocking = false): voi
  */
 function sem_get(int $key, int $max_acquire = 1, int $permissions = 0666, bool $auto_release = true): \SysvSemaphore
 {
-    error_clear_last();
-    $safeResult = \sem_get($key, $max_acquire, $permissions, $auto_release);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sem_get($key, $max_acquire, $permissions, $auto_release);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -170,10 +206,14 @@ function sem_get(int $key, int $max_acquire = 1, int $permissions = 0666, bool $
  */
 function sem_release(\SysvSemaphore $semaphore): void
 {
-    error_clear_last();
-    $safeResult = \sem_release($semaphore);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sem_release($semaphore);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -185,10 +225,14 @@ function sem_release(\SysvSemaphore $semaphore): void
  */
 function sem_remove(\SysvSemaphore $semaphore): void
 {
-    error_clear_last();
-    $safeResult = \sem_remove($semaphore);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sem_remove($semaphore);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -203,16 +247,20 @@ function sem_remove(\SysvSemaphore $semaphore): void
  */
 function shm_attach(int $key, ?int $size = null, int $permissions = 0666): \SysvSharedMemory
 {
-    error_clear_last();
-    if ($permissions !== 0666) {
-        $safeResult = \shm_attach($key, $size, $permissions);
-    } elseif ($size !== null) {
-        $safeResult = \shm_attach($key, $size);
-    } else {
-        $safeResult = \shm_attach($key);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($permissions !== 0666) {
+            $safeResult = \shm_attach($key, $size, $permissions);
+        } elseif ($size !== null) {
+            $safeResult = \shm_attach($key, $size);
+        } else {
+            $safeResult = \shm_attach($key);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -240,10 +288,14 @@ function shm_detach(\SysvSharedMemory $shm): bool
  */
 function shm_put_var(\SysvSharedMemory $shm, int $key, $value): void
 {
-    error_clear_last();
-    $safeResult = \shm_put_var($shm, $key, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shm_put_var($shm, $key, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -256,10 +308,14 @@ function shm_put_var(\SysvSharedMemory $shm, int $key, $value): void
  */
 function shm_remove_var(\SysvSharedMemory $shm, int $key): void
 {
-    error_clear_last();
-    $safeResult = \shm_remove_var($shm, $key);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shm_remove_var($shm, $key);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -271,9 +327,13 @@ function shm_remove_var(\SysvSharedMemory $shm, int $key): void
  */
 function shm_remove(\SysvSharedMemory $shm): void
 {
-    error_clear_last();
-    $safeResult = \shm_remove($shm);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shm_remove($shm);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SemException::createFromPhpError();
+        throw SemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

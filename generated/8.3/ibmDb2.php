@@ -13,14 +13,18 @@ use Safe\Exceptions\IbmDb2Exception;
  */
 function db2_autocommit($connection, $value = null)
 {
-    error_clear_last();
-    if ($value !== null) {
-        $safeResult = \db2_autocommit($connection, $value);
-    } else {
-        $safeResult = \db2_autocommit($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($value !== null) {
+            $safeResult = \db2_autocommit($connection, $value);
+        } else {
+            $safeResult = \db2_autocommit($connection);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -39,10 +43,14 @@ function db2_autocommit($connection, $value = null)
  */
 function db2_bind_param($stmt, int $parameter_number, string $variable_name, int $parameter_type = DB2_PARAM_IN, int $data_type = 0, int $precision = -1, int $scale = 0): void
 {
-    error_clear_last();
-    $safeResult = \db2_bind_param($stmt, $parameter_number, $variable_name, $parameter_type, $data_type, $precision, $scale);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_bind_param($stmt, $parameter_number, $variable_name, $parameter_type, $data_type, $precision, $scale);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -55,10 +63,14 @@ function db2_bind_param($stmt, int $parameter_number, string $variable_name, int
  */
 function db2_client_info($connection): \stdClass
 {
-    error_clear_last();
-    $safeResult = \db2_client_info($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_client_info($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -71,10 +83,14 @@ function db2_client_info($connection): \stdClass
  */
 function db2_close($connection): void
 {
-    error_clear_last();
-    $safeResult = \db2_close($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_close($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -86,10 +102,14 @@ function db2_close($connection): void
  */
 function db2_commit($connection): void
 {
-    error_clear_last();
-    $safeResult = \db2_commit($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_commit($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -102,10 +122,14 @@ function db2_commit($connection): void
  */
 function db2_execute($stmt, array $parameters = []): void
 {
-    error_clear_last();
-    $safeResult = \db2_execute($stmt, $parameters);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_execute($stmt, $parameters);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -117,10 +141,14 @@ function db2_execute($stmt, array $parameters = []): void
  */
 function db2_free_result($stmt): void
 {
-    error_clear_last();
-    $safeResult = \db2_free_result($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_free_result($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -132,10 +160,14 @@ function db2_free_result($stmt): void
  */
 function db2_free_stmt($stmt): void
 {
-    error_clear_last();
-    $safeResult = \db2_free_stmt($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_free_stmt($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -149,10 +181,14 @@ function db2_free_stmt($stmt): void
  */
 function db2_get_option($resource, string $option): string
 {
-    error_clear_last();
-    $safeResult = \db2_get_option($resource, $option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_get_option($resource, $option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -166,10 +202,14 @@ function db2_get_option($resource, string $option): string
  */
 function db2_num_rows($stmt): int
 {
-    error_clear_last();
-    $safeResult = \db2_num_rows($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_num_rows($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -182,10 +222,14 @@ function db2_num_rows($stmt): int
  */
 function db2_pclose($connection): void
 {
-    error_clear_last();
-    $safeResult = \db2_pclose($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_pclose($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -197,10 +241,14 @@ function db2_pclose($connection): void
  */
 function db2_rollback($connection): void
 {
-    error_clear_last();
-    $safeResult = \db2_rollback($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_rollback($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -213,10 +261,14 @@ function db2_rollback($connection): void
  */
 function db2_server_info($connection): \stdClass
 {
-    error_clear_last();
-    $safeResult = \db2_server_info($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_server_info($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -231,9 +283,13 @@ function db2_server_info($connection): \stdClass
  */
 function db2_set_option($resource, array $options, int $type): void
 {
-    error_clear_last();
-    $safeResult = \db2_set_option($resource, $options, $type);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \db2_set_option($resource, $options, $type);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw IbmDb2Exception::createFromPhpError();
+        throw IbmDb2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }

@@ -10,6 +10,8 @@ use Safe\XmlDocParser\ErrorType;
 
 class WritePhpFunction
 {
+    private const MODULES_WITH_OWN_ERROR_API = ['Curl', 'Json', 'Openssl', 'Pcre'];
+
     public function __construct(private Method $method)
     {
     }
@@ -52,13 +54,18 @@ class WritePhpFunction
         }
         $moduleName = $this->method->getModuleName();
 
+        $capturesPhpError = $this->capturesPhpError();
+        $indent = $capturesPhpError ? '        ' : '    ';
+
         $phpFunction .= "function {$this->method->getFunctionName()}({$this->displayParamsWithType($this->method->getParams())}){$returnType}
 {
-    error_clear_last();
 ";
+        $phpFunction .= $capturesPhpError
+            ? "    \$safeErrorCapture = new \\Safe\\Internal\\ErrorCapture();\n    try {\n"
+            : "    error_clear_last();\n";
 
         if (!$this->method->isOverloaded()) {
-            $phpFunction .= '    $safeResult = '.$this->printFunctionCall($this->method);
+            $phpFunction .= $indent.'$safeResult = '.$this->printFunctionCall($this->method);
         } else {
             $method = $this->method;
             $inElse = false;
@@ -67,7 +74,7 @@ class WritePhpFunction
                 if ($inElse) {
                     $phpFunction .= ' else';
                 } else {
-                    $phpFunction .= '    ';
+                    $phpFunction .= $indent;
                 }
                 if ($lastParameter->isVariadic()) {
                     $defaultValueToString = '[]';
@@ -76,8 +83,8 @@ class WritePhpFunction
                     $defaultValueToString = $this->defaultValueToString($defaultValue);
                 }
                 $phpFunction .= 'if ($'.$lastParameter->getParameterName().' !== '.$defaultValueToString.') {'."\n";
-                $phpFunction .= '        $safeResult = '.$this->printFunctionCall($method)."\n";
-                $phpFunction .= '    }';
+                $phpFunction .= $indent.'    $safeResult = '.$this->printFunctionCall($method)."\n";
+                $phpFunction .= $indent.'}';
                 $inElse = true;
                 $method = $method->cloneAndRemoveAParameter();
                 if (!$method->isOverloaded()) {
@@ -85,8 +92,12 @@ class WritePhpFunction
                 }
             } while (true);
             $phpFunction .= ' else {'."\n";
-            $phpFunction .= '        $safeResult = '.$this->printFunctionCall($method)."\n";
-            $phpFunction .= '    }';
+            $phpFunction .= $indent.'    $safeResult = '.$this->printFunctionCall($method)."\n";
+            $phpFunction .= $indent.'}';
+        }
+
+        if ($capturesPhpError) {
+            $phpFunction .= "\n    } finally {\n        \$safeErrorCapture->release();\n    }";
         }
 
         $phpFunction .= $this->generateExceptionCode($moduleName, $this->method).$returnStatement. '}
@@ -109,25 +120,46 @@ class WritePhpFunction
             return "\n";
         }
 
-        // Special case for CURL: we need the first argument of the method if this is a resource.
-        if ($moduleName === 'Curl') {
-            $params = $method->getParams();
-            if (\count($params) > 0 && in_array($params[0]->getParameterType(), ['\CurlHandle', '\CurlMultiHandle', '\CurlShareHandle'])) {
-                $name = $params[0]->getParameterName();
-                return "
+        $curlHandle = $this->curlHandleParameterName();
+        if ($curlHandle !== null) {
+            return "
     if (\$safeResult === $errorValue) {
-        throw CurlException::createFromPhpError(\$$name);
+        throw CurlException::createFromPhpError(\$$curlHandle);
     }
 ";
-            }
         }
 
         $exceptionName = FileCreator::toExceptionName($moduleName);
+        $errorArgument = $this->capturesPhpError() ? '$safeErrorCapture->lastError()' : '';
         return "
     if (\$safeResult === $errorValue) {
-        throw {$exceptionName}::createFromPhpError();
+        throw {$exceptionName}::createFromPhpError($errorArgument);
     }
 ";
+    }
+
+    /**
+     * Whether the thrown exception is built from the PHP error raised by the native call,
+     * as opposed to an error API of the extension itself (curl_error(), json_last_error(), …).
+     */
+    private function capturesPhpError(): bool
+    {
+        if ($this->method->getErrorType() === ErrorType::UNKNOWN) {
+            return false;
+        }
+        return !in_array($this->method->getModuleName(), self::MODULES_WITH_OWN_ERROR_API, true);
+    }
+
+    private function curlHandleParameterName(): ?string
+    {
+        if ($this->method->getModuleName() !== 'Curl') {
+            return null;
+        }
+        $params = $this->method->getParams();
+        if (\count($params) > 0 && in_array($params[0]->getParameterType(), ['\CurlHandle', '\CurlMultiHandle', '\CurlShareHandle'])) {
+            return $params[0]->getParameterName();
+        }
+        return null;
     }
 
     /**

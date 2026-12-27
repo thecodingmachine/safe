@@ -12,14 +12,18 @@ use Safe\Exceptions\CalendarException;
  */
 function unixtojd(?int $timestamp = null): int
 {
-    error_clear_last();
-    if ($timestamp !== null) {
-        $safeResult = \unixtojd($timestamp);
-    } else {
-        $safeResult = \unixtojd();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($timestamp !== null) {
+            $safeResult = \unixtojd($timestamp);
+        } else {
+            $safeResult = \unixtojd();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CalendarException::createFromPhpError();
+        throw CalendarException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

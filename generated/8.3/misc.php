@@ -13,10 +13,14 @@ use Safe\Exceptions\MiscException;
  */
 function define(string $constant_name, $value, bool $case_insensitive = false): void
 {
-    error_clear_last();
-    $safeResult = \define($constant_name, $value, $case_insensitive);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \define($constant_name, $value, $case_insensitive);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -30,10 +34,14 @@ function define(string $constant_name, $value, bool $case_insensitive = false): 
  */
 function highlight_file(string $filename, bool $return = false)
 {
-    error_clear_last();
-    $safeResult = \highlight_file($filename, $return);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \highlight_file($filename, $return);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -48,10 +56,14 @@ function highlight_file(string $filename, bool $return = false)
  */
 function highlight_string(string $string, bool $return = false)
 {
-    error_clear_last();
-    $safeResult = \highlight_string($string, $return);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \highlight_string($string, $return);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -65,10 +77,14 @@ function highlight_string(string $string, bool $return = false)
  */
 function hrtime(bool $as_number = false)
 {
-    error_clear_last();
-    $safeResult = \hrtime($as_number);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \hrtime($as_number);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -102,10 +118,14 @@ function pack(string $format, ...$values): string
  */
 function sapi_windows_cp_conv($in_codepage, $out_codepage, string $subject): string
 {
-    error_clear_last();
-    $safeResult = \sapi_windows_cp_conv($in_codepage, $out_codepage, $subject);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sapi_windows_cp_conv($in_codepage, $out_codepage, $subject);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === null) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -118,10 +138,14 @@ function sapi_windows_cp_conv($in_codepage, $out_codepage, string $subject): str
  */
 function sapi_windows_cp_set(int $codepage): void
 {
-    error_clear_last();
-    $safeResult = \sapi_windows_cp_set($codepage);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sapi_windows_cp_set($codepage);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -134,10 +158,14 @@ function sapi_windows_cp_set(int $codepage): void
  */
 function sapi_windows_generate_ctrl_event(int $event, int $pid = 0): void
 {
-    error_clear_last();
-    $safeResult = \sapi_windows_generate_ctrl_event($event, $pid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sapi_windows_generate_ctrl_event($event, $pid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -150,10 +178,14 @@ function sapi_windows_generate_ctrl_event(int $event, int $pid = 0): void
  */
 function sapi_windows_set_ctrl_handler(?callable $handler, bool $add = true): void
 {
-    error_clear_last();
-    $safeResult = \sapi_windows_set_ctrl_handler($handler, $add);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sapi_windows_set_ctrl_handler($handler, $add);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -166,14 +198,18 @@ function sapi_windows_set_ctrl_handler(?callable $handler, bool $add = true): vo
  */
 function sapi_windows_vt100_support($stream, ?bool $enable = null): void
 {
-    error_clear_last();
-    if ($enable !== null) {
-        $safeResult = \sapi_windows_vt100_support($stream, $enable);
-    } else {
-        $safeResult = \sapi_windows_vt100_support($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($enable !== null) {
+            $safeResult = \sapi_windows_vt100_support($stream, $enable);
+        } else {
+            $safeResult = \sapi_windows_vt100_support($stream);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -200,10 +236,14 @@ function sleep(int $seconds)
  */
 function time_nanosleep(int $seconds, int $nanoseconds)
 {
-    error_clear_last();
-    $safeResult = \time_nanosleep($seconds, $nanoseconds);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \time_nanosleep($seconds, $nanoseconds);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -216,10 +256,14 @@ function time_nanosleep(int $seconds, int $nanoseconds)
  */
 function time_sleep_until(float $timestamp): void
 {
-    error_clear_last();
-    $safeResult = \time_sleep_until($timestamp);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \time_sleep_until($timestamp);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -234,10 +278,14 @@ function time_sleep_until(float $timestamp): void
  */
 function unpack(string $format, string $string, int $offset = 0): array
 {
-    error_clear_last();
-    $safeResult = \unpack($format, $string, $offset);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \unpack($format, $string, $offset);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MiscException::createFromPhpError();
+        throw MiscException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

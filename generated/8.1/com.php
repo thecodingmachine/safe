@@ -11,10 +11,14 @@ use Safe\Exceptions\ComException;
  */
 function com_create_guid(): string
 {
-    error_clear_last();
-    $safeResult = \com_create_guid();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \com_create_guid();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ComException::createFromPhpError();
+        throw ComException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -29,14 +33,18 @@ function com_create_guid(): string
  */
 function com_event_sink(object $variant, object $sink_object, $sink_interface = null): void
 {
-    error_clear_last();
-    if ($sink_interface !== null) {
-        $safeResult = \com_event_sink($variant, $sink_object, $sink_interface);
-    } else {
-        $safeResult = \com_event_sink($variant, $sink_object);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($sink_interface !== null) {
+            $safeResult = \com_event_sink($variant, $sink_object, $sink_interface);
+        } else {
+            $safeResult = \com_event_sink($variant, $sink_object);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ComException::createFromPhpError();
+        throw ComException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -49,10 +57,14 @@ function com_event_sink(object $variant, object $sink_object, $sink_interface = 
  */
 function com_load_typelib(string $typelib, bool $case_insensitive = true): void
 {
-    error_clear_last();
-    $safeResult = \com_load_typelib($typelib, $case_insensitive);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \com_load_typelib($typelib, $case_insensitive);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ComException::createFromPhpError();
+        throw ComException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -66,16 +78,20 @@ function com_load_typelib(string $typelib, bool $case_insensitive = true): void
  */
 function com_print_typeinfo(object $variant, ?string $dispatch_interface = null, bool $display_sink = false): void
 {
-    error_clear_last();
-    if ($display_sink !== false) {
-        $safeResult = \com_print_typeinfo($variant, $dispatch_interface, $display_sink);
-    } elseif ($dispatch_interface !== null) {
-        $safeResult = \com_print_typeinfo($variant, $dispatch_interface);
-    } else {
-        $safeResult = \com_print_typeinfo($variant);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($display_sink !== false) {
+            $safeResult = \com_print_typeinfo($variant, $dispatch_interface, $display_sink);
+        } elseif ($dispatch_interface !== null) {
+            $safeResult = \com_print_typeinfo($variant, $dispatch_interface);
+        } else {
+            $safeResult = \com_print_typeinfo($variant);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ComException::createFromPhpError();
+        throw ComException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -88,10 +104,14 @@ function com_print_typeinfo(object $variant, ?string $dispatch_interface = null,
  */
 function variant_date_to_timestamp(object $variant): int
 {
-    error_clear_last();
-    $safeResult = \variant_date_to_timestamp($variant);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \variant_date_to_timestamp($variant);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === null) {
-        throw ComException::createFromPhpError();
+        throw ComException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -106,10 +126,14 @@ function variant_date_to_timestamp(object $variant): int
  */
 function variant_round($value, int $decimals)
 {
-    error_clear_last();
-    $safeResult = \variant_round($value, $decimals);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \variant_round($value, $decimals);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === null) {
-        throw ComException::createFromPhpError();
+        throw ComException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

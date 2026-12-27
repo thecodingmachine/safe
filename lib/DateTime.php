@@ -6,6 +6,7 @@ use DateInterval;
 use DateTimeInterface;
 use DateTimeZone;
 use Safe\Exceptions\DatetimeException;
+use Safe\Internal\ErrorCapture;
 
 /** this class implements a safe version of the Datetime class */
 class DateTime extends \DateTime
@@ -26,7 +27,7 @@ class DateTime extends \DateTime
     {
         $datetime = \DateTime::createFromFormat($format, $time, $timezone);
         if ($datetime === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return self::createFromRegular($datetime);
     }
@@ -44,7 +45,7 @@ class DateTime extends \DateTime
         /** @var \DateInterval|false $result */
         $result = parent::diff($datetime2, $absolute); // @phpstan-ignore-line
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError([]);
         }
         return $result;
     }
@@ -57,12 +58,17 @@ class DateTime extends \DateTime
     #[\ReturnTypeWillChange]
     public function modify($modify): self
     {
-        // in PHP <8.3 this returns false, 8.3 onwards throw an exception,
-        // phpstan is can't seem to comprehend both at once?
-        /** @var DateTime|false $result */
-        $result = parent::modify($modify); // @phpstan-ignore-line
+        $errorCapture = new ErrorCapture();
+        try {
+            // in PHP <8.3 this returns false, 8.3 onwards throw an exception,
+            // phpstan is can't seem to comprehend both at once?
+            /** @var DateTime|false $result */
+            $result = parent::modify($modify); // @phpstan-ignore-line
+        } finally {
+            $errorCapture->release();
+        }
         if ($result === false) {
-            throw DatetimeException::createFromPhpError();
+            throw DatetimeException::createFromPhpError($errorCapture->lastError());
         }
         return $result;
     }

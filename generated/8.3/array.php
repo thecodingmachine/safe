@@ -76,14 +76,18 @@ function array_replace(array $array, array ...$replacements): array
  */
 function array_walk_recursive(&$array, callable $callback, $arg = null): void
 {
-    error_clear_last();
-    if ($arg !== null) {
-        $safeResult = \array_walk_recursive($array, $callback, $arg);
-    } else {
-        $safeResult = \array_walk_recursive($array, $callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($arg !== null) {
+            $safeResult = \array_walk_recursive($array, $callback, $arg);
+        } else {
+            $safeResult = \array_walk_recursive($array, $callback);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 

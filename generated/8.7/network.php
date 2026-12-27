@@ -28,10 +28,14 @@ function closelog(): bool
  */
 function dns_get_record(string $hostname, int $type = DNS_ANY, ?array &$authoritative_name_servers = null, ?array &$additional_records = null, bool $raw = false): array
 {
-    error_clear_last();
-    $safeResult = \dns_get_record($hostname, $type, $authoritative_name_servers, $additional_records, $raw);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \dns_get_record($hostname, $type, $authoritative_name_servers, $additional_records, $raw);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -49,14 +53,18 @@ function dns_get_record(string $hostname, int $type = DNS_ANY, ?array &$authorit
  */
 function fsockopen(string $hostname, int $port = -1, ?int &$error_code = null, ?string &$error_message = null, ?float $timeout = null)
 {
-    error_clear_last();
-    if ($timeout !== null) {
-        $safeResult = \fsockopen($hostname, $port, $error_code, $error_message, $timeout);
-    } else {
-        $safeResult = \fsockopen($hostname, $port, $error_code, $error_message);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($timeout !== null) {
+            $safeResult = \fsockopen($hostname, $port, $error_code, $error_message, $timeout);
+        } else {
+            $safeResult = \fsockopen($hostname, $port, $error_code, $error_message);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -69,10 +77,14 @@ function fsockopen(string $hostname, int $port = -1, ?int &$error_code = null, ?
  */
 function gethostname(): string
 {
-    error_clear_last();
-    $safeResult = \gethostname();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gethostname();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -86,10 +98,14 @@ function gethostname(): string
  */
 function getprotobyname(string $protocol): int
 {
-    error_clear_last();
-    $safeResult = \getprotobyname($protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getprotobyname($protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -103,10 +119,14 @@ function getprotobyname(string $protocol): int
  */
 function getprotobynumber(int $protocol): string
 {
-    error_clear_last();
-    $safeResult = \getprotobynumber($protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getprotobynumber($protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -121,10 +141,14 @@ function getprotobynumber(int $protocol): string
  */
 function getservbyport(int $port, string $protocol): string
 {
-    error_clear_last();
-    $safeResult = \getservbyport($port, $protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getservbyport($port, $protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -151,10 +175,14 @@ function header_register_callback(callable $callback): bool
  */
 function inet_ntop(string $ip): string
 {
-    error_clear_last();
-    $safeResult = \inet_ntop($ip);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \inet_ntop($ip);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -168,10 +196,14 @@ function inet_ntop(string $ip): string
  */
 function inet_pton(string $ip): string
 {
-    error_clear_last();
-    $safeResult = \inet_pton($ip);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \inet_pton($ip);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -197,10 +229,14 @@ function long2ip(int $ip)
  */
 function net_get_interfaces(): array
 {
-    error_clear_last();
-    $safeResult = \net_get_interfaces();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \net_get_interfaces();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -233,14 +269,18 @@ function openlog(string $prefix, int $flags, int $facility): bool
  */
 function pfsockopen(string $hostname, int $port = -1, ?int &$error_code = null, ?string &$error_message = null, ?float $timeout = null)
 {
-    error_clear_last();
-    if ($timeout !== null) {
-        $safeResult = \pfsockopen($hostname, $port, $error_code, $error_message, $timeout);
-    } else {
-        $safeResult = \pfsockopen($hostname, $port, $error_code, $error_message);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($timeout !== null) {
+            $safeResult = \pfsockopen($hostname, $port, $error_code, $error_message, $timeout);
+        } else {
+            $safeResult = \pfsockopen($hostname, $port, $error_code, $error_message);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw NetworkException::createFromPhpError();
+        throw NetworkException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

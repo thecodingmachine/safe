@@ -11,10 +11,14 @@ use Safe\Exceptions\ShmopException;
  */
 function shmop_delete(\Shmop $shmop): void
 {
-    error_clear_last();
-    $safeResult = \shmop_delete($shmop);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shmop_delete($shmop);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ShmopException::createFromPhpError();
+        throw ShmopException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 

@@ -13,10 +13,14 @@ use Safe\Exceptions\GettextException;
  */
 function bindtextdomain(string $domain, string $directory): string
 {
-    error_clear_last();
-    $safeResult = \bindtextdomain($domain, $directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \bindtextdomain($domain, $directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GettextException::createFromPhpError();
+        throw GettextException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

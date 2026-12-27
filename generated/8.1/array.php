@@ -13,10 +13,14 @@ use Safe\Exceptions\ArrayException;
  */
 function array_combine(array $keys, array $values): array
 {
-    error_clear_last();
-    $safeResult = \array_combine($keys, $values);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \array_combine($keys, $values);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -30,10 +34,14 @@ function array_combine(array $keys, array $values): array
  */
 function array_flip(array $array): array
 {
-    error_clear_last();
-    $safeResult = \array_flip($array);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \array_flip($array);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === null) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -48,14 +56,18 @@ function array_flip(array $array): array
  */
 function array_replace_recursive(array $array, array ...$replacements): array
 {
-    error_clear_last();
-    if ($replacements !== []) {
-        $safeResult = \array_replace_recursive($array, ...$replacements);
-    } else {
-        $safeResult = \array_replace_recursive($array);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($replacements !== []) {
+            $safeResult = \array_replace_recursive($array, ...$replacements);
+        } else {
+            $safeResult = \array_replace_recursive($array);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === null) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -70,14 +82,18 @@ function array_replace_recursive(array $array, array ...$replacements): array
  */
 function array_replace(array $array, array ...$replacements): array
 {
-    error_clear_last();
-    if ($replacements !== []) {
-        $safeResult = \array_replace($array, ...$replacements);
-    } else {
-        $safeResult = \array_replace($array);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($replacements !== []) {
+            $safeResult = \array_replace($array, ...$replacements);
+        } else {
+            $safeResult = \array_replace($array);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === null) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -92,14 +108,18 @@ function array_replace(array $array, array ...$replacements): array
  */
 function array_walk_recursive(&$array, callable $callback, $arg = null): void
 {
-    error_clear_last();
-    if ($arg !== null) {
-        $safeResult = \array_walk_recursive($array, $callback, $arg);
-    } else {
-        $safeResult = \array_walk_recursive($array, $callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($arg !== null) {
+            $safeResult = \array_walk_recursive($array, $callback, $arg);
+        } else {
+            $safeResult = \array_walk_recursive($array, $callback);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -111,9 +131,13 @@ function array_walk_recursive(&$array, callable $callback, $arg = null): void
  */
 function shuffle(array &$array): void
 {
-    error_clear_last();
-    $safeResult = \shuffle($array);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shuffle($array);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

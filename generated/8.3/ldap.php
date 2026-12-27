@@ -12,10 +12,14 @@ use Safe\Exceptions\LdapException;
  */
 function ldap_8859_to_t61(string $value): string
 {
-    error_clear_last();
-    $safeResult = \ldap_8859_to_t61($value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_8859_to_t61($value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -31,14 +35,18 @@ function ldap_8859_to_t61(string $value): string
  */
 function ldap_add(\LDAP\Connection $ldap, string $dn, array $entry, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_add($ldap, $dn, $entry, $controls);
-    } else {
-        $safeResult = \ldap_add($ldap, $dn, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_add($ldap, $dn, $entry, $controls);
+        } else {
+            $safeResult = \ldap_add($ldap, $dn, $entry);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -52,16 +60,20 @@ function ldap_add(\LDAP\Connection $ldap, string $dn, array $entry, ?array $cont
  */
 function ldap_bind(\LDAP\Connection $ldap, ?string $dn = null, ?string $password = null): void
 {
-    error_clear_last();
-    if ($password !== null) {
-        $safeResult = \ldap_bind($ldap, $dn, $password);
-    } elseif ($dn !== null) {
-        $safeResult = \ldap_bind($ldap, $dn);
-    } else {
-        $safeResult = \ldap_bind($ldap);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($password !== null) {
+            $safeResult = \ldap_bind($ldap, $dn, $password);
+        } elseif ($dn !== null) {
+            $safeResult = \ldap_bind($ldap, $dn);
+        } else {
+            $safeResult = \ldap_bind($ldap);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -78,14 +90,18 @@ function ldap_bind(\LDAP\Connection $ldap, ?string $dn = null, ?string $password
  */
 function ldap_compare(\LDAP\Connection $ldap, string $dn, string $attribute, string $value, ?array $controls = null): bool
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_compare($ldap, $dn, $attribute, $value, $controls);
-    } else {
-        $safeResult = \ldap_compare($ldap, $dn, $attribute, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_compare($ldap, $dn, $attribute, $value, $controls);
+        } else {
+            $safeResult = \ldap_compare($ldap, $dn, $attribute, $value);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === -1) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -101,10 +117,14 @@ function ldap_compare(\LDAP\Connection $ldap, string $dn, string $attribute, str
  */
 function ldap_control_paged_result_response($link, $result, ?string &$cookie = null, ?int &$estimated = null): void
 {
-    error_clear_last();
-    $safeResult = \ldap_control_paged_result_response($link, $result, $cookie, $estimated);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_control_paged_result_response($link, $result, $cookie, $estimated);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -119,10 +139,14 @@ function ldap_control_paged_result_response($link, $result, ?string &$cookie = n
  */
 function ldap_control_paged_result($link, int $pagesize, bool $iscritical = false, string $cookie = ""): void
 {
-    error_clear_last();
-    $safeResult = \ldap_control_paged_result($link, $pagesize, $iscritical, $cookie);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_control_paged_result($link, $pagesize, $iscritical, $cookie);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -136,10 +160,14 @@ function ldap_control_paged_result($link, int $pagesize, bool $iscritical = fals
  */
 function ldap_count_entries(\LDAP\Connection $ldap, \LDAP\Result $result): int
 {
-    error_clear_last();
-    $safeResult = \ldap_count_entries($ldap, $result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_count_entries($ldap, $result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -154,14 +182,18 @@ function ldap_count_entries(\LDAP\Connection $ldap, \LDAP\Result $result): int
  */
 function ldap_delete(\LDAP\Connection $ldap, string $dn, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_delete($ldap, $dn, $controls);
-    } else {
-        $safeResult = \ldap_delete($ldap, $dn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_delete($ldap, $dn, $controls);
+        } else {
+            $safeResult = \ldap_delete($ldap, $dn);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -174,10 +206,14 @@ function ldap_delete(\LDAP\Connection $ldap, string $dn, ?array $controls = null
  */
 function ldap_dn2ufn(string $dn): string
 {
-    error_clear_last();
-    $safeResult = \ldap_dn2ufn($dn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_dn2ufn($dn);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -195,10 +231,14 @@ function ldap_dn2ufn(string $dn): string
  */
 function ldap_exop_passwd(\LDAP\Connection $ldap, string $user = "", string $old_password = "", string $new_password = "", ?array &$controls = null)
 {
-    error_clear_last();
-    $safeResult = \ldap_exop_passwd($ldap, $user, $old_password, $new_password, $controls);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_exop_passwd($ldap, $user, $old_password, $new_password, $controls);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -212,10 +252,14 @@ function ldap_exop_passwd(\LDAP\Connection $ldap, string $user = "", string $old
  */
 function ldap_exop_whoami(\LDAP\Connection $ldap)
 {
-    error_clear_last();
-    $safeResult = \ldap_exop_whoami($ldap);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_exop_whoami($ldap);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -234,20 +278,24 @@ function ldap_exop_whoami(\LDAP\Connection $ldap)
  */
 function ldap_exop(\LDAP\Connection $ldap, string $request_oid, ?string $request_data = null, ?array $controls = null, ?string &$response_data = null, ?string &$response_oid = null)
 {
-    error_clear_last();
-    if ($response_oid !== null) {
-        $safeResult = \ldap_exop($ldap, $request_oid, $request_data, $controls, $response_data, $response_oid);
-    } elseif ($response_data !== null) {
-        $safeResult = \ldap_exop($ldap, $request_oid, $request_data, $controls, $response_data);
-    } elseif ($controls !== null) {
-        $safeResult = \ldap_exop($ldap, $request_oid, $request_data, $controls);
-    } elseif ($request_data !== null) {
-        $safeResult = \ldap_exop($ldap, $request_oid, $request_data);
-    } else {
-        $safeResult = \ldap_exop($ldap, $request_oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($response_oid !== null) {
+            $safeResult = \ldap_exop($ldap, $request_oid, $request_data, $controls, $response_data, $response_oid);
+        } elseif ($response_data !== null) {
+            $safeResult = \ldap_exop($ldap, $request_oid, $request_data, $controls, $response_data);
+        } elseif ($controls !== null) {
+            $safeResult = \ldap_exop($ldap, $request_oid, $request_data, $controls);
+        } elseif ($request_data !== null) {
+            $safeResult = \ldap_exop($ldap, $request_oid, $request_data);
+        } else {
+            $safeResult = \ldap_exop($ldap, $request_oid);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -262,10 +310,14 @@ function ldap_exop(\LDAP\Connection $ldap, string $request_oid, ?string $request
  */
 function ldap_explode_dn(string $dn, int $with_attrib): array
 {
-    error_clear_last();
-    $safeResult = \ldap_explode_dn($dn, $with_attrib);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_explode_dn($dn, $with_attrib);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -280,10 +332,14 @@ function ldap_explode_dn(string $dn, int $with_attrib): array
  */
 function ldap_first_attribute(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry): string
 {
-    error_clear_last();
-    $safeResult = \ldap_first_attribute($ldap, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_first_attribute($ldap, $entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -298,10 +354,14 @@ function ldap_first_attribute(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry):
  */
 function ldap_first_entry(\LDAP\Connection $ldap, \LDAP\Result $result): \LDAP\ResultEntry
 {
-    error_clear_last();
-    $safeResult = \ldap_first_entry($ldap, $result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_first_entry($ldap, $result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -314,10 +374,14 @@ function ldap_first_entry(\LDAP\Connection $ldap, \LDAP\Result $result): \LDAP\R
  */
 function ldap_free_result(\LDAP\Result $result): void
 {
-    error_clear_last();
-    $safeResult = \ldap_free_result($result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_free_result($result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -345,10 +409,14 @@ function ldap_get_attributes(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry): 
  */
 function ldap_get_dn(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry): string
 {
-    error_clear_last();
-    $safeResult = \ldap_get_dn($ldap, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_get_dn($ldap, $entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -363,10 +431,14 @@ function ldap_get_dn(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry): string
  */
 function ldap_get_entries(\LDAP\Connection $ldap, \LDAP\Result $result): array
 {
-    error_clear_last();
-    $safeResult = \ldap_get_entries($ldap, $result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_get_entries($ldap, $result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -381,10 +453,14 @@ function ldap_get_entries(\LDAP\Connection $ldap, \LDAP\Result $result): array
  */
 function ldap_get_option(\LDAP\Connection $ldap, int $option, &$value = null): void
 {
-    error_clear_last();
-    $safeResult = \ldap_get_option($ldap, $option, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_get_option($ldap, $option, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -399,10 +475,14 @@ function ldap_get_option(\LDAP\Connection $ldap, int $option, &$value = null): v
  */
 function ldap_get_values_len(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry, string $attribute): array
 {
-    error_clear_last();
-    $safeResult = \ldap_get_values_len($ldap, $entry, $attribute);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_get_values_len($ldap, $entry, $attribute);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -418,10 +498,14 @@ function ldap_get_values_len(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry, s
  */
 function ldap_get_values(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry, string $attribute): array
 {
-    error_clear_last();
-    $safeResult = \ldap_get_values($ldap, $entry, $attribute);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_get_values($ldap, $entry, $attribute);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -443,14 +527,18 @@ function ldap_get_values(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry, strin
  */
 function ldap_list($ldap, string $base, string $filter, array $attributes = [], int $attributes_only = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, ?array $controls = null)
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_list($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref, $controls);
-    } else {
-        $safeResult = \ldap_list($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_list($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref, $controls);
+        } else {
+            $safeResult = \ldap_list($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -466,14 +554,18 @@ function ldap_list($ldap, string $base, string $filter, array $attributes = [], 
  */
 function ldap_mod_add(\LDAP\Connection $ldap, string $dn, array $entry, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_mod_add($ldap, $dn, $entry, $controls);
-    } else {
-        $safeResult = \ldap_mod_add($ldap, $dn, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_mod_add($ldap, $dn, $entry, $controls);
+        } else {
+            $safeResult = \ldap_mod_add($ldap, $dn, $entry);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -488,14 +580,18 @@ function ldap_mod_add(\LDAP\Connection $ldap, string $dn, array $entry, ?array $
  */
 function ldap_mod_del(\LDAP\Connection $ldap, string $dn, array $entry, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_mod_del($ldap, $dn, $entry, $controls);
-    } else {
-        $safeResult = \ldap_mod_del($ldap, $dn, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_mod_del($ldap, $dn, $entry, $controls);
+        } else {
+            $safeResult = \ldap_mod_del($ldap, $dn, $entry);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -510,14 +606,18 @@ function ldap_mod_del(\LDAP\Connection $ldap, string $dn, array $entry, ?array $
  */
 function ldap_mod_replace(\LDAP\Connection $ldap, string $dn, array $entry, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_mod_replace($ldap, $dn, $entry, $controls);
-    } else {
-        $safeResult = \ldap_mod_replace($ldap, $dn, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_mod_replace($ldap, $dn, $entry, $controls);
+        } else {
+            $safeResult = \ldap_mod_replace($ldap, $dn, $entry);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -532,14 +632,18 @@ function ldap_mod_replace(\LDAP\Connection $ldap, string $dn, array $entry, ?arr
  */
 function ldap_modify_batch(\LDAP\Connection $ldap, string $dn, array $modifications_info, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_modify_batch($ldap, $dn, $modifications_info, $controls);
-    } else {
-        $safeResult = \ldap_modify_batch($ldap, $dn, $modifications_info);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_modify_batch($ldap, $dn, $modifications_info, $controls);
+        } else {
+            $safeResult = \ldap_modify_batch($ldap, $dn, $modifications_info);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -553,10 +657,14 @@ function ldap_modify_batch(\LDAP\Connection $ldap, string $dn, array $modificati
  */
 function ldap_next_attribute(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry): string
 {
-    error_clear_last();
-    $safeResult = \ldap_next_attribute($ldap, $entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_next_attribute($ldap, $entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -572,10 +680,14 @@ function ldap_next_attribute(\LDAP\Connection $ldap, \LDAP\ResultEntry $entry): 
  */
 function ldap_parse_exop(\LDAP\Connection $ldap, \LDAP\Result $result, ?string &$response_data = null, ?string &$response_oid = null): void
 {
-    error_clear_last();
-    $safeResult = \ldap_parse_exop($ldap, $result, $response_data, $response_oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_parse_exop($ldap, $result, $response_data, $response_oid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -593,10 +705,14 @@ function ldap_parse_exop(\LDAP\Connection $ldap, \LDAP\Result $result, ?string &
  */
 function ldap_parse_result(\LDAP\Connection $ldap, \LDAP\Result $result, ?int &$error_code, ?string &$matched_dn = null, ?string &$error_message = null, ?array &$referrals = null, ?array &$controls = null): void
 {
-    error_clear_last();
-    $safeResult = \ldap_parse_result($ldap, $result, $error_code, $matched_dn, $error_message, $referrals, $controls);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_parse_result($ldap, $result, $error_code, $matched_dn, $error_message, $referrals, $controls);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -617,14 +733,18 @@ function ldap_parse_result(\LDAP\Connection $ldap, \LDAP\Result $result, ?int &$
  */
 function ldap_read($ldap, string $base, string $filter, array $attributes = [], int $attributes_only = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, ?array $controls = null)
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_read($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref, $controls);
-    } else {
-        $safeResult = \ldap_read($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_read($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref, $controls);
+        } else {
+            $safeResult = \ldap_read($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -642,14 +762,18 @@ function ldap_read($ldap, string $base, string $filter, array $attributes = [], 
  */
 function ldap_rename(\LDAP\Connection $ldap, string $dn, string $new_rdn, string $new_parent, bool $delete_old_rdn, ?array $controls = null): void
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_rename($ldap, $dn, $new_rdn, $new_parent, $delete_old_rdn, $controls);
-    } else {
-        $safeResult = \ldap_rename($ldap, $dn, $new_rdn, $new_parent, $delete_old_rdn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_rename($ldap, $dn, $new_rdn, $new_parent, $delete_old_rdn, $controls);
+        } else {
+            $safeResult = \ldap_rename($ldap, $dn, $new_rdn, $new_parent, $delete_old_rdn);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -668,26 +792,30 @@ function ldap_rename(\LDAP\Connection $ldap, string $dn, string $new_rdn, string
  */
 function ldap_sasl_bind(\LDAP\Connection $ldap, ?string $dn = null, ?string $password = null, ?string $mech = null, ?string $realm = null, ?string $authc_id = null, ?string $authz_id = null, ?string $props = null): void
 {
-    error_clear_last();
-    if ($props !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm, $authc_id, $authz_id, $props);
-    } elseif ($authz_id !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm, $authc_id, $authz_id);
-    } elseif ($authc_id !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm, $authc_id);
-    } elseif ($realm !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm);
-    } elseif ($mech !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech);
-    } elseif ($password !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn, $password);
-    } elseif ($dn !== null) {
-        $safeResult = \ldap_sasl_bind($ldap, $dn);
-    } else {
-        $safeResult = \ldap_sasl_bind($ldap);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($props !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm, $authc_id, $authz_id, $props);
+        } elseif ($authz_id !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm, $authc_id, $authz_id);
+        } elseif ($authc_id !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm, $authc_id);
+        } elseif ($realm !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech, $realm);
+        } elseif ($mech !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn, $password, $mech);
+        } elseif ($password !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn, $password);
+        } elseif ($dn !== null) {
+            $safeResult = \ldap_sasl_bind($ldap, $dn);
+        } else {
+            $safeResult = \ldap_sasl_bind($ldap);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -708,14 +836,18 @@ function ldap_sasl_bind(\LDAP\Connection $ldap, ?string $dn = null, ?string $pas
  */
 function ldap_search($ldap, string $base, string $filter, array $attributes = [], int $attributes_only = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, ?array $controls = null)
 {
-    error_clear_last();
-    if ($controls !== null) {
-        $safeResult = \ldap_search($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref, $controls);
-    } else {
-        $safeResult = \ldap_search($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($controls !== null) {
+            $safeResult = \ldap_search($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref, $controls);
+        } else {
+            $safeResult = \ldap_search($ldap, $base, $filter, $attributes, $attributes_only, $sizelimit, $timelimit, $deref);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -730,10 +862,14 @@ function ldap_search($ldap, string $base, string $filter, array $attributes = []
  */
 function ldap_set_option($ldap, int $option, $value): void
 {
-    error_clear_last();
-    $safeResult = \ldap_set_option($ldap, $option, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_set_option($ldap, $option, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -745,9 +881,13 @@ function ldap_set_option($ldap, int $option, $value): void
  */
 function ldap_unbind(\LDAP\Connection $ldap): void
 {
-    error_clear_last();
-    $safeResult = \ldap_unbind($ldap);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ldap_unbind($ldap);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LdapException::createFromPhpError();
+        throw LdapException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

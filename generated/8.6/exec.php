@@ -14,10 +14,14 @@ use Safe\Exceptions\ExecException;
  */
 function exec(string $command, ?array &$output = null, ?int &$result_code = null): string
 {
-    error_clear_last();
-    $safeResult = \exec($command, $output, $result_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \exec($command, $output, $result_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -43,10 +47,14 @@ function proc_close($process): int
  */
 function proc_nice(int $priority): void
 {
-    error_clear_last();
-    $safeResult = \proc_nice($priority);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \proc_nice($priority);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -64,18 +72,22 @@ function proc_nice(int $priority): void
  */
 function proc_open(string $command, array $descriptor_spec, ?array &$pipes, ?string $cwd = null, ?array $env_vars = null, ?array $options = null)
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \proc_open($command, $descriptor_spec, $pipes, $cwd, $env_vars, $options);
-    } elseif ($env_vars !== null) {
-        $safeResult = \proc_open($command, $descriptor_spec, $pipes, $cwd, $env_vars);
-    } elseif ($cwd !== null) {
-        $safeResult = \proc_open($command, $descriptor_spec, $pipes, $cwd);
-    } else {
-        $safeResult = \proc_open($command, $descriptor_spec, $pipes);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \proc_open($command, $descriptor_spec, $pipes, $cwd, $env_vars, $options);
+        } elseif ($env_vars !== null) {
+            $safeResult = \proc_open($command, $descriptor_spec, $pipes, $cwd, $env_vars);
+        } elseif ($cwd !== null) {
+            $safeResult = \proc_open($command, $descriptor_spec, $pipes, $cwd);
+        } else {
+            $safeResult = \proc_open($command, $descriptor_spec, $pipes);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -89,10 +101,14 @@ function proc_open(string $command, array $descriptor_spec, ?array &$pipes, ?str
  */
 function shell_exec(string $command): ?string
 {
-    error_clear_last();
-    $safeResult = \shell_exec($command);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shell_exec($command);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -107,10 +123,14 @@ function shell_exec(string $command): ?string
  */
 function system(string $command, ?int &$result_code = null): string
 {
-    error_clear_last();
-    $safeResult = \system($command, $result_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \system($command, $result_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

@@ -11,10 +11,14 @@ use Safe\Exceptions\ReadlineException;
  */
 function readline_add_history(string $prompt): void
 {
-    error_clear_last();
-    $safeResult = \readline_add_history($prompt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readline_add_history($prompt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -27,10 +31,14 @@ function readline_add_history(string $prompt): void
  */
 function readline_callback_handler_install(string $prompt, callable $callback): void
 {
-    error_clear_last();
-    $safeResult = \readline_callback_handler_install($prompt, $callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readline_callback_handler_install($prompt, $callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -41,10 +49,14 @@ function readline_callback_handler_install(string $prompt, callable $callback): 
  */
 function readline_clear_history(): void
 {
-    error_clear_last();
-    $safeResult = \readline_clear_history();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readline_clear_history();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -56,10 +68,14 @@ function readline_clear_history(): void
  */
 function readline_completion_function(callable $callback): void
 {
-    error_clear_last();
-    $safeResult = \readline_completion_function($callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readline_completion_function($callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -71,14 +87,18 @@ function readline_completion_function(callable $callback): void
  */
 function readline_read_history(?string $filename = null): void
 {
-    error_clear_last();
-    if ($filename !== null) {
-        $safeResult = \readline_read_history($filename);
-    } else {
-        $safeResult = \readline_read_history();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($filename !== null) {
+            $safeResult = \readline_read_history($filename);
+        } else {
+            $safeResult = \readline_read_history();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -90,13 +110,17 @@ function readline_read_history(?string $filename = null): void
  */
 function readline_write_history(?string $filename = null): void
 {
-    error_clear_last();
-    if ($filename !== null) {
-        $safeResult = \readline_write_history($filename);
-    } else {
-        $safeResult = \readline_write_history();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($filename !== null) {
+            $safeResult = \readline_write_history($filename);
+        } else {
+            $safeResult = \readline_write_history();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

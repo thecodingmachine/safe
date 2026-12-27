@@ -11,10 +11,14 @@ use Safe\Exceptions\XmlException;
  */
 function xml_parser_free(\XMLParser $parser): void
 {
-    error_clear_last();
-    $safeResult = \xml_parser_free($parser);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_parser_free($parser);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,10 +32,14 @@ function xml_parser_free(\XMLParser $parser): void
  */
 function xml_parser_set_option(\XMLParser $parser, int $option, $value): void
 {
-    error_clear_last();
-    $safeResult = \xml_parser_set_option($parser, $option, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_parser_set_option($parser, $option, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 

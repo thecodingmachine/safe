@@ -14,10 +14,14 @@ use Safe\Exceptions\FilterException;
  */
 function filter_input_array(int $type, $options = FILTER_DEFAULT, bool $add_empty = true): ?array
 {
-    error_clear_last();
-    $safeResult = \filter_input_array($type, $options, $add_empty);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \filter_input_array($type, $options, $add_empty);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilterException::createFromPhpError();
+        throw FilterException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -33,10 +37,14 @@ function filter_input_array(int $type, $options = FILTER_DEFAULT, bool $add_empt
  */
 function filter_var_array(array $array, $options = FILTER_DEFAULT, bool $add_empty = true): ?array
 {
-    error_clear_last();
-    $safeResult = \filter_var_array($array, $options, $add_empty);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \filter_var_array($array, $options, $add_empty);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilterException::createFromPhpError();
+        throw FilterException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

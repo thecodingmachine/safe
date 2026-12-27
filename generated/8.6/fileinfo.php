@@ -26,14 +26,18 @@ function finfo_close(\finfo $finfo): bool
  */
 function finfo_open(int $flags = FILEINFO_NONE, ?string $magic_database = null): \finfo
 {
-    error_clear_last();
-    if ($magic_database !== null) {
-        $safeResult = \finfo_open($flags, $magic_database);
-    } else {
-        $safeResult = \finfo_open($flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($magic_database !== null) {
+            $safeResult = \finfo_open($flags, $magic_database);
+        } else {
+            $safeResult = \finfo_open($flags);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FileinfoException::createFromPhpError();
+        throw FileinfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -47,10 +51,14 @@ function finfo_open(int $flags = FILEINFO_NONE, ?string $magic_database = null):
  */
 function mime_content_type($filename): string
 {
-    error_clear_last();
-    $safeResult = \mime_content_type($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \mime_content_type($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FileinfoException::createFromPhpError();
+        throw FileinfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

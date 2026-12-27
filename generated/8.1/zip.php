@@ -11,10 +11,14 @@ use Safe\Exceptions\ZipException;
  */
 function zip_entry_close($zip_entry): void
 {
-    error_clear_last();
-    $safeResult = \zip_entry_close($zip_entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_close($zip_entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -27,10 +31,14 @@ function zip_entry_close($zip_entry): void
  */
 function zip_entry_compressedsize($zip_entry): int
 {
-    error_clear_last();
-    $safeResult = \zip_entry_compressedsize($zip_entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_compressedsize($zip_entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -44,10 +52,14 @@ function zip_entry_compressedsize($zip_entry): int
  */
 function zip_entry_compressionmethod($zip_entry): string
 {
-    error_clear_last();
-    $safeResult = \zip_entry_compressionmethod($zip_entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_compressionmethod($zip_entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -61,10 +73,14 @@ function zip_entry_compressionmethod($zip_entry): string
  */
 function zip_entry_filesize($zip_entry): int
 {
-    error_clear_last();
-    $safeResult = \zip_entry_filesize($zip_entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_filesize($zip_entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -78,10 +94,14 @@ function zip_entry_filesize($zip_entry): int
  */
 function zip_entry_name($zip_entry): string
 {
-    error_clear_last();
-    $safeResult = \zip_entry_name($zip_entry);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_name($zip_entry);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -96,10 +116,14 @@ function zip_entry_name($zip_entry): string
  */
 function zip_entry_open($zip_dp, $zip_entry, string $mode = "rb"): void
 {
-    error_clear_last();
-    $safeResult = \zip_entry_open($zip_dp, $zip_entry, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_open($zip_dp, $zip_entry, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -113,10 +137,14 @@ function zip_entry_open($zip_dp, $zip_entry, string $mode = "rb"): void
  */
 function zip_entry_read($zip_entry, int $len = 1024): string
 {
-    error_clear_last();
-    $safeResult = \zip_entry_read($zip_entry, $len);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zip_entry_read($zip_entry, $len);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZipException::createFromPhpError();
+        throw ZipException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

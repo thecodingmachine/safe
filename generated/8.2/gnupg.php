@@ -13,10 +13,14 @@ use Safe\Exceptions\GnupgException;
  */
 function gnupg_adddecryptkey($identifier, string $fingerprint, string $passphrase): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_adddecryptkey($identifier, $fingerprint, $passphrase);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_adddecryptkey($identifier, $fingerprint, $passphrase);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -29,10 +33,14 @@ function gnupg_adddecryptkey($identifier, string $fingerprint, string $passphras
  */
 function gnupg_addencryptkey($identifier, string $fingerprint): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_addencryptkey($identifier, $fingerprint);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_addencryptkey($identifier, $fingerprint);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -46,14 +54,18 @@ function gnupg_addencryptkey($identifier, string $fingerprint): void
  */
 function gnupg_addsignkey($identifier, string $fingerprint, ?string $passphrase = null): void
 {
-    error_clear_last();
-    if ($passphrase !== null) {
-        $safeResult = \gnupg_addsignkey($identifier, $fingerprint, $passphrase);
-    } else {
-        $safeResult = \gnupg_addsignkey($identifier, $fingerprint);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($passphrase !== null) {
+            $safeResult = \gnupg_addsignkey($identifier, $fingerprint, $passphrase);
+        } else {
+            $safeResult = \gnupg_addsignkey($identifier, $fingerprint);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -65,10 +77,14 @@ function gnupg_addsignkey($identifier, string $fingerprint, ?string $passphrase 
  */
 function gnupg_cleardecryptkeys($identifier): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_cleardecryptkeys($identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_cleardecryptkeys($identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -80,10 +96,14 @@ function gnupg_cleardecryptkeys($identifier): void
  */
 function gnupg_clearencryptkeys($identifier): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_clearencryptkeys($identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_clearencryptkeys($identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -95,10 +115,14 @@ function gnupg_clearencryptkeys($identifier): void
  */
 function gnupg_clearsignkeys($identifier): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_clearsignkeys($identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_clearsignkeys($identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -112,10 +136,14 @@ function gnupg_clearsignkeys($identifier): void
  */
 function gnupg_deletekey($identifier, string $key, bool $allow_secret): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_deletekey($identifier, $key, $allow_secret);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_deletekey($identifier, $key, $allow_secret);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -128,10 +156,14 @@ function gnupg_deletekey($identifier, string $key, bool $allow_secret): void
  */
 function gnupg_setarmor($identifier, int $armor): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_setarmor($identifier, $armor);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_setarmor($identifier, $armor);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -144,9 +176,13 @@ function gnupg_setarmor($identifier, int $armor): void
  */
 function gnupg_setsignmode($identifier, int $signmode): void
 {
-    error_clear_last();
-    $safeResult = \gnupg_setsignmode($identifier, $signmode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gnupg_setsignmode($identifier, $signmode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GnupgException::createFromPhpError();
+        throw GnupgException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

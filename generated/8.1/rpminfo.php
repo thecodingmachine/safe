@@ -11,9 +11,13 @@ use Safe\Exceptions\RpminfoException;
  */
 function rpmaddtag(int $tag): void
 {
-    error_clear_last();
-    $safeResult = \rpmaddtag($tag);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rpmaddtag($tag);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RpminfoException::createFromPhpError();
+        throw RpminfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

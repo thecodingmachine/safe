@@ -13,14 +13,18 @@ use Safe\Exceptions\UodbcException;
  */
 function odbc_autocommit(\Odbc\Connection $odbc, ?bool $enable = null)
 {
-    error_clear_last();
-    if ($enable !== null) {
-        $safeResult = \odbc_autocommit($odbc, $enable);
-    } else {
-        $safeResult = \odbc_autocommit($odbc);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($enable !== null) {
+            $safeResult = \odbc_autocommit($odbc, $enable);
+        } else {
+            $safeResult = \odbc_autocommit($odbc);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -91,10 +95,14 @@ function odbc_columns(\Odbc\Connection $odbc, ?string $catalog = null, ?string $
  */
 function odbc_commit(\Odbc\Connection $odbc): void
 {
-    error_clear_last();
-    $safeResult = \odbc_commit($odbc);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_commit($odbc);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -110,10 +118,14 @@ function odbc_commit(\Odbc\Connection $odbc): void
  */
 function odbc_connect(string $dsn, string $user, string $password, int $cursor_option = SQL_CUR_USE_DRIVER): \Odbc\Connection
 {
-    error_clear_last();
-    $safeResult = \odbc_connect($dsn, $user, $password, $cursor_option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_connect($dsn, $user, $password, $cursor_option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -127,10 +139,14 @@ function odbc_connect(string $dsn, string $user, string $password, int $cursor_o
  */
 function odbc_cursor(\Odbc\Result $statement): string
 {
-    error_clear_last();
-    $safeResult = \odbc_cursor($statement);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_cursor($statement);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -145,10 +161,14 @@ function odbc_cursor(\Odbc\Result $statement): string
  */
 function odbc_data_source(\Odbc\Connection $odbc, int $fetch_type): array
 {
-    error_clear_last();
-    $safeResult = \odbc_data_source($odbc, $fetch_type);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_data_source($odbc, $fetch_type);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -163,10 +183,14 @@ function odbc_data_source(\Odbc\Connection $odbc, int $fetch_type): array
  */
 function odbc_exec(\Odbc\Connection $odbc, string $query): \Odbc\Result
 {
-    error_clear_last();
-    $safeResult = \odbc_exec($odbc, $query);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_exec($odbc, $query);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -180,10 +204,14 @@ function odbc_exec(\Odbc\Connection $odbc, string $query): \Odbc\Result
  */
 function odbc_execute(\Odbc\Result $statement, array $params = []): void
 {
-    error_clear_last();
-    $safeResult = \odbc_execute($statement, $params);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_execute($statement, $params);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -198,14 +226,18 @@ function odbc_execute(\Odbc\Result $statement, array $params = []): void
  */
 function odbc_fetch_into(\Odbc\Result $statement, ?array &$array, ?int $row = null): int
 {
-    error_clear_last();
-    if ($row !== null) {
-        $safeResult = \odbc_fetch_into($statement, $array, $row);
-    } else {
-        $safeResult = \odbc_fetch_into($statement, $array);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($row !== null) {
+            $safeResult = \odbc_fetch_into($statement, $array, $row);
+        } else {
+            $safeResult = \odbc_fetch_into($statement, $array);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -220,10 +252,14 @@ function odbc_fetch_into(\Odbc\Result $statement, ?array &$array, ?int $row = nu
  */
 function odbc_field_len(\Odbc\Result $statement, int $field): int
 {
-    error_clear_last();
-    $safeResult = \odbc_field_len($statement, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_field_len($statement, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -238,10 +274,14 @@ function odbc_field_len(\Odbc\Result $statement, int $field): int
  */
 function odbc_field_name(\Odbc\Result $statement, int $field): string
 {
-    error_clear_last();
-    $safeResult = \odbc_field_name($statement, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_field_name($statement, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -256,10 +296,14 @@ function odbc_field_name(\Odbc\Result $statement, int $field): string
  */
 function odbc_field_num(\Odbc\Result $statement, string $field): int
 {
-    error_clear_last();
-    $safeResult = \odbc_field_num($statement, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_field_num($statement, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -274,10 +318,14 @@ function odbc_field_num(\Odbc\Result $statement, string $field): int
  */
 function odbc_field_scale(\Odbc\Result $statement, int $field): int
 {
-    error_clear_last();
-    $safeResult = \odbc_field_scale($statement, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_field_scale($statement, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -292,10 +340,14 @@ function odbc_field_scale(\Odbc\Result $statement, int $field): int
  */
 function odbc_field_type(\Odbc\Result $statement, int $field): string
 {
-    error_clear_last();
-    $safeResult = \odbc_field_type($statement, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_field_type($statement, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -356,10 +408,14 @@ function odbc_longreadlen(\Odbc\Result $statement, int $length): bool
  */
 function odbc_num_fields(\Odbc\Result $statement): int
 {
-    error_clear_last();
-    $safeResult = \odbc_num_fields($statement);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_num_fields($statement);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === -1) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -376,10 +432,14 @@ function odbc_num_fields(\Odbc\Result $statement): int
  */
 function odbc_pconnect(string $dsn, string $user, string $password, int $cursor_option = SQL_CUR_USE_DRIVER): \Odbc\Connection
 {
-    error_clear_last();
-    $safeResult = \odbc_pconnect($dsn, $user, $password, $cursor_option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_pconnect($dsn, $user, $password, $cursor_option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -394,10 +454,14 @@ function odbc_pconnect(string $dsn, string $user, string $password, int $cursor_
  */
 function odbc_prepare(\Odbc\Connection $odbc, string $query): \Odbc\Result
 {
-    error_clear_last();
-    $safeResult = \odbc_prepare($odbc, $query);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_prepare($odbc, $query);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -457,18 +521,22 @@ function odbc_procedurecolumns($odbc, ?string $catalog = null, ?string $schema =
  */
 function odbc_procedures($odbc, ?string $catalog = null, ?string $schema = null, ?string $procedure = null): \Odbc\Result
 {
-    error_clear_last();
-    if ($procedure !== null) {
-        $safeResult = \odbc_procedures($odbc, $catalog, $schema, $procedure);
-    } elseif ($schema !== null) {
-        $safeResult = \odbc_procedures($odbc, $catalog, $schema);
-    } elseif ($catalog !== null) {
-        $safeResult = \odbc_procedures($odbc, $catalog);
-    } else {
-        $safeResult = \odbc_procedures($odbc);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($procedure !== null) {
+            $safeResult = \odbc_procedures($odbc, $catalog, $schema, $procedure);
+        } elseif ($schema !== null) {
+            $safeResult = \odbc_procedures($odbc, $catalog, $schema);
+        } elseif ($catalog !== null) {
+            $safeResult = \odbc_procedures($odbc, $catalog);
+        } else {
+            $safeResult = \odbc_procedures($odbc);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -483,10 +551,14 @@ function odbc_procedures($odbc, ?string $catalog = null, ?string $schema = null,
  */
 function odbc_result_all(\Odbc\Result $statement, string $format = ""): int
 {
-    error_clear_last();
-    $safeResult = \odbc_result_all($statement, $format);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_result_all($statement, $format);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -501,10 +573,14 @@ function odbc_result_all(\Odbc\Result $statement, string $format = ""): int
  */
 function odbc_result(\Odbc\Result $statement, $field)
 {
-    error_clear_last();
-    $safeResult = \odbc_result($statement, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_result($statement, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -517,10 +593,14 @@ function odbc_result(\Odbc\Result $statement, $field)
  */
 function odbc_rollback(\Odbc\Connection $odbc): void
 {
-    error_clear_last();
-    $safeResult = \odbc_rollback($odbc);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_rollback($odbc);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -535,10 +615,14 @@ function odbc_rollback(\Odbc\Connection $odbc): void
  */
 function odbc_setoption($odbc, int $which, int $option, int $value): void
 {
-    error_clear_last();
-    $safeResult = \odbc_setoption($odbc, $which, $option, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \odbc_setoption($odbc, $which, $option, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -608,20 +692,24 @@ function odbc_tableprivileges(\Odbc\Connection $odbc, string $catalog, string $s
  */
 function odbc_tables(\Odbc\Connection $odbc, ?string $catalog = null, ?string $schema = null, ?string $table = null, ?string $types = null): \Odbc\Result
 {
-    error_clear_last();
-    if ($types !== null) {
-        $safeResult = \odbc_tables($odbc, $catalog, $schema, $table, $types);
-    } elseif ($table !== null) {
-        $safeResult = \odbc_tables($odbc, $catalog, $schema, $table);
-    } elseif ($schema !== null) {
-        $safeResult = \odbc_tables($odbc, $catalog, $schema);
-    } elseif ($catalog !== null) {
-        $safeResult = \odbc_tables($odbc, $catalog);
-    } else {
-        $safeResult = \odbc_tables($odbc);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($types !== null) {
+            $safeResult = \odbc_tables($odbc, $catalog, $schema, $table, $types);
+        } elseif ($table !== null) {
+            $safeResult = \odbc_tables($odbc, $catalog, $schema, $table);
+        } elseif ($schema !== null) {
+            $safeResult = \odbc_tables($odbc, $catalog, $schema);
+        } elseif ($catalog !== null) {
+            $safeResult = \odbc_tables($odbc, $catalog);
+        } else {
+            $safeResult = \odbc_tables($odbc);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw UodbcException::createFromPhpError();
+        throw UodbcException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

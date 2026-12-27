@@ -12,10 +12,14 @@ use Safe\Exceptions\PspellException;
  */
 function pspell_add_to_personal(int $dictionary, string $word): void
 {
-    error_clear_last();
-    $safeResult = \pspell_add_to_personal($dictionary, $word);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_add_to_personal($dictionary, $word);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,10 +32,14 @@ function pspell_add_to_personal(int $dictionary, string $word): void
  */
 function pspell_add_to_session(int $dictionary, string $word): void
 {
-    error_clear_last();
-    $safeResult = \pspell_add_to_session($dictionary, $word);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_add_to_session($dictionary, $word);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -43,10 +51,14 @@ function pspell_add_to_session(int $dictionary, string $word): void
  */
 function pspell_clear_session(int $dictionary): void
 {
-    error_clear_last();
-    $safeResult = \pspell_clear_session($dictionary);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_clear_session($dictionary);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -75,10 +87,14 @@ function pspell_config_create(string $language, string $spelling = "", string $j
  */
 function pspell_config_data_dir(int $config, string $directory): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_data_dir($config, $directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_data_dir($config, $directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -91,10 +107,14 @@ function pspell_config_data_dir(int $config, string $directory): void
  */
 function pspell_config_dict_dir(int $config, string $directory): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_dict_dir($config, $directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_dict_dir($config, $directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -107,10 +127,14 @@ function pspell_config_dict_dir(int $config, string $directory): void
  */
 function pspell_config_ignore(int $config, int $min_length): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_ignore($config, $min_length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_ignore($config, $min_length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -123,10 +147,14 @@ function pspell_config_ignore(int $config, int $min_length): void
  */
 function pspell_config_mode(int $config, int $mode): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_mode($config, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_mode($config, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -139,10 +167,14 @@ function pspell_config_mode(int $config, int $mode): void
  */
 function pspell_config_personal(int $config, string $filename): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_personal($config, $filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_personal($config, $filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -155,10 +187,14 @@ function pspell_config_personal(int $config, string $filename): void
  */
 function pspell_config_repl(int $config, string $filename): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_repl($config, $filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_repl($config, $filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -171,10 +207,14 @@ function pspell_config_repl(int $config, string $filename): void
  */
 function pspell_config_runtogether(int $config, bool $allow): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_runtogether($config, $allow);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_runtogether($config, $allow);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -187,10 +227,14 @@ function pspell_config_runtogether(int $config, bool $allow): void
  */
 function pspell_config_save_repl(int $config, bool $save): void
 {
-    error_clear_last();
-    $safeResult = \pspell_config_save_repl($config, $save);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_config_save_repl($config, $save);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -203,10 +247,14 @@ function pspell_config_save_repl(int $config, bool $save): void
  */
 function pspell_new_config(int $config): int
 {
-    error_clear_last();
-    $safeResult = \pspell_new_config($config);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_new_config($config);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -225,10 +273,14 @@ function pspell_new_config(int $config): int
  */
 function pspell_new_personal(string $filename, string $language, string $spelling = "", string $jargon = "", string $encoding = "", int $mode = 0): int
 {
-    error_clear_last();
-    $safeResult = \pspell_new_personal($filename, $language, $spelling, $jargon, $encoding, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_new_personal($filename, $language, $spelling, $jargon, $encoding, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -246,10 +298,14 @@ function pspell_new_personal(string $filename, string $language, string $spellin
  */
 function pspell_new(string $language, string $spelling = "", string $jargon = "", string $encoding = "", int $mode = 0): int
 {
-    error_clear_last();
-    $safeResult = \pspell_new($language, $spelling, $jargon, $encoding, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_new($language, $spelling, $jargon, $encoding, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -262,10 +318,14 @@ function pspell_new(string $language, string $spelling = "", string $jargon = ""
  */
 function pspell_save_wordlist(int $dictionary): void
 {
-    error_clear_last();
-    $safeResult = \pspell_save_wordlist($dictionary);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_save_wordlist($dictionary);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -279,9 +339,13 @@ function pspell_save_wordlist(int $dictionary): void
  */
 function pspell_store_replacement(int $dictionary, string $misspelled, string $correct): void
 {
-    error_clear_last();
-    $safeResult = \pspell_store_replacement($dictionary, $misspelled, $correct);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pspell_store_replacement($dictionary, $misspelled, $correct);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PspellException::createFromPhpError();
+        throw PspellException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

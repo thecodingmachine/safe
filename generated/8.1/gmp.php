@@ -11,9 +11,13 @@ use Safe\Exceptions\GmpException;
  */
 function gmp_random_seed($seed): void
 {
-    error_clear_last();
-    $safeResult = \gmp_random_seed($seed);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gmp_random_seed($seed);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw GmpException::createFromPhpError();
+        throw GmpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

@@ -15,14 +15,18 @@ use Safe\Exceptions\YamlException;
  */
 function yaml_parse_file(string $filename, int $pos = 0, ?int &$ndocs = null, ?array $callbacks = null)
 {
-    error_clear_last();
-    if ($callbacks !== null) {
-        $safeResult = \yaml_parse_file($filename, $pos, $ndocs, $callbacks);
-    } else {
-        $safeResult = \yaml_parse_file($filename, $pos, $ndocs);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($callbacks !== null) {
+            $safeResult = \yaml_parse_file($filename, $pos, $ndocs, $callbacks);
+        } else {
+            $safeResult = \yaml_parse_file($filename, $pos, $ndocs);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw YamlException::createFromPhpError();
+        throw YamlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -39,14 +43,18 @@ function yaml_parse_file(string $filename, int $pos = 0, ?int &$ndocs = null, ?a
  */
 function yaml_parse_url(string $url, int $pos = 0, ?int &$ndocs = null, ?array $callbacks = null)
 {
-    error_clear_last();
-    if ($callbacks !== null) {
-        $safeResult = \yaml_parse_url($url, $pos, $ndocs, $callbacks);
-    } else {
-        $safeResult = \yaml_parse_url($url, $pos, $ndocs);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($callbacks !== null) {
+            $safeResult = \yaml_parse_url($url, $pos, $ndocs, $callbacks);
+        } else {
+            $safeResult = \yaml_parse_url($url, $pos, $ndocs);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw YamlException::createFromPhpError();
+        throw YamlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -63,14 +71,18 @@ function yaml_parse_url(string $url, int $pos = 0, ?int &$ndocs = null, ?array $
  */
 function yaml_parse(string $input, int $pos = 0, ?int &$ndocs = null, ?array $callbacks = null)
 {
-    error_clear_last();
-    if ($callbacks !== null) {
-        $safeResult = \yaml_parse($input, $pos, $ndocs, $callbacks);
-    } else {
-        $safeResult = \yaml_parse($input, $pos, $ndocs);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($callbacks !== null) {
+            $safeResult = \yaml_parse($input, $pos, $ndocs, $callbacks);
+        } else {
+            $safeResult = \yaml_parse($input, $pos, $ndocs);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw YamlException::createFromPhpError();
+        throw YamlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

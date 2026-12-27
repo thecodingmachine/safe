@@ -13,10 +13,14 @@ use Safe\Exceptions\YazException;
  */
 function yaz_ccl_parse($id, string $query, ?array &$result): void
 {
-    error_clear_last();
-    $safeResult = \yaz_ccl_parse($id, $query, $result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_ccl_parse($id, $query, $result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,10 +32,14 @@ function yaz_ccl_parse($id, string $query, ?array &$result): void
  */
 function yaz_close($id): void
 {
-    error_clear_last();
-    $safeResult = \yaz_close($id);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_close($id);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -45,14 +53,18 @@ function yaz_close($id): void
  */
 function yaz_connect(string $zurl, $options = null)
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \yaz_connect($zurl, $options);
-    } else {
-        $safeResult = \yaz_connect($zurl);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \yaz_connect($zurl, $options);
+        } else {
+            $safeResult = \yaz_connect($zurl);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -66,10 +78,14 @@ function yaz_connect(string $zurl, $options = null)
  */
 function yaz_database($id, string $databases): void
 {
-    error_clear_last();
-    $safeResult = \yaz_database($id, $databases);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_database($id, $databases);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -82,10 +98,14 @@ function yaz_database($id, string $databases): void
  */
 function yaz_element($id, string $elementset): void
 {
-    error_clear_last();
-    $safeResult = \yaz_element($id, $elementset);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_element($id, $elementset);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -97,10 +117,14 @@ function yaz_element($id, string $elementset): void
  */
 function yaz_present($id): void
 {
-    error_clear_last();
-    $safeResult = \yaz_present($id);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_present($id);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -114,10 +138,14 @@ function yaz_present($id): void
  */
 function yaz_search($id, string $type, string $query): void
 {
-    error_clear_last();
-    $safeResult = \yaz_search($id, $type, $query);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_search($id, $type, $query);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -130,10 +158,14 @@ function yaz_search($id, string $type, string $query): void
  */
 function yaz_wait(?array &$options = null)
 {
-    error_clear_last();
-    $safeResult = \yaz_wait($options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \yaz_wait($options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw YazException::createFromPhpError();
+        throw YazException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

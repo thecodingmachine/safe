@@ -14,10 +14,14 @@ use Safe\Exceptions\ZlibException;
  */
 function deflate_add(\DeflateContext $context, string $data, int $flush_mode = ZLIB_SYNC_FLUSH): string
 {
-    error_clear_last();
-    $safeResult = \deflate_add($context, $data, $flush_mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \deflate_add($context, $data, $flush_mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -32,10 +36,14 @@ function deflate_add(\DeflateContext $context, string $data, int $flush_mode = Z
  */
 function deflate_init(int $encoding, $options = []): \DeflateContext
 {
-    error_clear_last();
-    $safeResult = \deflate_init($encoding, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \deflate_init($encoding, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -48,10 +56,14 @@ function deflate_init(int $encoding, $options = []): \DeflateContext
  */
 function gzclose($stream): void
 {
-    error_clear_last();
-    $safeResult = \gzclose($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzclose($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -66,10 +78,14 @@ function gzclose($stream): void
  */
 function gzcompress(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_DEFLATE): string
 {
-    error_clear_last();
-    $safeResult = \gzcompress($data, $level, $encoding);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzcompress($data, $level, $encoding);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -84,10 +100,14 @@ function gzcompress(string $data, int $level = -1, int $encoding = ZLIB_ENCODING
  */
 function gzdecode(string $data, int $max_length = 0): string
 {
-    error_clear_last();
-    $safeResult = \gzdecode($data, $max_length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzdecode($data, $max_length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -103,10 +123,14 @@ function gzdecode(string $data, int $max_length = 0): string
  */
 function gzdeflate(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_RAW): string
 {
-    error_clear_last();
-    $safeResult = \gzdeflate($data, $level, $encoding);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzdeflate($data, $level, $encoding);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -122,10 +146,14 @@ function gzdeflate(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_
  */
 function gzencode(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_GZIP): string
 {
-    error_clear_last();
-    $safeResult = \gzencode($data, $level, $encoding);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzencode($data, $level, $encoding);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -140,10 +168,14 @@ function gzencode(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_G
  */
 function gzfile(string $filename, $use_include_path = false): array
 {
-    error_clear_last();
-    $safeResult = \gzfile($filename, $use_include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzfile($filename, $use_include_path);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -158,14 +190,18 @@ function gzfile(string $filename, $use_include_path = false): array
  */
 function gzgets($stream, ?int $length = null): string
 {
-    error_clear_last();
-    if ($length !== null) {
-        $safeResult = \gzgets($stream, $length);
-    } else {
-        $safeResult = \gzgets($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($length !== null) {
+            $safeResult = \gzgets($stream, $length);
+        } else {
+            $safeResult = \gzgets($stream);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -180,10 +216,14 @@ function gzgets($stream, ?int $length = null): string
  */
 function gzinflate(string $data, int $max_length = 0): string
 {
-    error_clear_last();
-    $safeResult = \gzinflate($data, $max_length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzinflate($data, $max_length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -199,10 +239,14 @@ function gzinflate(string $data, int $max_length = 0): string
  */
 function gzopen(string $filename, string $mode, $use_include_path = false)
 {
-    error_clear_last();
-    $safeResult = \gzopen($filename, $mode, $use_include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzopen($filename, $mode, $use_include_path);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -230,10 +274,14 @@ function gzpassthru($stream)
  */
 function gzread($stream, int $length): string
 {
-    error_clear_last();
-    $safeResult = \gzread($stream, $length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzread($stream, $length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -246,10 +294,14 @@ function gzread($stream, int $length): string
  */
 function gzrewind($stream): void
 {
-    error_clear_last();
-    $safeResult = \gzrewind($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzrewind($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -262,10 +314,14 @@ function gzrewind($stream): void
  */
 function gztell($stream): int
 {
-    error_clear_last();
-    $safeResult = \gztell($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gztell($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -280,10 +336,14 @@ function gztell($stream): int
  */
 function gzuncompress(string $data, int $max_length = 0): string
 {
-    error_clear_last();
-    $safeResult = \gzuncompress($data, $max_length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \gzuncompress($data, $max_length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -299,14 +359,18 @@ function gzuncompress(string $data, int $max_length = 0): string
  */
 function gzwrite($stream, string $data, ?int $length = null): int
 {
-    error_clear_last();
-    if ($length !== null) {
-        $safeResult = \gzwrite($stream, $data, $length);
-    } else {
-        $safeResult = \gzwrite($stream, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($length !== null) {
+            $safeResult = \gzwrite($stream, $data, $length);
+        } else {
+            $safeResult = \gzwrite($stream, $data);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -348,10 +412,14 @@ function inflate_get_status(\InflateContext $context)
  */
 function inflate_add(\InflateContext $context, string $data, int $flush_mode = ZLIB_SYNC_FLUSH): string
 {
-    error_clear_last();
-    $safeResult = \inflate_add($context, $data, $flush_mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \inflate_add($context, $data, $flush_mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -366,10 +434,14 @@ function inflate_add(\InflateContext $context, string $data, int $flush_mode = Z
  */
 function inflate_init(int $encoding, $options = []): \InflateContext
 {
-    error_clear_last();
-    $safeResult = \inflate_init($encoding, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \inflate_init($encoding, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -384,10 +456,14 @@ function inflate_init(int $encoding, $options = []): \InflateContext
  */
 function readgzfile(string $filename, $use_include_path = false): int
 {
-    error_clear_last();
-    $safeResult = \readgzfile($filename, $use_include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readgzfile($filename, $use_include_path);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -402,10 +478,14 @@ function readgzfile(string $filename, $use_include_path = false): int
  */
 function zlib_decode(string $data, int $max_length = 0): string
 {
-    error_clear_last();
-    $safeResult = \zlib_decode($data, $max_length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \zlib_decode($data, $max_length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ZlibException::createFromPhpError();
+        throw ZlibException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

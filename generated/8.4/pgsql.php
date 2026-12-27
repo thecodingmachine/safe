@@ -11,10 +11,14 @@ use Safe\Exceptions\PgsqlException;
  */
 function pg_cancel_query(\PgSql\Connection $connection): void
 {
-    error_clear_last();
-    $safeResult = \pg_cancel_query($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_cancel_query($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,10 +32,14 @@ function pg_cancel_query(\PgSql\Connection $connection): void
  */
 function pg_connect(string $connection_string, int $flags = 0): \PgSql\Connection
 {
-    error_clear_last();
-    $safeResult = \pg_connect($connection_string, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_connect($connection_string, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -44,10 +52,14 @@ function pg_connect(string $connection_string, int $flags = 0): \PgSql\Connectio
  */
 function pg_connection_reset(\PgSql\Connection $connection): void
 {
-    error_clear_last();
-    $safeResult = \pg_connection_reset($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_connection_reset($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -63,10 +75,14 @@ function pg_connection_reset(\PgSql\Connection $connection): void
  */
 function pg_convert(\PgSql\Connection $connection, string $table_name, array $values, int $flags = 0): array
 {
-    error_clear_last();
-    $safeResult = \pg_convert($connection, $table_name, $values, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_convert($connection, $table_name, $values, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -83,10 +99,14 @@ function pg_convert(\PgSql\Connection $connection, string $table_name, array $va
  */
 function pg_copy_from(\PgSql\Connection $connection, string $table_name, array $rows, string $separator = "\t", string $null_as = "\\\\N"): void
 {
-    error_clear_last();
-    $safeResult = \pg_copy_from($connection, $table_name, $rows, $separator, $null_as);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_copy_from($connection, $table_name, $rows, $separator, $null_as);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -102,10 +122,14 @@ function pg_copy_from(\PgSql\Connection $connection, string $table_name, array $
  */
 function pg_copy_to(\PgSql\Connection $connection, string $table_name, string $separator = "\t", string $null_as = "\\\\N"): array
 {
-    error_clear_last();
-    $safeResult = \pg_copy_to($connection, $table_name, $separator, $null_as);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_copy_to($connection, $table_name, $separator, $null_as);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -122,10 +146,14 @@ function pg_copy_to(\PgSql\Connection $connection, string $table_name, string $s
  */
 function pg_delete(\PgSql\Connection $connection, string $table_name, array $conditions, int $flags = PGSQL_DML_EXEC)
 {
-    error_clear_last();
-    $safeResult = \pg_delete($connection, $table_name, $conditions, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_delete($connection, $table_name, $conditions, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -138,14 +166,18 @@ function pg_delete(\PgSql\Connection $connection, string $table_name, array $con
  */
 function pg_end_copy(?\PgSql\Connection $connection = null): void
 {
-    error_clear_last();
-    if ($connection !== null) {
-        $safeResult = \pg_end_copy($connection);
-    } else {
-        $safeResult = \pg_end_copy();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($connection !== null) {
+            $safeResult = \pg_end_copy($connection);
+        } else {
+            $safeResult = \pg_end_copy();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -160,18 +192,22 @@ function pg_end_copy(?\PgSql\Connection $connection = null): void
  */
 function pg_execute(?\PgSql\Connection $connection = null, ?string $stmtname = null, ?array $params = null): \PgSql\Result
 {
-    error_clear_last();
-    if ($params !== null) {
-        $safeResult = \pg_execute($connection, $stmtname, $params);
-    } elseif ($stmtname !== null) {
-        $safeResult = \pg_execute($connection, $stmtname);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_execute($connection);
-    } else {
-        $safeResult = \pg_execute();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($params !== null) {
+            $safeResult = \pg_execute($connection, $stmtname, $params);
+        } elseif ($stmtname !== null) {
+            $safeResult = \pg_execute($connection, $stmtname);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_execute($connection);
+        } else {
+            $safeResult = \pg_execute();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -186,10 +222,14 @@ function pg_execute(?\PgSql\Connection $connection = null, ?string $stmtname = n
  */
 function pg_field_num(\PgSql\Result $result, string $field): int
 {
-    error_clear_last();
-    $safeResult = \pg_field_num($result, $field);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_field_num($result, $field);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === -1) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -205,10 +245,14 @@ function pg_field_num(\PgSql\Result $result, string $field): int
  */
 function pg_field_table(\PgSql\Result $result, int $field, bool $oid_only = false)
 {
-    error_clear_last();
-    $safeResult = \pg_field_table($result, $field, $oid_only);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_field_table($result, $field, $oid_only);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -222,10 +266,14 @@ function pg_field_table(\PgSql\Result $result, int $field, bool $oid_only = fals
  */
 function pg_flush(\PgSql\Connection $connection)
 {
-    error_clear_last();
-    $safeResult = \pg_flush($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_flush($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -238,10 +286,14 @@ function pg_flush(\PgSql\Connection $connection)
  */
 function pg_free_result(\PgSql\Result $result): void
 {
-    error_clear_last();
-    $safeResult = \pg_free_result($result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_free_result($result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -254,14 +306,18 @@ function pg_free_result(\PgSql\Result $result): void
  */
 function pg_host(?\PgSql\Connection $connection = null): string
 {
-    error_clear_last();
-    if ($connection !== null) {
-        $safeResult = \pg_host($connection);
-    } else {
-        $safeResult = \pg_host();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($connection !== null) {
+            $safeResult = \pg_host($connection);
+        } else {
+            $safeResult = \pg_host();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === '') {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -278,10 +334,14 @@ function pg_host(?\PgSql\Connection $connection = null): string
  */
 function pg_insert(\PgSql\Connection $connection, string $table_name, array $values, int $flags = PGSQL_DML_EXEC)
 {
-    error_clear_last();
-    $safeResult = \pg_insert($connection, $table_name, $values, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_insert($connection, $table_name, $values, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -295,10 +355,14 @@ function pg_insert(\PgSql\Connection $connection, string $table_name, array $val
  */
 function pg_last_oid(\PgSql\Result $result): string
 {
-    error_clear_last();
-    $safeResult = \pg_last_oid($result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_last_oid($result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -311,10 +375,14 @@ function pg_last_oid(\PgSql\Result $result): string
  */
 function pg_lo_close(\PgSql\Lob $lob): void
 {
-    error_clear_last();
-    $safeResult = \pg_lo_close($lob);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_lo_close($lob);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -328,18 +396,22 @@ function pg_lo_close(\PgSql\Lob $lob): void
  */
 function pg_lo_export(?\PgSql\Connection $connection = null, ?int $oid = null, ?string $pathname = null): void
 {
-    error_clear_last();
-    if ($pathname !== null) {
-        $safeResult = \pg_lo_export($connection, $oid, $pathname);
-    } elseif ($oid !== null) {
-        $safeResult = \pg_lo_export($connection, $oid);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_lo_export($connection);
-    } else {
-        $safeResult = \pg_lo_export();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($pathname !== null) {
+            $safeResult = \pg_lo_export($connection, $oid, $pathname);
+        } elseif ($oid !== null) {
+            $safeResult = \pg_lo_export($connection, $oid);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_lo_export($connection);
+        } else {
+            $safeResult = \pg_lo_export();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -354,18 +426,22 @@ function pg_lo_export(?\PgSql\Connection $connection = null, ?int $oid = null, ?
  */
 function pg_lo_import(?\PgSql\Connection $connection = null, ?string $pathname = null, $object_id = null)
 {
-    error_clear_last();
-    if ($object_id !== null) {
-        $safeResult = \pg_lo_import($connection, $pathname, $object_id);
-    } elseif ($pathname !== null) {
-        $safeResult = \pg_lo_import($connection, $pathname);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_lo_import($connection);
-    } else {
-        $safeResult = \pg_lo_import();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($object_id !== null) {
+            $safeResult = \pg_lo_import($connection, $pathname, $object_id);
+        } elseif ($pathname !== null) {
+            $safeResult = \pg_lo_import($connection, $pathname);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_lo_import($connection);
+        } else {
+            $safeResult = \pg_lo_import();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -381,10 +457,14 @@ function pg_lo_import(?\PgSql\Connection $connection = null, ?string $pathname =
  */
 function pg_lo_open(\PgSql\Connection $connection, int $oid, string $mode): \PgSql\Lob
 {
-    error_clear_last();
-    $safeResult = \pg_lo_open($connection, $oid, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_lo_open($connection, $oid, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -399,10 +479,14 @@ function pg_lo_open(\PgSql\Connection $connection, int $oid, string $mode): \PgS
  */
 function pg_lo_read(\PgSql\Lob $lob, int $length = 8192): string
 {
-    error_clear_last();
-    $safeResult = \pg_lo_read($lob, $length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_lo_read($lob, $length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -417,10 +501,14 @@ function pg_lo_read(\PgSql\Lob $lob, int $length = 8192): string
  */
 function pg_lo_seek(\PgSql\Lob $lob, int $offset, int $whence = SEEK_CUR): void
 {
-    error_clear_last();
-    $safeResult = \pg_lo_seek($lob, $offset, $whence);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_lo_seek($lob, $offset, $whence);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -433,10 +521,14 @@ function pg_lo_seek(\PgSql\Lob $lob, int $offset, int $whence = SEEK_CUR): void
  */
 function pg_lo_truncate(\PgSql\Lob $lob, int $size): void
 {
-    error_clear_last();
-    $safeResult = \pg_lo_truncate($lob, $size);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_lo_truncate($lob, $size);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -449,10 +541,14 @@ function pg_lo_truncate(\PgSql\Lob $lob, int $size): void
  */
 function pg_lo_unlink(\PgSql\Connection $connection, int $oid): void
 {
-    error_clear_last();
-    $safeResult = \pg_lo_unlink($connection, $oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_lo_unlink($connection, $oid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -467,14 +563,18 @@ function pg_lo_unlink(\PgSql\Connection $connection, int $oid): void
  */
 function pg_lo_write(\PgSql\Lob $lob, string $data, ?int $length = null): int
 {
-    error_clear_last();
-    if ($length !== null) {
-        $safeResult = \pg_lo_write($lob, $data, $length);
-    } else {
-        $safeResult = \pg_lo_write($lob, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($length !== null) {
+            $safeResult = \pg_lo_write($lob, $data, $length);
+        } else {
+            $safeResult = \pg_lo_write($lob, $data);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -490,10 +590,14 @@ function pg_lo_write(\PgSql\Lob $lob, string $data, ?int $length = null): int
  */
 function pg_meta_data(\PgSql\Connection $connection, string $table_name, bool $extended = false): array
 {
-    error_clear_last();
-    $safeResult = \pg_meta_data($connection, $table_name, $extended);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_meta_data($connection, $table_name, $extended);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -508,16 +612,20 @@ function pg_meta_data(\PgSql\Connection $connection, string $table_name, bool $e
  */
 function pg_parameter_status(?\PgSql\Connection $connection = null, ?string $param_name = null): string
 {
-    error_clear_last();
-    if ($param_name !== null) {
-        $safeResult = \pg_parameter_status($connection, $param_name);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_parameter_status($connection);
-    } else {
-        $safeResult = \pg_parameter_status();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($param_name !== null) {
+            $safeResult = \pg_parameter_status($connection, $param_name);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_parameter_status($connection);
+        } else {
+            $safeResult = \pg_parameter_status();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -532,10 +640,14 @@ function pg_parameter_status(?\PgSql\Connection $connection = null, ?string $par
  */
 function pg_pconnect(string $connection_string, int $flags = 0): \PgSql\Connection
 {
-    error_clear_last();
-    $safeResult = \pg_pconnect($connection_string, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_pconnect($connection_string, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -548,14 +660,18 @@ function pg_pconnect(string $connection_string, int $flags = 0): \PgSql\Connecti
  */
 function pg_ping(?\PgSql\Connection $connection = null): void
 {
-    error_clear_last();
-    if ($connection !== null) {
-        $safeResult = \pg_ping($connection);
-    } else {
-        $safeResult = \pg_ping();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($connection !== null) {
+            $safeResult = \pg_ping($connection);
+        } else {
+            $safeResult = \pg_ping();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -570,18 +686,22 @@ function pg_ping(?\PgSql\Connection $connection = null): void
  */
 function pg_prepare(?\PgSql\Connection $connection = null, ?string $stmtname = null, ?string $query = null): \PgSql\Result
 {
-    error_clear_last();
-    if ($query !== null) {
-        $safeResult = \pg_prepare($connection, $stmtname, $query);
-    } elseif ($stmtname !== null) {
-        $safeResult = \pg_prepare($connection, $stmtname);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_prepare($connection);
-    } else {
-        $safeResult = \pg_prepare();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($query !== null) {
+            $safeResult = \pg_prepare($connection, $stmtname, $query);
+        } elseif ($stmtname !== null) {
+            $safeResult = \pg_prepare($connection, $stmtname);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_prepare($connection);
+        } else {
+            $safeResult = \pg_prepare();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -595,16 +715,20 @@ function pg_prepare(?\PgSql\Connection $connection = null, ?string $stmtname = n
  */
 function pg_put_line(?\PgSql\Connection $connection = null, ?string $data = null): void
 {
-    error_clear_last();
-    if ($data !== null) {
-        $safeResult = \pg_put_line($connection, $data);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_put_line($connection);
-    } else {
-        $safeResult = \pg_put_line();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($data !== null) {
+            $safeResult = \pg_put_line($connection, $data);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_put_line($connection);
+        } else {
+            $safeResult = \pg_put_line();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -619,18 +743,22 @@ function pg_put_line(?\PgSql\Connection $connection = null, ?string $data = null
  */
 function pg_query_params(?\PgSql\Connection $connection = null, ?string $query = null, ?array $params = null): \PgSql\Result
 {
-    error_clear_last();
-    if ($params !== null) {
-        $safeResult = \pg_query_params($connection, $query, $params);
-    } elseif ($query !== null) {
-        $safeResult = \pg_query_params($connection, $query);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_query_params($connection);
-    } else {
-        $safeResult = \pg_query_params();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($params !== null) {
+            $safeResult = \pg_query_params($connection, $query, $params);
+        } elseif ($query !== null) {
+            $safeResult = \pg_query_params($connection, $query);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_query_params($connection);
+        } else {
+            $safeResult = \pg_query_params();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -645,16 +773,20 @@ function pg_query_params(?\PgSql\Connection $connection = null, ?string $query =
  */
 function pg_query(?\PgSql\Connection $connection = null, ?string $query = null): \PgSql\Result
 {
-    error_clear_last();
-    if ($query !== null) {
-        $safeResult = \pg_query($connection, $query);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_query($connection);
-    } else {
-        $safeResult = \pg_query();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($query !== null) {
+            $safeResult = \pg_query($connection, $query);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_query($connection);
+        } else {
+            $safeResult = \pg_query();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -669,10 +801,14 @@ function pg_query(?\PgSql\Connection $connection = null, ?string $query = null):
  */
 function pg_result_error_field(\PgSql\Result $result, int $field_code): ?string
 {
-    error_clear_last();
-    $safeResult = \pg_result_error_field($result, $field_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_result_error_field($result, $field_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -686,10 +822,14 @@ function pg_result_error_field(\PgSql\Result $result, int $field_code): ?string
  */
 function pg_result_seek(\PgSql\Result $result, int $row): void
 {
-    error_clear_last();
-    $safeResult = \pg_result_seek($result, $row);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_result_seek($result, $row);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -706,10 +846,14 @@ function pg_result_seek(\PgSql\Result $result, int $row): void
  */
 function pg_select(\PgSql\Connection $connection, string $table_name, array $conditions = [], int $flags = PGSQL_DML_EXEC, int $mode = PGSQL_ASSOC)
 {
-    error_clear_last();
-    $safeResult = \pg_select($connection, $table_name, $conditions, $flags, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_select($connection, $table_name, $conditions, $flags, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -723,10 +867,14 @@ function pg_select(\PgSql\Connection $connection, string $table_name, array $con
  */
 function pg_set_chunked_rows_size(\PgSql\Connection $connection, int $size): void
 {
-    error_clear_last();
-    $safeResult = \pg_set_chunked_rows_size($connection, $size);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_set_chunked_rows_size($connection, $size);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -739,10 +887,14 @@ function pg_set_chunked_rows_size(\PgSql\Connection $connection, int $size): voi
  */
 function pg_socket(\PgSql\Connection $connection)
 {
-    error_clear_last();
-    $safeResult = \pg_socket($connection);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_socket($connection);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -758,16 +910,20 @@ function pg_socket(\PgSql\Connection $connection)
  */
 function pg_trace(string $filename, string $mode = "w", ?\PgSql\Connection $connection = null, int $trace_mode = 0): void
 {
-    error_clear_last();
-    if ($trace_mode !== 0) {
-        $safeResult = \pg_trace($filename, $mode, $connection, $trace_mode);
-    } elseif ($connection !== null) {
-        $safeResult = \pg_trace($filename, $mode, $connection);
-    } else {
-        $safeResult = \pg_trace($filename, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($trace_mode !== 0) {
+            $safeResult = \pg_trace($filename, $mode, $connection, $trace_mode);
+        } elseif ($connection !== null) {
+            $safeResult = \pg_trace($filename, $mode, $connection);
+        } else {
+            $safeResult = \pg_trace($filename, $mode);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -784,10 +940,14 @@ function pg_trace(string $filename, string $mode = "w", ?\PgSql\Connection $conn
  */
 function pg_update(\PgSql\Connection $connection, string $table_name, array $values, array $conditions, int $flags = PGSQL_DML_EXEC)
 {
-    error_clear_last();
-    $safeResult = \pg_update($connection, $table_name, $values, $conditions, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pg_update($connection, $table_name, $values, $conditions, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PgsqlException::createFromPhpError();
+        throw PgsqlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

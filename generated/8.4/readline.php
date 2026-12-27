@@ -50,10 +50,14 @@ function readline_clear_history(): bool
  */
 function readline_completion_function(callable $callback): void
 {
-    error_clear_last();
-    $safeResult = \readline_completion_function($callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readline_completion_function($callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -65,14 +69,18 @@ function readline_completion_function(callable $callback): void
  */
 function readline_read_history(?string $filename = null): void
 {
-    error_clear_last();
-    if ($filename !== null) {
-        $safeResult = \readline_read_history($filename);
-    } else {
-        $safeResult = \readline_read_history();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($filename !== null) {
+            $safeResult = \readline_read_history($filename);
+        } else {
+            $safeResult = \readline_read_history();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -84,13 +92,17 @@ function readline_read_history(?string $filename = null): void
  */
 function readline_write_history(?string $filename = null): void
 {
-    error_clear_last();
-    if ($filename !== null) {
-        $safeResult = \readline_write_history($filename);
-    } else {
-        $safeResult = \readline_write_history();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($filename !== null) {
+            $safeResult = \readline_write_history($filename);
+        } else {
+            $safeResult = \readline_write_history();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ReadlineException::createFromPhpError();
+        throw ReadlineException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

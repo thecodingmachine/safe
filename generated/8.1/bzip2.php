@@ -11,10 +11,14 @@ use Safe\Exceptions\Bzip2Exception;
  */
 function bzclose($bz): void
 {
-    error_clear_last();
-    $safeResult = \bzclose($bz);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \bzclose($bz);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw Bzip2Exception::createFromPhpError();
+        throw Bzip2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -26,10 +30,14 @@ function bzclose($bz): void
  */
 function bzflush($bz): void
 {
-    error_clear_last();
-    $safeResult = \bzflush($bz);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \bzflush($bz);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw Bzip2Exception::createFromPhpError();
+        throw Bzip2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -43,10 +51,14 @@ function bzflush($bz): void
  */
 function bzopen($file, string $mode)
 {
-    error_clear_last();
-    $safeResult = \bzopen($file, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \bzopen($file, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw Bzip2Exception::createFromPhpError();
+        throw Bzip2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -61,10 +73,14 @@ function bzopen($file, string $mode)
  */
 function bzread($bz, int $length = 1024): string
 {
-    error_clear_last();
-    $safeResult = \bzread($bz, $length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \bzread($bz, $length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw Bzip2Exception::createFromPhpError();
+        throw Bzip2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -80,14 +96,18 @@ function bzread($bz, int $length = 1024): string
  */
 function bzwrite($bz, string $data, ?int $length = null): int
 {
-    error_clear_last();
-    if ($length !== null) {
-        $safeResult = \bzwrite($bz, $data, $length);
-    } else {
-        $safeResult = \bzwrite($bz, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($length !== null) {
+            $safeResult = \bzwrite($bz, $data, $length);
+        } else {
+            $safeResult = \bzwrite($bz, $data);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw Bzip2Exception::createFromPhpError();
+        throw Bzip2Exception::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

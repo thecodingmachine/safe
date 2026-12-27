@@ -12,10 +12,14 @@ use Safe\Exceptions\RrdException;
  */
 function rrd_create(string $filename, array $options): void
 {
-    error_clear_last();
-    $safeResult = \rrd_create($filename, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_create($filename, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -29,10 +33,14 @@ function rrd_create(string $filename, array $options): void
  */
 function rrd_first(string $file, int $raaindex = 0): int
 {
-    error_clear_last();
-    $safeResult = \rrd_first($file, $raaindex);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_first($file, $raaindex);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -47,10 +55,14 @@ function rrd_first(string $file, int $raaindex = 0): int
  */
 function rrd_graph(string $filename, array $options): array
 {
-    error_clear_last();
-    $safeResult = \rrd_graph($filename, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_graph($filename, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -64,10 +76,14 @@ function rrd_graph(string $filename, array $options): array
  */
 function rrd_info(string $filename): array
 {
-    error_clear_last();
-    $safeResult = \rrd_info($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_info($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -81,10 +97,14 @@ function rrd_info(string $filename): array
  */
 function rrd_lastupdate(string $filename): array
 {
-    error_clear_last();
-    $safeResult = \rrd_lastupdate($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_lastupdate($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -99,14 +119,18 @@ function rrd_lastupdate(string $filename): array
  */
 function rrd_restore(string $xml_file, string $rrd_file, ?array $options = null): void
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rrd_restore($xml_file, $rrd_file, $options);
-    } else {
-        $safeResult = \rrd_restore($xml_file, $rrd_file);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rrd_restore($xml_file, $rrd_file, $options);
+        } else {
+            $safeResult = \rrd_restore($xml_file, $rrd_file);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -119,10 +143,14 @@ function rrd_restore(string $xml_file, string $rrd_file, ?array $options = null)
  */
 function rrd_tune(string $filename, array $options): void
 {
-    error_clear_last();
-    $safeResult = \rrd_tune($filename, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_tune($filename, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -135,10 +163,14 @@ function rrd_tune(string $filename, array $options): void
  */
 function rrd_update(string $filename, array $options): void
 {
-    error_clear_last();
-    $safeResult = \rrd_update($filename, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_update($filename, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -151,10 +183,14 @@ function rrd_update(string $filename, array $options): void
  */
 function rrd_xport(array $options): array
 {
-    error_clear_last();
-    $safeResult = \rrd_xport($options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rrd_xport($options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RrdException::createFromPhpError();
+        throw RrdException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

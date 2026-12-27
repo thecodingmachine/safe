@@ -12,10 +12,14 @@ use Safe\Exceptions\StreamException;
  */
 function stream_context_set_params($context, array $params): void
 {
-    error_clear_last();
-    $safeResult = \stream_context_set_params($context, $params);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_context_set_params($context, $params);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -31,16 +35,20 @@ function stream_context_set_params($context, array $params): void
  */
 function stream_copy_to_stream($from, $to, ?int $length = null, int $offset = 0): int
 {
-    error_clear_last();
-    if ($offset !== 0) {
-        $safeResult = \stream_copy_to_stream($from, $to, $length, $offset);
-    } elseif ($length !== null) {
-        $safeResult = \stream_copy_to_stream($from, $to, $length);
-    } else {
-        $safeResult = \stream_copy_to_stream($from, $to);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($offset !== 0) {
+            $safeResult = \stream_copy_to_stream($from, $to, $length, $offset);
+        } elseif ($length !== null) {
+            $safeResult = \stream_copy_to_stream($from, $to, $length);
+        } else {
+            $safeResult = \stream_copy_to_stream($from, $to);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -57,16 +65,20 @@ function stream_copy_to_stream($from, $to, ?int $length = null, int $offset = 0)
  */
 function stream_filter_append($stream, string $filtername, ?int $read_write = null, $params = null)
 {
-    error_clear_last();
-    if ($params !== null) {
-        $safeResult = \stream_filter_append($stream, $filtername, $read_write, $params);
-    } elseif ($read_write !== null) {
-        $safeResult = \stream_filter_append($stream, $filtername, $read_write);
-    } else {
-        $safeResult = \stream_filter_append($stream, $filtername);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($params !== null) {
+            $safeResult = \stream_filter_append($stream, $filtername, $read_write, $params);
+        } elseif ($read_write !== null) {
+            $safeResult = \stream_filter_append($stream, $filtername, $read_write);
+        } else {
+            $safeResult = \stream_filter_append($stream, $filtername);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -83,16 +95,20 @@ function stream_filter_append($stream, string $filtername, ?int $read_write = nu
  */
 function stream_filter_prepend($stream, string $filtername, ?int $read_write = null, $params = null)
 {
-    error_clear_last();
-    if ($params !== null) {
-        $safeResult = \stream_filter_prepend($stream, $filtername, $read_write, $params);
-    } elseif ($read_write !== null) {
-        $safeResult = \stream_filter_prepend($stream, $filtername, $read_write);
-    } else {
-        $safeResult = \stream_filter_prepend($stream, $filtername);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($params !== null) {
+            $safeResult = \stream_filter_prepend($stream, $filtername, $read_write, $params);
+        } elseif ($read_write !== null) {
+            $safeResult = \stream_filter_prepend($stream, $filtername, $read_write);
+        } else {
+            $safeResult = \stream_filter_prepend($stream, $filtername);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -106,10 +122,14 @@ function stream_filter_prepend($stream, string $filtername, ?int $read_write = n
  */
 function stream_filter_register(string $filter_name, string $class): void
 {
-    error_clear_last();
-    $safeResult = \stream_filter_register($filter_name, $class);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_filter_register($filter_name, $class);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -121,10 +141,14 @@ function stream_filter_register(string $filter_name, string $class): void
  */
 function stream_filter_remove($stream_filter): void
 {
-    error_clear_last();
-    $safeResult = \stream_filter_remove($stream_filter);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_filter_remove($stream_filter);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -139,10 +163,14 @@ function stream_filter_remove($stream_filter): void
  */
 function stream_get_contents($handle, int $maxlength = -1, int $offset = -1): string
 {
-    error_clear_last();
-    $safeResult = \stream_get_contents($handle, $maxlength, $offset);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_get_contents($handle, $maxlength, $offset);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -158,10 +186,14 @@ function stream_get_contents($handle, int $maxlength = -1, int $offset = -1): st
  */
 function stream_get_line($handle, int $length, string $ending = ""): string
 {
-    error_clear_last();
-    $safeResult = \stream_get_line($handle, $length, $ending);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_get_line($handle, $length, $ending);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -174,10 +206,14 @@ function stream_get_line($handle, int $length, string $ending = ""): string
  */
 function stream_isatty($stream): void
 {
-    error_clear_last();
-    $safeResult = \stream_isatty($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_isatty($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -190,10 +226,14 @@ function stream_isatty($stream): void
  */
 function stream_resolve_include_path(string $filename): string
 {
-    error_clear_last();
-    $safeResult = \stream_resolve_include_path($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_resolve_include_path($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -207,10 +247,14 @@ function stream_resolve_include_path(string $filename): string
  */
 function stream_set_blocking($stream, bool $enable): void
 {
-    error_clear_last();
-    $safeResult = \stream_set_blocking($stream, $enable);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_set_blocking($stream, $enable);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -224,10 +268,14 @@ function stream_set_blocking($stream, bool $enable): void
  */
 function stream_set_timeout($stream, int $seconds, int $microseconds = 0): void
 {
-    error_clear_last();
-    $safeResult = \stream_set_timeout($stream, $seconds, $microseconds);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_set_timeout($stream, $seconds, $microseconds);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -242,16 +290,20 @@ function stream_set_timeout($stream, int $seconds, int $microseconds = 0): void
  */
 function stream_socket_accept($server_socket, ?float $timeout = null, ?string &$peername = null)
 {
-    error_clear_last();
-    if ($peername !== null) {
-        $safeResult = \stream_socket_accept($server_socket, $timeout, $peername);
-    } elseif ($timeout !== null) {
-        $safeResult = \stream_socket_accept($server_socket, $timeout);
-    } else {
-        $safeResult = \stream_socket_accept($server_socket);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($peername !== null) {
+            $safeResult = \stream_socket_accept($server_socket, $timeout, $peername);
+        } elseif ($timeout !== null) {
+            $safeResult = \stream_socket_accept($server_socket, $timeout);
+        } else {
+            $safeResult = \stream_socket_accept($server_socket);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -270,18 +322,22 @@ function stream_socket_accept($server_socket, ?float $timeout = null, ?string &$
  */
 function stream_socket_client(string $remote_socket, ?int &$errno = null, ?string &$errstr = null, ?float $timeout = null, int $flags = STREAM_CLIENT_CONNECT, $context = null)
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \stream_socket_client($remote_socket, $errno, $errstr, $timeout, $flags, $context);
-    } elseif ($flags !== STREAM_CLIENT_CONNECT) {
-        $safeResult = \stream_socket_client($remote_socket, $errno, $errstr, $timeout, $flags);
-    } elseif ($timeout !== null) {
-        $safeResult = \stream_socket_client($remote_socket, $errno, $errstr, $timeout);
-    } else {
-        $safeResult = \stream_socket_client($remote_socket, $errno, $errstr);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \stream_socket_client($remote_socket, $errno, $errstr, $timeout, $flags, $context);
+        } elseif ($flags !== STREAM_CLIENT_CONNECT) {
+            $safeResult = \stream_socket_client($remote_socket, $errno, $errstr, $timeout, $flags);
+        } elseif ($timeout !== null) {
+            $safeResult = \stream_socket_client($remote_socket, $errno, $errstr, $timeout);
+        } else {
+            $safeResult = \stream_socket_client($remote_socket, $errno, $errstr);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -296,10 +352,14 @@ function stream_socket_client(string $remote_socket, ?int &$errno = null, ?strin
  */
 function stream_socket_get_name($handle, bool $want_peer): string
 {
-    error_clear_last();
-    $safeResult = \stream_socket_get_name($handle, $want_peer);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_socket_get_name($handle, $want_peer);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -315,10 +375,14 @@ function stream_socket_get_name($handle, bool $want_peer): string
  */
 function stream_socket_pair(int $domain, int $type, int $protocol): array
 {
-    error_clear_last();
-    $safeResult = \stream_socket_pair($domain, $type, $protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_socket_pair($domain, $type, $protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -336,14 +400,18 @@ function stream_socket_pair(int $domain, int $type, int $protocol): array
  */
 function stream_socket_server(string $local_socket, ?int &$errno = null, ?string &$errstr = null, int $flags = STREAM_SERVER_BIND | STREAM_SERVER_LISTEN, $context = null)
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \stream_socket_server($local_socket, $errno, $errstr, $flags, $context);
-    } else {
-        $safeResult = \stream_socket_server($local_socket, $errno, $errstr, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \stream_socket_server($local_socket, $errno, $errstr, $flags, $context);
+        } else {
+            $safeResult = \stream_socket_server($local_socket, $errno, $errstr, $flags);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -357,10 +425,14 @@ function stream_socket_server(string $local_socket, ?int &$errno = null, ?string
  */
 function stream_socket_shutdown($stream, int $mode): void
 {
-    error_clear_last();
-    $safeResult = \stream_socket_shutdown($stream, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_socket_shutdown($stream, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -372,10 +444,14 @@ function stream_socket_shutdown($stream, int $mode): void
  */
 function stream_supports_lock($stream): void
 {
-    error_clear_last();
-    $safeResult = \stream_supports_lock($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_supports_lock($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -389,10 +465,14 @@ function stream_supports_lock($stream): void
  */
 function stream_wrapper_register(string $protocol, string $class, int $flags = 0): void
 {
-    error_clear_last();
-    $safeResult = \stream_wrapper_register($protocol, $class, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_wrapper_register($protocol, $class, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -404,10 +484,14 @@ function stream_wrapper_register(string $protocol, string $class, int $flags = 0
  */
 function stream_wrapper_restore(string $protocol): void
 {
-    error_clear_last();
-    $safeResult = \stream_wrapper_restore($protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_wrapper_restore($protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -419,9 +503,13 @@ function stream_wrapper_restore(string $protocol): void
  */
 function stream_wrapper_unregister(string $protocol): void
 {
-    error_clear_last();
-    $safeResult = \stream_wrapper_unregister($protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \stream_wrapper_unregister($protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
+        throw StreamException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

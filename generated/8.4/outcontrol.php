@@ -10,10 +10,14 @@ use Safe\Exceptions\OutcontrolException;
  */
 function ob_clean(): void
 {
-    error_clear_last();
-    $safeResult = \ob_clean();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ob_clean();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -24,10 +28,14 @@ function ob_clean(): void
  */
 function ob_end_clean(): void
 {
-    error_clear_last();
-    $safeResult = \ob_end_clean();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ob_end_clean();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -38,10 +46,14 @@ function ob_end_clean(): void
  */
 function ob_end_flush(): void
 {
-    error_clear_last();
-    $safeResult = \ob_end_flush();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ob_end_flush();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -52,10 +64,14 @@ function ob_end_flush(): void
  */
 function ob_flush(): void
 {
-    error_clear_last();
-    $safeResult = \ob_flush();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ob_flush();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -67,10 +83,14 @@ function ob_flush(): void
  */
 function ob_get_clean(): string
 {
-    error_clear_last();
-    $safeResult = \ob_get_clean();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ob_get_clean();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -83,10 +103,14 @@ function ob_get_clean(): string
  */
 function ob_get_flush(): string
 {
-    error_clear_last();
-    $safeResult = \ob_get_flush();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ob_get_flush();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -101,18 +125,22 @@ function ob_get_flush(): string
  */
 function ob_start($callback = null, int $chunk_size = 0, int $flags = PHP_OUTPUT_HANDLER_STDFLAGS): void
 {
-    error_clear_last();
-    if ($flags !== PHP_OUTPUT_HANDLER_STDFLAGS) {
-        $safeResult = \ob_start($callback, $chunk_size, $flags);
-    } elseif ($chunk_size !== 0) {
-        $safeResult = \ob_start($callback, $chunk_size);
-    } elseif ($callback !== null) {
-        $safeResult = \ob_start($callback);
-    } else {
-        $safeResult = \ob_start();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($flags !== PHP_OUTPUT_HANDLER_STDFLAGS) {
+            $safeResult = \ob_start($callback, $chunk_size, $flags);
+        } elseif ($chunk_size !== 0) {
+            $safeResult = \ob_start($callback, $chunk_size);
+        } elseif ($callback !== null) {
+            $safeResult = \ob_start($callback);
+        } else {
+            $safeResult = \ob_start();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -125,10 +153,14 @@ function ob_start($callback = null, int $chunk_size = 0, int $flags = PHP_OUTPUT
  */
 function output_add_rewrite_var(string $name, string $value): void
 {
-    error_clear_last();
-    $safeResult = \output_add_rewrite_var($name, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \output_add_rewrite_var($name, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -139,9 +171,13 @@ function output_add_rewrite_var(string $name, string $value): void
  */
 function output_reset_rewrite_vars(): void
 {
-    error_clear_last();
-    $safeResult = \output_reset_rewrite_vars();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \output_reset_rewrite_vars();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw OutcontrolException::createFromPhpError();
+        throw OutcontrolException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

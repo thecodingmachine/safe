@@ -14,14 +14,18 @@ use Safe\Exceptions\MailparseException;
  */
 function mailparse_msg_extract_part_file($mimemail, $filename, ?callable $callbackfunc = null): string
 {
-    error_clear_last();
-    if ($callbackfunc !== null) {
-        $safeResult = \mailparse_msg_extract_part_file($mimemail, $filename, $callbackfunc);
-    } else {
-        $safeResult = \mailparse_msg_extract_part_file($mimemail, $filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($callbackfunc !== null) {
+            $safeResult = \mailparse_msg_extract_part_file($mimemail, $filename, $callbackfunc);
+        } else {
+            $safeResult = \mailparse_msg_extract_part_file($mimemail, $filename);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw MailparseException::createFromPhpError();
+        throw MailparseException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -34,10 +38,14 @@ function mailparse_msg_extract_part_file($mimemail, $filename, ?callable $callba
  */
 function mailparse_msg_free($mimemail): void
 {
-    error_clear_last();
-    $safeResult = \mailparse_msg_free($mimemail);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \mailparse_msg_free($mimemail);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MailparseException::createFromPhpError();
+        throw MailparseException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -50,10 +58,14 @@ function mailparse_msg_free($mimemail): void
  */
 function mailparse_msg_parse_file(string $filename)
 {
-    error_clear_last();
-    $safeResult = \mailparse_msg_parse_file($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \mailparse_msg_parse_file($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MailparseException::createFromPhpError();
+        throw MailparseException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -67,10 +79,14 @@ function mailparse_msg_parse_file(string $filename)
  */
 function mailparse_msg_parse($mimemail, string $data): void
 {
-    error_clear_last();
-    $safeResult = \mailparse_msg_parse($mimemail, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \mailparse_msg_parse($mimemail, $data);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MailparseException::createFromPhpError();
+        throw MailparseException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -84,9 +100,13 @@ function mailparse_msg_parse($mimemail, string $data): void
  */
 function mailparse_stream_encode($sourcefp, $destfp, string $encoding): void
 {
-    error_clear_last();
-    $safeResult = \mailparse_stream_encode($sourcefp, $destfp, $encoding);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \mailparse_stream_encode($sourcefp, $destfp, $encoding);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MailparseException::createFromPhpError();
+        throw MailparseException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

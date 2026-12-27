@@ -41,4 +41,23 @@ class DateTimeTest extends TestCase
         $this->expectException(\Throwable::class);
         (new \Safe\DateTime())->modify('invalid date');
     }
+
+    public function testCreateFromFormatDoesNotReportAnUnrelatedEarlierError(): void
+    {
+        // PHPUnit's handler would keep the error out of error_get_last()
+        set_error_handler(null);
+        try {
+            @trigger_error('unrelated error', E_USER_WARNING);
+            $this->assertSame('unrelated error', error_get_last()['message'] ?? null);
+
+            \Safe\DateTime::createFromFormat('Y', 'zz');
+            $this->fail('Expected a DatetimeException');
+        } catch (DatetimeException $e) {
+            $this->assertSame('An error occurred', $e->getMessage());
+            $this->assertNotSame(__FILE__, $e->getFile());
+        } finally {
+            error_clear_last();
+            restore_error_handler();
+        }
+    }
 }

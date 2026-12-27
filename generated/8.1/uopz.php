@@ -12,10 +12,14 @@ use Safe\Exceptions\UopzException;
  */
 function uopz_extend(string $class, string $parent): void
 {
-    error_clear_last();
-    $safeResult = \uopz_extend($class, $parent);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \uopz_extend($class, $parent);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UopzException::createFromPhpError();
+        throw UopzException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,9 +32,13 @@ function uopz_extend(string $class, string $parent): void
  */
 function uopz_implement(string $class, string $interface): void
 {
-    error_clear_last();
-    $safeResult = \uopz_implement($class, $interface);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \uopz_implement($class, $interface);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw UopzException::createFromPhpError();
+        throw UopzException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

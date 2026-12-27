@@ -13,10 +13,14 @@ use Safe\Exceptions\SsdeepException;
  */
 function ssdeep_fuzzy_compare(string $signature1, string $signature2): int
 {
-    error_clear_last();
-    $safeResult = \ssdeep_fuzzy_compare($signature1, $signature2);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ssdeep_fuzzy_compare($signature1, $signature2);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SsdeepException::createFromPhpError();
+        throw SsdeepException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -30,10 +34,14 @@ function ssdeep_fuzzy_compare(string $signature1, string $signature2): int
  */
 function ssdeep_fuzzy_hash_filename(string $file_name): string
 {
-    error_clear_last();
-    $safeResult = \ssdeep_fuzzy_hash_filename($file_name);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ssdeep_fuzzy_hash_filename($file_name);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SsdeepException::createFromPhpError();
+        throw SsdeepException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -47,10 +55,14 @@ function ssdeep_fuzzy_hash_filename(string $file_name): string
  */
 function ssdeep_fuzzy_hash(string $to_hash): string
 {
-    error_clear_last();
-    $safeResult = \ssdeep_fuzzy_hash($to_hash);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ssdeep_fuzzy_hash($to_hash);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SsdeepException::createFromPhpError();
+        throw SsdeepException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

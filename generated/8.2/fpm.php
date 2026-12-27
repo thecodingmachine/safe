@@ -10,10 +10,14 @@ use Safe\Exceptions\FpmException;
  */
 function fastcgi_finish_request(): void
 {
-    error_clear_last();
-    $safeResult = \fastcgi_finish_request();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fastcgi_finish_request();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FpmException::createFromPhpError();
+        throw FpmException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -25,10 +29,14 @@ function fastcgi_finish_request(): void
  */
 function fpm_get_status(): array
 {
-    error_clear_last();
-    $safeResult = \fpm_get_status();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fpm_get_status();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FpmException::createFromPhpError();
+        throw FpmException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

@@ -10,10 +10,14 @@ use Safe\Exceptions\SessionException;
  */
 function session_abort(): void
 {
-    error_clear_last();
-    $safeResult = \session_abort();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_abort();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -72,10 +76,14 @@ function session_create_id(string $prefix = "")
  */
 function session_decode(string $data): void
 {
-    error_clear_last();
-    $safeResult = \session_decode($data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_decode($data);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -86,10 +94,14 @@ function session_decode(string $data): void
  */
 function session_destroy(): void
 {
-    error_clear_last();
-    $safeResult = \session_destroy();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_destroy();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -101,10 +113,14 @@ function session_destroy(): void
  */
 function session_encode(): string
 {
-    error_clear_last();
-    $safeResult = \session_encode();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_encode();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -117,10 +133,14 @@ function session_encode(): string
  */
 function session_gc(): int
 {
-    error_clear_last();
-    $safeResult = \session_gc();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_gc();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -184,10 +204,14 @@ function session_name(?string $name = null)
  */
 function session_regenerate_id(bool $delete_old_session = false): void
 {
-    error_clear_last();
-    $safeResult = \session_regenerate_id($delete_old_session);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_regenerate_id($delete_old_session);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -198,10 +222,14 @@ function session_regenerate_id(bool $delete_old_session = false): void
  */
 function session_reset(): void
 {
-    error_clear_last();
-    $safeResult = \session_reset();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_reset();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -230,10 +258,14 @@ function session_save_path(?string $path = null)
  */
 function session_start(array $options = []): void
 {
-    error_clear_last();
-    $safeResult = \session_start($options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_start($options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -244,10 +276,14 @@ function session_start(array $options = []): void
  */
 function session_unset(): void
 {
-    error_clear_last();
-    $safeResult = \session_unset();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \session_unset();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SessionException::createFromPhpError();
+        throw SessionException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 

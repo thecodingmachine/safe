@@ -12,10 +12,14 @@ use Safe\Exceptions\StringsException;
  */
 function convert_uudecode(string $string): string
 {
-    error_clear_last();
-    $safeResult = \convert_uudecode($string);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \convert_uudecode($string);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StringsException::createFromPhpError();
+        throw StringsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -29,10 +33,14 @@ function convert_uudecode(string $string): string
  */
 function hex2bin(string $string): string
 {
-    error_clear_last();
-    $safeResult = \hex2bin($string);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \hex2bin($string);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StringsException::createFromPhpError();
+        throw StringsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -47,10 +55,14 @@ function hex2bin(string $string): string
  */
 function md5_file(string $filename, bool $binary = false): string
 {
-    error_clear_last();
-    $safeResult = \md5_file($filename, $binary);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \md5_file($filename, $binary);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StringsException::createFromPhpError();
+        throw StringsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -65,10 +77,14 @@ function md5_file(string $filename, bool $binary = false): string
  */
 function sha1_file(string $filename, bool $binary = false): string
 {
-    error_clear_last();
-    $safeResult = \sha1_file($filename, $binary);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sha1_file($filename, $binary);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw StringsException::createFromPhpError();
+        throw StringsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

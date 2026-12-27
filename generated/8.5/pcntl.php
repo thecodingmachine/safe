@@ -12,14 +12,18 @@ use Safe\Exceptions\PcntlException;
  */
 function pcntl_getcpuaffinity(?int $pid = null)
 {
-    error_clear_last();
-    if ($pid !== null) {
-        $safeResult = \pcntl_getcpuaffinity($pid);
-    } else {
-        $safeResult = \pcntl_getcpuaffinity();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($pid !== null) {
+            $safeResult = \pcntl_getcpuaffinity($pid);
+        } else {
+            $safeResult = \pcntl_getcpuaffinity();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -34,16 +38,20 @@ function pcntl_getcpuaffinity(?int $pid = null)
  */
 function pcntl_getpriority(?int $process_id = null, int $mode = PRIO_PROCESS): int
 {
-    error_clear_last();
-    if ($mode !== PRIO_PROCESS) {
-        $safeResult = \pcntl_getpriority($process_id, $mode);
-    } elseif ($process_id !== null) {
-        $safeResult = \pcntl_getpriority($process_id);
-    } else {
-        $safeResult = \pcntl_getpriority();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($mode !== PRIO_PROCESS) {
+            $safeResult = \pcntl_getpriority($process_id, $mode);
+        } elseif ($process_id !== null) {
+            $safeResult = \pcntl_getpriority($process_id);
+        } else {
+            $safeResult = \pcntl_getpriority();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -57,16 +65,20 @@ function pcntl_getpriority(?int $process_id = null, int $mode = PRIO_PROCESS): i
  */
 function pcntl_setcpuaffinity(?int $pid = null, ?array $hmask = null): void
 {
-    error_clear_last();
-    if ($hmask !== null) {
-        $safeResult = \pcntl_setcpuaffinity($pid, $hmask);
-    } elseif ($pid !== null) {
-        $safeResult = \pcntl_setcpuaffinity($pid);
-    } else {
-        $safeResult = \pcntl_setcpuaffinity();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($hmask !== null) {
+            $safeResult = \pcntl_setcpuaffinity($pid, $hmask);
+        } elseif ($pid !== null) {
+            $safeResult = \pcntl_setcpuaffinity($pid);
+        } else {
+            $safeResult = \pcntl_setcpuaffinity();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -80,16 +92,20 @@ function pcntl_setcpuaffinity(?int $pid = null, ?array $hmask = null): void
  */
 function pcntl_setpriority(int $priority, ?int $process_id = null, int $mode = PRIO_PROCESS): void
 {
-    error_clear_last();
-    if ($mode !== PRIO_PROCESS) {
-        $safeResult = \pcntl_setpriority($priority, $process_id, $mode);
-    } elseif ($process_id !== null) {
-        $safeResult = \pcntl_setpriority($priority, $process_id);
-    } else {
-        $safeResult = \pcntl_setpriority($priority);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($mode !== PRIO_PROCESS) {
+            $safeResult = \pcntl_setpriority($priority, $process_id, $mode);
+        } elseif ($process_id !== null) {
+            $safeResult = \pcntl_setpriority($priority, $process_id);
+        } else {
+            $safeResult = \pcntl_setpriority($priority);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -100,10 +116,14 @@ function pcntl_setpriority(int $priority, ?int $process_id = null, int $mode = P
  */
 function pcntl_signal_dispatch(): void
 {
-    error_clear_last();
-    $safeResult = \pcntl_signal_dispatch();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pcntl_signal_dispatch();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -117,10 +137,14 @@ function pcntl_signal_dispatch(): void
  */
 function pcntl_signal(int $signal, $handler, bool $restart_syscalls = true): void
 {
-    error_clear_last();
-    $safeResult = \pcntl_signal($signal, $handler, $restart_syscalls);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pcntl_signal($signal, $handler, $restart_syscalls);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -134,10 +158,14 @@ function pcntl_signal(int $signal, $handler, bool $restart_syscalls = true): voi
  */
 function pcntl_sigprocmask(int $mode, array $signals, ?array &$old_signals = null): void
 {
-    error_clear_last();
-    $safeResult = \pcntl_sigprocmask($mode, $signals, $old_signals);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pcntl_sigprocmask($mode, $signals, $old_signals);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -153,10 +181,14 @@ function pcntl_sigprocmask(int $mode, array $signals, ?array &$old_signals = nul
  */
 function pcntl_sigtimedwait(array $signals, ?array &$info = [], int $seconds = 0, int $nanoseconds = 0): int
 {
-    error_clear_last();
-    $safeResult = \pcntl_sigtimedwait($signals, $info, $seconds, $nanoseconds);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pcntl_sigtimedwait($signals, $info, $seconds, $nanoseconds);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -171,10 +203,14 @@ function pcntl_sigtimedwait(array $signals, ?array &$info = [], int $seconds = 0
  */
 function pcntl_sigwaitinfo(array $signals, ?array &$info = []): int
 {
-    error_clear_last();
-    $safeResult = \pcntl_sigwaitinfo($signals, $info);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pcntl_sigwaitinfo($signals, $info);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw PcntlException::createFromPhpError();
+        throw PcntlException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

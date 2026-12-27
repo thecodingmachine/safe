@@ -13,10 +13,14 @@ use Safe\Exceptions\RnpException;
  */
 function rnp_decrypt(\RnpFFI $ffi, string $input): string
 {
-    error_clear_last();
-    $safeResult = \rnp_decrypt($ffi, $input);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_decrypt($ffi, $input);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -31,10 +35,14 @@ function rnp_decrypt(\RnpFFI $ffi, string $input): string
  */
 function rnp_dump_packets_to_json(string $input, int $flags): string
 {
-    error_clear_last();
-    $safeResult = \rnp_dump_packets_to_json($input, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_dump_packets_to_json($input, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -49,10 +57,14 @@ function rnp_dump_packets_to_json(string $input, int $flags): string
  */
 function rnp_dump_packets(string $input, int $flags): string
 {
-    error_clear_last();
-    $safeResult = \rnp_dump_packets($input, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_dump_packets($input, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -67,10 +79,14 @@ function rnp_dump_packets(string $input, int $flags): string
  */
 function rnp_ffi_create(string $pub_format, string $sec_format): \RnpFFI
 {
-    error_clear_last();
-    $safeResult = \rnp_ffi_create($pub_format, $sec_format);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_ffi_create($pub_format, $sec_format);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -84,10 +100,14 @@ function rnp_ffi_create(string $pub_format, string $sec_format): \RnpFFI
  */
 function rnp_ffi_set_pass_provider(\RnpFFI $ffi, callable $password_callback): void
 {
-    error_clear_last();
-    $safeResult = \rnp_ffi_set_pass_provider($ffi, $password_callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_ffi_set_pass_provider($ffi, $password_callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -102,10 +122,14 @@ function rnp_ffi_set_pass_provider(\RnpFFI $ffi, callable $password_callback): v
  */
 function rnp_import_keys(\RnpFFI $ffi, string $input, int $flags): string
 {
-    error_clear_last();
-    $safeResult = \rnp_import_keys($ffi, $input, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_import_keys($ffi, $input, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -121,10 +145,14 @@ function rnp_import_keys(\RnpFFI $ffi, string $input, int $flags): string
  */
 function rnp_import_signatures(\RnpFFI $ffi, string $input, int $flags): string
 {
-    error_clear_last();
-    $safeResult = \rnp_import_signatures($ffi, $input, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_import_signatures($ffi, $input, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -142,10 +170,14 @@ function rnp_import_signatures(\RnpFFI $ffi, string $input, int $flags): string
  */
 function rnp_key_export_autocrypt(\RnpFFI $ffi, string $key_fp, string $subkey_fp, string $uid, int $flags): string
 {
-    error_clear_last();
-    $safeResult = \rnp_key_export_autocrypt($ffi, $key_fp, $subkey_fp, $uid, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_key_export_autocrypt($ffi, $key_fp, $subkey_fp, $uid, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -162,14 +194,18 @@ function rnp_key_export_autocrypt(\RnpFFI $ffi, string $key_fp, string $subkey_f
  */
 function rnp_key_export_revocation(\RnpFFI $ffi, string $key_fp, int $flags, ?array $options = null): string
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_key_export_revocation($ffi, $key_fp, $flags, $options);
-    } else {
-        $safeResult = \rnp_key_export_revocation($ffi, $key_fp, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_key_export_revocation($ffi, $key_fp, $flags, $options);
+        } else {
+            $safeResult = \rnp_key_export_revocation($ffi, $key_fp, $flags);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -185,10 +221,14 @@ function rnp_key_export_revocation(\RnpFFI $ffi, string $key_fp, int $flags, ?ar
  */
 function rnp_key_export(\RnpFFI $ffi, string $key_fp, int $flags): string
 {
-    error_clear_last();
-    $safeResult = \rnp_key_export($ffi, $key_fp, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_key_export($ffi, $key_fp, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -203,10 +243,14 @@ function rnp_key_export(\RnpFFI $ffi, string $key_fp, int $flags): string
  */
 function rnp_key_get_info(\RnpFFI $ffi, string $key_fp): array
 {
-    error_clear_last();
-    $safeResult = \rnp_key_get_info($ffi, $key_fp);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_key_get_info($ffi, $key_fp);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -221,10 +265,14 @@ function rnp_key_get_info(\RnpFFI $ffi, string $key_fp): array
  */
 function rnp_key_remove(\RnpFFI $ffi, string $key_fp, int $flags): void
 {
-    error_clear_last();
-    $safeResult = \rnp_key_remove($ffi, $key_fp, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_key_remove($ffi, $key_fp, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -239,14 +287,18 @@ function rnp_key_remove(\RnpFFI $ffi, string $key_fp, int $flags): void
  */
 function rnp_key_revoke(\RnpFFI $ffi, string $key_fp, int $flags, ?array $options = null): void
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_key_revoke($ffi, $key_fp, $flags, $options);
-    } else {
-        $safeResult = \rnp_key_revoke($ffi, $key_fp, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_key_revoke($ffi, $key_fp, $flags, $options);
+        } else {
+            $safeResult = \rnp_key_revoke($ffi, $key_fp, $flags);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -260,10 +312,14 @@ function rnp_key_revoke(\RnpFFI $ffi, string $key_fp, int $flags, ?array $option
  */
 function rnp_list_keys(\RnpFFI $ffi, string $identifier_type): array
 {
-    error_clear_last();
-    $safeResult = \rnp_list_keys($ffi, $identifier_type);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_list_keys($ffi, $identifier_type);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -279,10 +335,14 @@ function rnp_list_keys(\RnpFFI $ffi, string $identifier_type): array
  */
 function rnp_load_keys_from_path(\RnpFFI $ffi, string $format, string $input_path, int $flags): void
 {
-    error_clear_last();
-    $safeResult = \rnp_load_keys_from_path($ffi, $format, $input_path, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_load_keys_from_path($ffi, $format, $input_path, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -297,10 +357,14 @@ function rnp_load_keys_from_path(\RnpFFI $ffi, string $format, string $input_pat
  */
 function rnp_load_keys(\RnpFFI $ffi, string $format, string $input, int $flags): void
 {
-    error_clear_last();
-    $safeResult = \rnp_load_keys($ffi, $format, $input, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_load_keys($ffi, $format, $input, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -315,10 +379,14 @@ function rnp_load_keys(\RnpFFI $ffi, string $format, string $input, int $flags):
  */
 function rnp_locate_key(\RnpFFI $ffi, string $identifier_type, string $identifier): string
 {
-    error_clear_last();
-    $safeResult = \rnp_locate_key($ffi, $identifier_type, $identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_locate_key($ffi, $identifier_type, $identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -335,14 +403,18 @@ function rnp_locate_key(\RnpFFI $ffi, string $identifier_type, string $identifie
  */
 function rnp_op_encrypt(\RnpFFI $ffi, string $message, array $recipient_keys_fp, ?array $options = null): string
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_op_encrypt($ffi, $message, $recipient_keys_fp, $options);
-    } else {
-        $safeResult = \rnp_op_encrypt($ffi, $message, $recipient_keys_fp);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_op_encrypt($ffi, $message, $recipient_keys_fp, $options);
+        } else {
+            $safeResult = \rnp_op_encrypt($ffi, $message, $recipient_keys_fp);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -360,16 +432,20 @@ function rnp_op_encrypt(\RnpFFI $ffi, string $message, array $recipient_keys_fp,
  */
 function rnp_op_generate_key(\RnpFFI $ffi, string $userid, string $key_alg, ?string $sub_alg = null, ?array $options = null): string
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_op_generate_key($ffi, $userid, $key_alg, $sub_alg, $options);
-    } elseif ($sub_alg !== null) {
-        $safeResult = \rnp_op_generate_key($ffi, $userid, $key_alg, $sub_alg);
-    } else {
-        $safeResult = \rnp_op_generate_key($ffi, $userid, $key_alg);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_op_generate_key($ffi, $userid, $key_alg, $sub_alg, $options);
+        } elseif ($sub_alg !== null) {
+            $safeResult = \rnp_op_generate_key($ffi, $userid, $key_alg, $sub_alg);
+        } else {
+            $safeResult = \rnp_op_generate_key($ffi, $userid, $key_alg);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -386,14 +462,18 @@ function rnp_op_generate_key(\RnpFFI $ffi, string $userid, string $key_alg, ?str
  */
 function rnp_op_sign_cleartext(\RnpFFI $ffi, string $data, array $keys_fp, ?array $options = null): string
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_op_sign_cleartext($ffi, $data, $keys_fp, $options);
-    } else {
-        $safeResult = \rnp_op_sign_cleartext($ffi, $data, $keys_fp);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_op_sign_cleartext($ffi, $data, $keys_fp, $options);
+        } else {
+            $safeResult = \rnp_op_sign_cleartext($ffi, $data, $keys_fp);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -410,14 +490,18 @@ function rnp_op_sign_cleartext(\RnpFFI $ffi, string $data, array $keys_fp, ?arra
  */
 function rnp_op_sign_detached(\RnpFFI $ffi, string $data, array $keys_fp, ?array $options = null): string
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_op_sign_detached($ffi, $data, $keys_fp, $options);
-    } else {
-        $safeResult = \rnp_op_sign_detached($ffi, $data, $keys_fp);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_op_sign_detached($ffi, $data, $keys_fp, $options);
+        } else {
+            $safeResult = \rnp_op_sign_detached($ffi, $data, $keys_fp);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -434,14 +518,18 @@ function rnp_op_sign_detached(\RnpFFI $ffi, string $data, array $keys_fp, ?array
  */
 function rnp_op_sign(\RnpFFI $ffi, string $data, array $keys_fp, ?array $options = null): string
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \rnp_op_sign($ffi, $data, $keys_fp, $options);
-    } else {
-        $safeResult = \rnp_op_sign($ffi, $data, $keys_fp);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \rnp_op_sign($ffi, $data, $keys_fp, $options);
+        } else {
+            $safeResult = \rnp_op_sign($ffi, $data, $keys_fp);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -457,10 +545,14 @@ function rnp_op_sign(\RnpFFI $ffi, string $data, array $keys_fp, ?array $options
  */
 function rnp_op_verify_detached(\RnpFFI $ffi, string $data, string $signature): array
 {
-    error_clear_last();
-    $safeResult = \rnp_op_verify_detached($ffi, $data, $signature);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_op_verify_detached($ffi, $data, $signature);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -475,10 +567,14 @@ function rnp_op_verify_detached(\RnpFFI $ffi, string $data, string $signature): 
  */
 function rnp_op_verify(\RnpFFI $ffi, string $data): array
 {
-    error_clear_last();
-    $safeResult = \rnp_op_verify($ffi, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_op_verify($ffi, $data);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -494,10 +590,14 @@ function rnp_op_verify(\RnpFFI $ffi, string $data): array
  */
 function rnp_save_keys_to_path(\RnpFFI $ffi, string $format, string $output_path, int $flags): void
 {
-    error_clear_last();
-    $safeResult = \rnp_save_keys_to_path($ffi, $format, $output_path, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_save_keys_to_path($ffi, $format, $output_path, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -512,10 +612,14 @@ function rnp_save_keys_to_path(\RnpFFI $ffi, string $format, string $output_path
  */
 function rnp_save_keys(\RnpFFI $ffi, string $format, string &$output, int $flags): void
 {
-    error_clear_last();
-    $safeResult = \rnp_save_keys($ffi, $format, $output, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_save_keys($ffi, $format, $output, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -528,10 +632,14 @@ function rnp_save_keys(\RnpFFI $ffi, string $format, string &$output, int $flags
  */
 function rnp_supported_features(string $type): string
 {
-    error_clear_last();
-    $safeResult = \rnp_supported_features($type);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rnp_supported_features($type);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw RnpException::createFromPhpError();
+        throw RnpException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

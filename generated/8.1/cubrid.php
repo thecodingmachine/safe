@@ -14,14 +14,18 @@ use Safe\Exceptions\CubridException;
  */
 function cubrid_bind($req_identifier, int $bind_index, $bind_value, ?string $bind_value_type = null): void
 {
-    error_clear_last();
-    if ($bind_value_type !== null) {
-        $safeResult = \cubrid_bind($req_identifier, $bind_index, $bind_value, $bind_value_type);
-    } else {
-        $safeResult = \cubrid_bind($req_identifier, $bind_index, $bind_value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($bind_value_type !== null) {
+            $safeResult = \cubrid_bind($req_identifier, $bind_index, $bind_value, $bind_value_type);
+        } else {
+            $safeResult = \cubrid_bind($req_identifier, $bind_index, $bind_value);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -36,10 +40,14 @@ function cubrid_bind($req_identifier, int $bind_index, $bind_value, ?string $bin
  */
 function cubrid_col_size($conn_identifier, string $oid, string $attr_name): int
 {
-    error_clear_last();
-    $safeResult = \cubrid_col_size($conn_identifier, $oid, $attr_name);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_col_size($conn_identifier, $oid, $attr_name);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -53,10 +61,14 @@ function cubrid_col_size($conn_identifier, string $oid, string $attr_name): int
  */
 function cubrid_column_names($req_identifier): array
 {
-    error_clear_last();
-    $safeResult = \cubrid_column_names($req_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_column_names($req_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -70,10 +82,14 @@ function cubrid_column_names($req_identifier): array
  */
 function cubrid_column_types($req_identifier): array
 {
-    error_clear_last();
-    $safeResult = \cubrid_column_types($req_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_column_types($req_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -86,10 +102,14 @@ function cubrid_column_types($req_identifier): array
  */
 function cubrid_commit($conn_identifier): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_commit($conn_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_commit($conn_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -105,18 +125,22 @@ function cubrid_commit($conn_identifier): void
  */
 function cubrid_connect_with_url(string $conn_url, ?string $userid = null, ?string $passwd = null, bool $new_link = false)
 {
-    error_clear_last();
-    if ($new_link !== false) {
-        $safeResult = \cubrid_connect_with_url($conn_url, $userid, $passwd, $new_link);
-    } elseif ($passwd !== null) {
-        $safeResult = \cubrid_connect_with_url($conn_url, $userid, $passwd);
-    } elseif ($userid !== null) {
-        $safeResult = \cubrid_connect_with_url($conn_url, $userid);
-    } else {
-        $safeResult = \cubrid_connect_with_url($conn_url);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($new_link !== false) {
+            $safeResult = \cubrid_connect_with_url($conn_url, $userid, $passwd, $new_link);
+        } elseif ($passwd !== null) {
+            $safeResult = \cubrid_connect_with_url($conn_url, $userid, $passwd);
+        } elseif ($userid !== null) {
+            $safeResult = \cubrid_connect_with_url($conn_url, $userid);
+        } else {
+            $safeResult = \cubrid_connect_with_url($conn_url);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -135,18 +159,22 @@ function cubrid_connect_with_url(string $conn_url, ?string $userid = null, ?stri
  */
 function cubrid_connect(string $host, int $port, string $dbname, ?string $userid = null, ?string $passwd = null, bool $new_link = false)
 {
-    error_clear_last();
-    if ($new_link !== false) {
-        $safeResult = \cubrid_connect($host, $port, $dbname, $userid, $passwd, $new_link);
-    } elseif ($passwd !== null) {
-        $safeResult = \cubrid_connect($host, $port, $dbname, $userid, $passwd);
-    } elseif ($userid !== null) {
-        $safeResult = \cubrid_connect($host, $port, $dbname, $userid);
-    } else {
-        $safeResult = \cubrid_connect($host, $port, $dbname);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($new_link !== false) {
+            $safeResult = \cubrid_connect($host, $port, $dbname, $userid, $passwd, $new_link);
+        } elseif ($passwd !== null) {
+            $safeResult = \cubrid_connect($host, $port, $dbname, $userid, $passwd);
+        } elseif ($userid !== null) {
+            $safeResult = \cubrid_connect($host, $port, $dbname, $userid);
+        } else {
+            $safeResult = \cubrid_connect($host, $port, $dbname);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -160,10 +188,14 @@ function cubrid_connect(string $host, int $port, string $dbname, ?string $userid
  */
 function cubrid_current_oid($req_identifier): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_current_oid($req_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_current_oid($req_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -176,14 +208,18 @@ function cubrid_current_oid($req_identifier): string
  */
 function cubrid_disconnect($conn_identifier = null): void
 {
-    error_clear_last();
-    if ($conn_identifier !== null) {
-        $safeResult = \cubrid_disconnect($conn_identifier);
-    } else {
-        $safeResult = \cubrid_disconnect();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($conn_identifier !== null) {
+            $safeResult = \cubrid_disconnect($conn_identifier);
+        } else {
+            $safeResult = \cubrid_disconnect();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -196,10 +232,14 @@ function cubrid_disconnect($conn_identifier = null): void
  */
 function cubrid_drop($conn_identifier, string $oid): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_drop($conn_identifier, $oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_drop($conn_identifier, $oid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -211,10 +251,14 @@ function cubrid_drop($conn_identifier, string $oid): void
  */
 function cubrid_free_result($req_identifier): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_free_result($req_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_free_result($req_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -227,10 +271,14 @@ function cubrid_free_result($req_identifier): void
  */
 function cubrid_get_charset($conn_identifier): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_get_charset($conn_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_get_charset($conn_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -245,10 +293,14 @@ function cubrid_get_charset($conn_identifier): string
  */
 function cubrid_get_class_name($conn_identifier, string $oid): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_get_class_name($conn_identifier, $oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_get_class_name($conn_identifier, $oid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -261,10 +313,14 @@ function cubrid_get_class_name($conn_identifier, string $oid): string
  */
 function cubrid_get_client_info(): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_get_client_info();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_get_client_info();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -278,10 +334,14 @@ function cubrid_get_client_info(): string
  */
 function cubrid_get_db_parameter($conn_identifier): array
 {
-    error_clear_last();
-    $safeResult = \cubrid_get_db_parameter($conn_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_get_db_parameter($conn_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -295,10 +355,14 @@ function cubrid_get_db_parameter($conn_identifier): array
  */
 function cubrid_get_query_timeout($req_identifier): int
 {
-    error_clear_last();
-    $safeResult = \cubrid_get_query_timeout($req_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_get_query_timeout($req_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -312,10 +376,14 @@ function cubrid_get_query_timeout($req_identifier): int
  */
 function cubrid_get_server_info($conn_identifier): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_get_server_info($conn_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_get_server_info($conn_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -329,14 +397,18 @@ function cubrid_get_server_info($conn_identifier): string
  */
 function cubrid_insert_id($conn_identifier = null): string
 {
-    error_clear_last();
-    if ($conn_identifier !== null) {
-        $safeResult = \cubrid_insert_id($conn_identifier);
-    } else {
-        $safeResult = \cubrid_insert_id();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($conn_identifier !== null) {
+            $safeResult = \cubrid_insert_id($conn_identifier);
+        } else {
+            $safeResult = \cubrid_insert_id();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -349,10 +421,14 @@ function cubrid_insert_id($conn_identifier = null): string
  */
 function cubrid_lob_close(array $lob_identifier_array): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob_close($lob_identifier_array);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob_close($lob_identifier_array);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -366,10 +442,14 @@ function cubrid_lob_close(array $lob_identifier_array): void
  */
 function cubrid_lob_export($conn_identifier, $lob_identifier, string $path_name): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob_export($conn_identifier, $lob_identifier, $path_name);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob_export($conn_identifier, $lob_identifier, $path_name);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -383,10 +463,14 @@ function cubrid_lob_export($conn_identifier, $lob_identifier, string $path_name)
  */
 function cubrid_lob_get($conn_identifier, string $sql): array
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob_get($conn_identifier, $sql);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob_get($conn_identifier, $sql);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -400,10 +484,14 @@ function cubrid_lob_get($conn_identifier, string $sql): array
  */
 function cubrid_lob_send($conn_identifier, $lob_identifier): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob_send($conn_identifier, $lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob_send($conn_identifier, $lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -416,10 +504,14 @@ function cubrid_lob_send($conn_identifier, $lob_identifier): void
  */
 function cubrid_lob_size($lob_identifier): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob_size($lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob_size($lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -435,14 +527,18 @@ function cubrid_lob_size($lob_identifier): string
  */
 function cubrid_lob2_bind($req_identifier, int $bind_index, $bind_value, ?string $bind_value_type = null): void
 {
-    error_clear_last();
-    if ($bind_value_type !== null) {
-        $safeResult = \cubrid_lob2_bind($req_identifier, $bind_index, $bind_value, $bind_value_type);
-    } else {
-        $safeResult = \cubrid_lob2_bind($req_identifier, $bind_index, $bind_value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($bind_value_type !== null) {
+            $safeResult = \cubrid_lob2_bind($req_identifier, $bind_index, $bind_value, $bind_value_type);
+        } else {
+            $safeResult = \cubrid_lob2_bind($req_identifier, $bind_index, $bind_value);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -454,10 +550,14 @@ function cubrid_lob2_bind($req_identifier, int $bind_index, $bind_value, ?string
  */
 function cubrid_lob2_close($lob_identifier): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_close($lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_close($lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -470,10 +570,14 @@ function cubrid_lob2_close($lob_identifier): void
  */
 function cubrid_lob2_export($lob_identifier, string $file_name): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_export($lob_identifier, $file_name);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_export($lob_identifier, $file_name);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -486,10 +590,14 @@ function cubrid_lob2_export($lob_identifier, string $file_name): void
  */
 function cubrid_lob2_import($lob_identifier, string $file_name): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_import($lob_identifier, $file_name);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_import($lob_identifier, $file_name);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -503,16 +611,20 @@ function cubrid_lob2_import($lob_identifier, string $file_name): void
  */
 function cubrid_lob2_new($conn_identifier = null, string $type = "BLOB")
 {
-    error_clear_last();
-    if ($type !== "BLOB") {
-        $safeResult = \cubrid_lob2_new($conn_identifier, $type);
-    } elseif ($conn_identifier !== null) {
-        $safeResult = \cubrid_lob2_new($conn_identifier);
-    } else {
-        $safeResult = \cubrid_lob2_new();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($type !== "BLOB") {
+            $safeResult = \cubrid_lob2_new($conn_identifier, $type);
+        } elseif ($conn_identifier !== null) {
+            $safeResult = \cubrid_lob2_new($conn_identifier);
+        } else {
+            $safeResult = \cubrid_lob2_new();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -527,10 +639,14 @@ function cubrid_lob2_new($conn_identifier = null, string $type = "BLOB")
  */
 function cubrid_lob2_read($lob_identifier, int $len): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_read($lob_identifier, $len);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_read($lob_identifier, $len);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === null) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -545,10 +661,14 @@ function cubrid_lob2_read($lob_identifier, int $len): string
  */
 function cubrid_lob2_seek($lob_identifier, int $offset, int $origin = CUBRID_CURSOR_CURRENT): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_seek($lob_identifier, $offset, $origin);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_seek($lob_identifier, $offset, $origin);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -562,10 +682,14 @@ function cubrid_lob2_seek($lob_identifier, int $offset, int $origin = CUBRID_CUR
  */
 function cubrid_lob2_seek64($lob_identifier, string $offset, int $origin = CUBRID_CURSOR_CURRENT): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_seek64($lob_identifier, $offset, $origin);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_seek64($lob_identifier, $offset, $origin);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -578,10 +702,14 @@ function cubrid_lob2_seek64($lob_identifier, string $offset, int $origin = CUBRI
  */
 function cubrid_lob2_size($lob_identifier): int
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_size($lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_size($lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -595,10 +723,14 @@ function cubrid_lob2_size($lob_identifier): int
  */
 function cubrid_lob2_size64($lob_identifier): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_size64($lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_size64($lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -612,10 +744,14 @@ function cubrid_lob2_size64($lob_identifier): string
  */
 function cubrid_lob2_tell($lob_identifier): int
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_tell($lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_tell($lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -629,10 +765,14 @@ function cubrid_lob2_tell($lob_identifier): int
  */
 function cubrid_lob2_tell64($lob_identifier): string
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_tell64($lob_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_tell64($lob_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -646,10 +786,14 @@ function cubrid_lob2_tell64($lob_identifier): string
  */
 function cubrid_lob2_write($lob_identifier, string $buf): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lob2_write($lob_identifier, $buf);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lob2_write($lob_identifier, $buf);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -662,10 +806,14 @@ function cubrid_lob2_write($lob_identifier, string $buf): void
  */
 function cubrid_lock_read($conn_identifier, string $oid): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lock_read($conn_identifier, $oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lock_read($conn_identifier, $oid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -678,10 +826,14 @@ function cubrid_lock_read($conn_identifier, string $oid): void
  */
 function cubrid_lock_write($conn_identifier, string $oid): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_lock_write($conn_identifier, $oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_lock_write($conn_identifier, $oid);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -696,10 +848,14 @@ function cubrid_lock_write($conn_identifier, string $oid): void
  */
 function cubrid_move_cursor($req_identifier, int $offset, int $origin = CUBRID_CURSOR_CURRENT): int
 {
-    error_clear_last();
-    $safeResult = \cubrid_move_cursor($req_identifier, $offset, $origin);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_move_cursor($req_identifier, $offset, $origin);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -712,10 +868,14 @@ function cubrid_move_cursor($req_identifier, int $offset, int $origin = CUBRID_C
  */
 function cubrid_next_result($result): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_next_result($result);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_next_result($result);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -730,16 +890,20 @@ function cubrid_next_result($result): void
  */
 function cubrid_pconnect_with_url(string $conn_url, ?string $userid = null, ?string $passwd = null)
 {
-    error_clear_last();
-    if ($passwd !== null) {
-        $safeResult = \cubrid_pconnect_with_url($conn_url, $userid, $passwd);
-    } elseif ($userid !== null) {
-        $safeResult = \cubrid_pconnect_with_url($conn_url, $userid);
-    } else {
-        $safeResult = \cubrid_pconnect_with_url($conn_url);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($passwd !== null) {
+            $safeResult = \cubrid_pconnect_with_url($conn_url, $userid, $passwd);
+        } elseif ($userid !== null) {
+            $safeResult = \cubrid_pconnect_with_url($conn_url, $userid);
+        } else {
+            $safeResult = \cubrid_pconnect_with_url($conn_url);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -757,16 +921,20 @@ function cubrid_pconnect_with_url(string $conn_url, ?string $userid = null, ?str
  */
 function cubrid_pconnect(string $host, int $port, string $dbname, ?string $userid = null, ?string $passwd = null)
 {
-    error_clear_last();
-    if ($passwd !== null) {
-        $safeResult = \cubrid_pconnect($host, $port, $dbname, $userid, $passwd);
-    } elseif ($userid !== null) {
-        $safeResult = \cubrid_pconnect($host, $port, $dbname, $userid);
-    } else {
-        $safeResult = \cubrid_pconnect($host, $port, $dbname);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($passwd !== null) {
+            $safeResult = \cubrid_pconnect($host, $port, $dbname, $userid, $passwd);
+        } elseif ($userid !== null) {
+            $safeResult = \cubrid_pconnect($host, $port, $dbname, $userid);
+        } else {
+            $safeResult = \cubrid_pconnect($host, $port, $dbname);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -782,10 +950,14 @@ function cubrid_pconnect(string $host, int $port, string $dbname, ?string $useri
  */
 function cubrid_prepare($conn_identifier, string $prepare_stmt, int $option = 0)
 {
-    error_clear_last();
-    $safeResult = \cubrid_prepare($conn_identifier, $prepare_stmt, $option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_prepare($conn_identifier, $prepare_stmt, $option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -801,16 +973,20 @@ function cubrid_prepare($conn_identifier, string $prepare_stmt, int $option = 0)
  */
 function cubrid_put($conn_identifier, string $oid, ?string $attr = null, $value = null): void
 {
-    error_clear_last();
-    if ($value !== null) {
-        $safeResult = \cubrid_put($conn_identifier, $oid, $attr, $value);
-    } elseif ($attr !== null) {
-        $safeResult = \cubrid_put($conn_identifier, $oid, $attr);
-    } else {
-        $safeResult = \cubrid_put($conn_identifier, $oid);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($value !== null) {
+            $safeResult = \cubrid_put($conn_identifier, $oid, $attr, $value);
+        } elseif ($attr !== null) {
+            $safeResult = \cubrid_put($conn_identifier, $oid, $attr);
+        } else {
+            $safeResult = \cubrid_put($conn_identifier, $oid);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -822,10 +998,14 @@ function cubrid_put($conn_identifier, string $oid, ?string $attr = null, $value 
  */
 function cubrid_rollback($conn_identifier): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_rollback($conn_identifier);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_rollback($conn_identifier);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -841,16 +1021,20 @@ function cubrid_rollback($conn_identifier): void
  */
 function cubrid_schema($conn_identifier, int $schema_type, ?string $class_name = null, ?string $attr_name = null): array
 {
-    error_clear_last();
-    if ($attr_name !== null) {
-        $safeResult = \cubrid_schema($conn_identifier, $schema_type, $class_name, $attr_name);
-    } elseif ($class_name !== null) {
-        $safeResult = \cubrid_schema($conn_identifier, $schema_type, $class_name);
-    } else {
-        $safeResult = \cubrid_schema($conn_identifier, $schema_type);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($attr_name !== null) {
+            $safeResult = \cubrid_schema($conn_identifier, $schema_type, $class_name, $attr_name);
+        } elseif ($class_name !== null) {
+            $safeResult = \cubrid_schema($conn_identifier, $schema_type, $class_name);
+        } else {
+            $safeResult = \cubrid_schema($conn_identifier, $schema_type);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -866,10 +1050,14 @@ function cubrid_schema($conn_identifier, int $schema_type, ?string $class_name =
  */
 function cubrid_seq_drop($conn_identifier, string $oid, string $attr_name, int $index): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_seq_drop($conn_identifier, $oid, $attr_name, $index);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_seq_drop($conn_identifier, $oid, $attr_name, $index);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -885,10 +1073,14 @@ function cubrid_seq_drop($conn_identifier, string $oid, string $attr_name, int $
  */
 function cubrid_seq_insert($conn_identifier, string $oid, string $attr_name, int $index, string $seq_element): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_seq_insert($conn_identifier, $oid, $attr_name, $index, $seq_element);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_seq_insert($conn_identifier, $oid, $attr_name, $index, $seq_element);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -904,10 +1096,14 @@ function cubrid_seq_insert($conn_identifier, string $oid, string $attr_name, int
  */
 function cubrid_seq_put($conn_identifier, string $oid, string $attr_name, int $index, string $seq_element): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_seq_put($conn_identifier, $oid, $attr_name, $index, $seq_element);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_seq_put($conn_identifier, $oid, $attr_name, $index, $seq_element);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -922,10 +1118,14 @@ function cubrid_seq_put($conn_identifier, string $oid, string $attr_name, int $i
  */
 function cubrid_set_add($conn_identifier, string $oid, string $attr_name, string $set_element): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_set_add($conn_identifier, $oid, $attr_name, $set_element);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_set_add($conn_identifier, $oid, $attr_name, $set_element);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -938,10 +1138,14 @@ function cubrid_set_add($conn_identifier, string $oid, string $attr_name, string
  */
 function cubrid_set_autocommit($conn_identifier, bool $mode): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_set_autocommit($conn_identifier, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_set_autocommit($conn_identifier, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -955,10 +1159,14 @@ function cubrid_set_autocommit($conn_identifier, bool $mode): void
  */
 function cubrid_set_db_parameter($conn_identifier, int $param_type, int $param_value): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_set_db_parameter($conn_identifier, $param_type, $param_value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_set_db_parameter($conn_identifier, $param_type, $param_value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -973,10 +1181,14 @@ function cubrid_set_db_parameter($conn_identifier, int $param_type, int $param_v
  */
 function cubrid_set_drop($conn_identifier, string $oid, string $attr_name, string $set_element): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_set_drop($conn_identifier, $oid, $attr_name, $set_element);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_set_drop($conn_identifier, $oid, $attr_name, $set_element);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -989,9 +1201,13 @@ function cubrid_set_drop($conn_identifier, string $oid, string $attr_name, strin
  */
 function cubrid_set_query_timeout($req_identifier, int $timeout): void
 {
-    error_clear_last();
-    $safeResult = \cubrid_set_query_timeout($req_identifier, $timeout);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cubrid_set_query_timeout($req_identifier, $timeout);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw CubridException::createFromPhpError();
+        throw CubridException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

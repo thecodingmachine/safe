@@ -11,10 +11,14 @@ use Safe\Exceptions\SqlsrvException;
  */
 function sqlsrv_begin_transaction($conn): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_begin_transaction($conn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_begin_transaction($conn);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -26,10 +30,14 @@ function sqlsrv_begin_transaction($conn): void
  */
 function sqlsrv_cancel($stmt): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_cancel($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_cancel($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -42,10 +50,14 @@ function sqlsrv_cancel($stmt): void
  */
 function sqlsrv_client_info($conn): array
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_client_info($conn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_client_info($conn);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -58,10 +70,14 @@ function sqlsrv_client_info($conn): array
  */
 function sqlsrv_close($conn): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_close($conn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_close($conn);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -73,10 +89,14 @@ function sqlsrv_close($conn): void
  */
 function sqlsrv_commit($conn): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_commit($conn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_commit($conn);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -89,10 +109,14 @@ function sqlsrv_commit($conn): void
  */
 function sqlsrv_configure(string $setting, $value): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_configure($setting, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_configure($setting, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -104,10 +128,14 @@ function sqlsrv_configure(string $setting, $value): void
  */
 function sqlsrv_execute($stmt): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_execute($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_execute($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -123,18 +151,22 @@ function sqlsrv_execute($stmt): void
  */
 function sqlsrv_fetch_array($stmt, ?int $fetchType = null, ?int $row = null, ?int $offset = null): ?array
 {
-    error_clear_last();
-    if ($offset !== null) {
-        $safeResult = \sqlsrv_fetch_array($stmt, $fetchType, $row, $offset);
-    } elseif ($row !== null) {
-        $safeResult = \sqlsrv_fetch_array($stmt, $fetchType, $row);
-    } elseif ($fetchType !== null) {
-        $safeResult = \sqlsrv_fetch_array($stmt, $fetchType);
-    } else {
-        $safeResult = \sqlsrv_fetch_array($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($offset !== null) {
+            $safeResult = \sqlsrv_fetch_array($stmt, $fetchType, $row, $offset);
+        } elseif ($row !== null) {
+            $safeResult = \sqlsrv_fetch_array($stmt, $fetchType, $row);
+        } elseif ($fetchType !== null) {
+            $safeResult = \sqlsrv_fetch_array($stmt, $fetchType);
+        } else {
+            $safeResult = \sqlsrv_fetch_array($stmt);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -152,20 +184,24 @@ function sqlsrv_fetch_array($stmt, ?int $fetchType = null, ?int $row = null, ?in
  */
 function sqlsrv_fetch_object($stmt, ?string $className = null, ?array $ctorParams = null, ?int $row = null, ?int $offset = null): ?object
 {
-    error_clear_last();
-    if ($offset !== null) {
-        $safeResult = \sqlsrv_fetch_object($stmt, $className, $ctorParams, $row, $offset);
-    } elseif ($row !== null) {
-        $safeResult = \sqlsrv_fetch_object($stmt, $className, $ctorParams, $row);
-    } elseif ($ctorParams !== null) {
-        $safeResult = \sqlsrv_fetch_object($stmt, $className, $ctorParams);
-    } elseif ($className !== null) {
-        $safeResult = \sqlsrv_fetch_object($stmt, $className);
-    } else {
-        $safeResult = \sqlsrv_fetch_object($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($offset !== null) {
+            $safeResult = \sqlsrv_fetch_object($stmt, $className, $ctorParams, $row, $offset);
+        } elseif ($row !== null) {
+            $safeResult = \sqlsrv_fetch_object($stmt, $className, $ctorParams, $row);
+        } elseif ($ctorParams !== null) {
+            $safeResult = \sqlsrv_fetch_object($stmt, $className, $ctorParams);
+        } elseif ($className !== null) {
+            $safeResult = \sqlsrv_fetch_object($stmt, $className);
+        } else {
+            $safeResult = \sqlsrv_fetch_object($stmt);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -181,16 +217,20 @@ function sqlsrv_fetch_object($stmt, ?string $className = null, ?array $ctorParam
  */
 function sqlsrv_fetch($stmt, ?int $row = null, ?int $offset = null): ?bool
 {
-    error_clear_last();
-    if ($offset !== null) {
-        $safeResult = \sqlsrv_fetch($stmt, $row, $offset);
-    } elseif ($row !== null) {
-        $safeResult = \sqlsrv_fetch($stmt, $row);
-    } else {
-        $safeResult = \sqlsrv_fetch($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($offset !== null) {
+            $safeResult = \sqlsrv_fetch($stmt, $row, $offset);
+        } elseif ($row !== null) {
+            $safeResult = \sqlsrv_fetch($stmt, $row);
+        } else {
+            $safeResult = \sqlsrv_fetch($stmt);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -203,10 +243,14 @@ function sqlsrv_fetch($stmt, ?int $row = null, ?int $offset = null): ?bool
  */
 function sqlsrv_free_stmt($stmt): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_free_stmt($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_free_stmt($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -221,14 +265,18 @@ function sqlsrv_free_stmt($stmt): void
  */
 function sqlsrv_get_field($stmt, int $fieldIndex, ?int $getAsType = null)
 {
-    error_clear_last();
-    if ($getAsType !== null) {
-        $safeResult = \sqlsrv_get_field($stmt, $fieldIndex, $getAsType);
-    } else {
-        $safeResult = \sqlsrv_get_field($stmt, $fieldIndex);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($getAsType !== null) {
+            $safeResult = \sqlsrv_get_field($stmt, $fieldIndex, $getAsType);
+        } else {
+            $safeResult = \sqlsrv_get_field($stmt, $fieldIndex);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -242,10 +290,14 @@ function sqlsrv_get_field($stmt, int $fieldIndex, ?int $getAsType = null)
  */
 function sqlsrv_next_result($stmt): ?bool
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_next_result($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_next_result($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -259,10 +311,14 @@ function sqlsrv_next_result($stmt): ?bool
  */
 function sqlsrv_num_fields($stmt): int
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_num_fields($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_num_fields($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -276,10 +332,14 @@ function sqlsrv_num_fields($stmt): int
  */
 function sqlsrv_num_rows($stmt): int
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_num_rows($stmt);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_num_rows($stmt);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -296,16 +356,20 @@ function sqlsrv_num_rows($stmt): int
  */
 function sqlsrv_prepare($conn, string $sql, ?array $params = null, ?array $options = null)
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \sqlsrv_prepare($conn, $sql, $params, $options);
-    } elseif ($params !== null) {
-        $safeResult = \sqlsrv_prepare($conn, $sql, $params);
-    } else {
-        $safeResult = \sqlsrv_prepare($conn, $sql);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \sqlsrv_prepare($conn, $sql, $params, $options);
+        } elseif ($params !== null) {
+            $safeResult = \sqlsrv_prepare($conn, $sql, $params);
+        } else {
+            $safeResult = \sqlsrv_prepare($conn, $sql);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -322,16 +386,20 @@ function sqlsrv_prepare($conn, string $sql, ?array $params = null, ?array $optio
  */
 function sqlsrv_query($conn, string $sql, ?array $params = null, ?array $options = null)
 {
-    error_clear_last();
-    if ($options !== null) {
-        $safeResult = \sqlsrv_query($conn, $sql, $params, $options);
-    } elseif ($params !== null) {
-        $safeResult = \sqlsrv_query($conn, $sql, $params);
-    } else {
-        $safeResult = \sqlsrv_query($conn, $sql);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($options !== null) {
+            $safeResult = \sqlsrv_query($conn, $sql, $params, $options);
+        } elseif ($params !== null) {
+            $safeResult = \sqlsrv_query($conn, $sql, $params);
+        } else {
+            $safeResult = \sqlsrv_query($conn, $sql);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -344,9 +412,13 @@ function sqlsrv_query($conn, string $sql, ?array $params = null, ?array $options
  */
 function sqlsrv_rollback($conn): void
 {
-    error_clear_last();
-    $safeResult = \sqlsrv_rollback($conn);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \sqlsrv_rollback($conn);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SqlsrvException::createFromPhpError();
+        throw SqlsrvException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

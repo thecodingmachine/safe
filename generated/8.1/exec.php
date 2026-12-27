@@ -14,10 +14,14 @@ use Safe\Exceptions\ExecException;
  */
 function exec(string $command, ?array &$output = null, ?int &$result_code = null): string
 {
-    error_clear_last();
-    $safeResult = \exec($command, $output, $result_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \exec($command, $output, $result_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -31,10 +35,14 @@ function exec(string $command, ?array &$output = null, ?int &$result_code = null
  */
 function proc_close($process): int
 {
-    error_clear_last();
-    $safeResult = \proc_close($process);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \proc_close($process);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === -1) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -47,10 +55,14 @@ function proc_close($process): int
  */
 function proc_nice(int $priority): void
 {
-    error_clear_last();
-    $safeResult = \proc_nice($priority);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \proc_nice($priority);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -68,18 +80,22 @@ function proc_nice(int $priority): void
  */
 function proc_open(string $cmd, array $descriptorspec, ?array &$pipes, ?string $cwd = null, ?array $env = null, ?array $other_options = null)
 {
-    error_clear_last();
-    if ($other_options !== null) {
-        $safeResult = \proc_open($cmd, $descriptorspec, $pipes, $cwd, $env, $other_options);
-    } elseif ($env !== null) {
-        $safeResult = \proc_open($cmd, $descriptorspec, $pipes, $cwd, $env);
-    } elseif ($cwd !== null) {
-        $safeResult = \proc_open($cmd, $descriptorspec, $pipes, $cwd);
-    } else {
-        $safeResult = \proc_open($cmd, $descriptorspec, $pipes);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($other_options !== null) {
+            $safeResult = \proc_open($cmd, $descriptorspec, $pipes, $cwd, $env, $other_options);
+        } elseif ($env !== null) {
+            $safeResult = \proc_open($cmd, $descriptorspec, $pipes, $cwd, $env);
+        } elseif ($cwd !== null) {
+            $safeResult = \proc_open($cmd, $descriptorspec, $pipes, $cwd);
+        } else {
+            $safeResult = \proc_open($cmd, $descriptorspec, $pipes);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -93,10 +109,14 @@ function proc_open(string $cmd, array $descriptorspec, ?array &$pipes, ?string $
  */
 function shell_exec(string $command): ?string
 {
-    error_clear_last();
-    $safeResult = \shell_exec($command);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \shell_exec($command);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -111,10 +131,14 @@ function shell_exec(string $command): ?string
  */
 function system(string $command, ?int &$result_code = null): string
 {
-    error_clear_last();
-    $safeResult = \system($command, $result_code);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \system($command, $result_code);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ExecException::createFromPhpError();
+        throw ExecException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

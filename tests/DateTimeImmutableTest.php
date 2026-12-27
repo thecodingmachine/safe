@@ -271,4 +271,23 @@ final class DateTimeImmutableTest extends TestCase
         $d2 = \Safe\DateTimeImmutable::createFromRegular($d->getInnerDateTime());
         $this->assertSame($d->format('Y-m-d H:i:s.u'), $d2->format('Y-m-d H:i:s.u'));
     }
+
+    public function testCreateFromFormatDoesNotReportAnUnrelatedEarlierError(): void
+    {
+        // PHPUnit's handler would keep the error out of error_get_last()
+        set_error_handler(null);
+        try {
+            @trigger_error('unrelated error', E_USER_WARNING);
+            $this->assertSame('unrelated error', error_get_last()['message'] ?? null);
+
+            \Safe\DateTimeImmutable::createFromFormat('Y', 'zz');
+            $this->fail('Expected a DatetimeException');
+        } catch (\Safe\Exceptions\DatetimeException $e) {
+            $this->assertSame('An error occurred', $e->getMessage());
+            $this->assertNotSame(__FILE__, $e->getFile());
+        } finally {
+            error_clear_last();
+            restore_error_handler();
+        }
+    }
 }

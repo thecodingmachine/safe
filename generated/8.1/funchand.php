@@ -12,13 +12,17 @@ use Safe\Exceptions\FunchandException;
  */
 function register_tick_function(callable $callback, ...$args): void
 {
-    error_clear_last();
-    if ($args !== []) {
-        $safeResult = \register_tick_function($callback, ...$args);
-    } else {
-        $safeResult = \register_tick_function($callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($args !== []) {
+            $safeResult = \register_tick_function($callback, ...$args);
+        } else {
+            $safeResult = \register_tick_function($callback);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FunchandException::createFromPhpError();
+        throw FunchandException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

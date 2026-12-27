@@ -13,10 +13,14 @@ use Safe\Exceptions\ImageException;
  */
 function getimagesize(string $filename, ?array &$image_info = null): ?array
 {
-    error_clear_last();
-    $safeResult = \getimagesize($filename, $image_info);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getimagesize($filename, $image_info);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -31,10 +35,14 @@ function getimagesize(string $filename, ?array &$image_info = null): ?array
  */
 function getimagesizefromstring(string $string, ?array &$image_info = null): ?array
 {
-    error_clear_last();
-    $safeResult = \getimagesizefromstring($string, $image_info);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getimagesizefromstring($string, $image_info);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -49,10 +57,14 @@ function getimagesizefromstring(string $string, ?array &$image_info = null): ?ar
  */
 function image_type_to_extension(int $image_type, bool $include_dot = true): string
 {
-    error_clear_last();
-    $safeResult = \image_type_to_extension($image_type, $include_dot);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \image_type_to_extension($image_type, $include_dot);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -68,14 +80,18 @@ function image_type_to_extension(int $image_type, bool $include_dot = true): str
  */
 function imageaffine(\GdImage $image, array $affine, ?array $clip = null): \GdImage
 {
-    error_clear_last();
-    if ($clip !== null) {
-        $safeResult = \imageaffine($image, $affine, $clip);
-    } else {
-        $safeResult = \imageaffine($image, $affine);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($clip !== null) {
+            $safeResult = \imageaffine($image, $affine, $clip);
+        } else {
+            $safeResult = \imageaffine($image, $affine);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -90,10 +106,14 @@ function imageaffine(\GdImage $image, array $affine, ?array $clip = null): \GdIm
  */
 function imageaffinematrixconcat(array $matrix1, array $matrix2): array
 {
-    error_clear_last();
-    $safeResult = \imageaffinematrixconcat($matrix1, $matrix2);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imageaffinematrixconcat($matrix1, $matrix2);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -108,10 +128,14 @@ function imageaffinematrixconcat(array $matrix1, array $matrix2): array
  */
 function imageaffinematrixget(int $type, $options): array
 {
-    error_clear_last();
-    $safeResult = \imageaffinematrixget($type, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imageaffinematrixget($type, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -175,18 +199,22 @@ function imagearc(\GdImage $image, int $center_x, int $center_y, int $width, int
  */
 function imageavif(\GdImage $image, $file = null, int $quality = -1, int $speed = -1): void
 {
-    error_clear_last();
-    if ($speed !== -1) {
-        $safeResult = \imageavif($image, $file, $quality, $speed);
-    } elseif ($quality !== -1) {
-        $safeResult = \imageavif($image, $file, $quality);
-    } elseif ($file !== null) {
-        $safeResult = \imageavif($image, $file);
-    } else {
-        $safeResult = \imageavif($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($speed !== -1) {
+            $safeResult = \imageavif($image, $file, $quality, $speed);
+        } elseif ($quality !== -1) {
+            $safeResult = \imageavif($image, $file, $quality);
+        } elseif ($file !== null) {
+            $safeResult = \imageavif($image, $file);
+        } else {
+            $safeResult = \imageavif($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -200,16 +228,20 @@ function imageavif(\GdImage $image, $file = null, int $quality = -1, int $speed 
  */
 function imagebmp(\GdImage $image, $file = null, bool $compressed = true): void
 {
-    error_clear_last();
-    if ($compressed !== true) {
-        $safeResult = \imagebmp($image, $file, $compressed);
-    } elseif ($file !== null) {
-        $safeResult = \imagebmp($image, $file);
-    } else {
-        $safeResult = \imagebmp($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($compressed !== true) {
+            $safeResult = \imagebmp($image, $file, $compressed);
+        } elseif ($file !== null) {
+            $safeResult = \imagebmp($image, $file);
+        } else {
+            $safeResult = \imagebmp($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -261,10 +293,14 @@ function imagecharup(\GdImage $image, int $font, int $x, int $y, string $char, i
  */
 function imagecolorallocate(\GdImage $image, int $red, int $green, int $blue): int
 {
-    error_clear_last();
-    $safeResult = \imagecolorallocate($image, $red, $green, $blue);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecolorallocate($image, $red, $green, $blue);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -282,10 +318,14 @@ function imagecolorallocate(\GdImage $image, int $red, int $green, int $blue): i
  */
 function imagecolorallocatealpha(\GdImage $image, int $red, int $green, int $blue, int $alpha): int
 {
-    error_clear_last();
-    $safeResult = \imagecolorallocatealpha($image, $red, $green, $blue, $alpha);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecolorallocatealpha($image, $red, $green, $blue, $alpha);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -301,10 +341,14 @@ function imagecolorallocatealpha(\GdImage $image, int $red, int $green, int $blu
  */
 function imagecolorat(\GdImage $image, int $x, int $y): int
 {
-    error_clear_last();
-    $safeResult = \imagecolorat($image, $x, $y);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecolorat($image, $x, $y);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -350,10 +394,14 @@ function imagecolormatch(\GdImage $image1, \GdImage $image2): bool
  */
 function imagecolorset(\GdImage $image, int $color, int $red, int $green, int $blue, int $alpha = 0): void
 {
-    error_clear_last();
-    $safeResult = \imagecolorset($image, $color, $red, $green, $blue, $alpha);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecolorset($image, $color, $red, $green, $blue, $alpha);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -382,10 +430,14 @@ function imagecolorsforindex(\GdImage $image, int $color): array
  */
 function imageconvolution(\GdImage $image, array $matrix, float $divisor, float $offset): void
 {
-    error_clear_last();
-    $safeResult = \imageconvolution($image, $matrix, $divisor, $offset);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imageconvolution($image, $matrix, $divisor, $offset);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -505,10 +557,14 @@ function imagecopyresized(\GdImage $dst_image, \GdImage $src_image, int $dst_x, 
  */
 function imagecreate(int $width, int $height): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreate($width, $height);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreate($width, $height);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -522,10 +578,14 @@ function imagecreate(int $width, int $height): \GdImage
  */
 function imagecreatefromavif(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromavif($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromavif($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -539,10 +599,14 @@ function imagecreatefromavif(string $filename): \GdImage
  */
 function imagecreatefrombmp(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefrombmp($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefrombmp($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -556,10 +620,14 @@ function imagecreatefrombmp(string $filename): \GdImage
  */
 function imagecreatefromgd(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromgd($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromgd($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -573,10 +641,14 @@ function imagecreatefromgd(string $filename): \GdImage
  */
 function imagecreatefromgd2(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromgd2($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromgd2($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -594,10 +666,14 @@ function imagecreatefromgd2(string $filename): \GdImage
  */
 function imagecreatefromgd2part(string $filename, int $x, int $y, int $width, int $height): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromgd2part($filename, $x, $y, $width, $height);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromgd2part($filename, $x, $y, $width, $height);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -611,10 +687,14 @@ function imagecreatefromgd2part(string $filename, int $x, int $y, int $width, in
  */
 function imagecreatefromgif(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromgif($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromgif($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -628,10 +708,14 @@ function imagecreatefromgif(string $filename): \GdImage
  */
 function imagecreatefromjpeg(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromjpeg($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromjpeg($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -645,10 +729,14 @@ function imagecreatefromjpeg(string $filename): \GdImage
  */
 function imagecreatefrompng(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefrompng($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefrompng($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -662,10 +750,14 @@ function imagecreatefrompng(string $filename): \GdImage
  */
 function imagecreatefromstring(string $data): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromstring($data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromstring($data);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -679,10 +771,14 @@ function imagecreatefromstring(string $data): \GdImage
  */
 function imagecreatefromtga(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromtga($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromtga($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -696,10 +792,14 @@ function imagecreatefromtga(string $filename): \GdImage
  */
 function imagecreatefromwbmp(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromwbmp($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromwbmp($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -713,10 +813,14 @@ function imagecreatefromwbmp(string $filename): \GdImage
  */
 function imagecreatefromwebp(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromwebp($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromwebp($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -730,10 +834,14 @@ function imagecreatefromwebp(string $filename): \GdImage
  */
 function imagecreatefromxbm(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromxbm($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromxbm($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -747,10 +855,14 @@ function imagecreatefromxbm(string $filename): \GdImage
  */
 function imagecreatefromxpm(string $filename): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatefromxpm($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatefromxpm($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -765,10 +877,14 @@ function imagecreatefromxpm(string $filename): \GdImage
  */
 function imagecreatetruecolor(int $width, int $height): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecreatetruecolor($width, $height);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecreatetruecolor($width, $height);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -783,10 +899,14 @@ function imagecreatetruecolor(int $width, int $height): \GdImage
  */
 function imagecrop(\GdImage $image, array $rectangle): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecrop($image, $rectangle);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecrop($image, $rectangle);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -803,10 +923,14 @@ function imagecrop(\GdImage $image, array $rectangle): \GdImage
  */
 function imagecropauto(\GdImage $image, int $mode = IMG_CROP_DEFAULT, float $threshold = 0.5, int $color = -1): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagecropauto($image, $mode, $threshold, $color);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagecropauto($image, $mode, $threshold, $color);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -960,14 +1084,18 @@ function imagefilltoborder(\GdImage $image, int $x, int $y, int $border_color, i
  */
 function imagefilter(\GdImage $image, int $filter, int ...$args): void
 {
-    error_clear_last();
-    if ($args !== []) {
-        $safeResult = \imagefilter($image, $filter, ...$args);
-    } else {
-        $safeResult = \imagefilter($image, $filter);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($args !== []) {
+            $safeResult = \imagefilter($image, $filter, ...$args);
+        } else {
+            $safeResult = \imagefilter($image, $filter);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -998,10 +1126,14 @@ function imageflip(\GdImage $image, int $mode): bool
  */
 function imageftbbox(float $size, float $angle, string $font_filename, string $string, array $options = []): array
 {
-    error_clear_last();
-    $safeResult = \imageftbbox($size, $angle, $font_filename, $string, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imageftbbox($size, $angle, $font_filename, $string, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1023,10 +1155,14 @@ function imageftbbox(float $size, float $angle, string $font_filename, string $s
  */
 function imagefttext(\GdImage $image, float $size, float $angle, int $x, int $y, int $color, string $font_filename, string $text, array $options = []): array
 {
-    error_clear_last();
-    $safeResult = \imagefttext($image, $size, $angle, $x, $y, $color, $font_filename, $text, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagefttext($image, $size, $angle, $x, $y, $color, $font_filename, $text, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1055,14 +1191,18 @@ function imagegammacorrect(\GdImage $image, float $input_gamma, float $output_ga
  */
 function imagegd(\GdImage $image, $file = null): void
 {
-    error_clear_last();
-    if ($file !== null) {
-        $safeResult = \imagegd($image, $file);
-    } else {
-        $safeResult = \imagegd($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($file !== null) {
+            $safeResult = \imagegd($image, $file);
+        } else {
+            $safeResult = \imagegd($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1077,18 +1217,22 @@ function imagegd(\GdImage $image, $file = null): void
  */
 function imagegd2(\GdImage $image, $file = null, int $chunk_size = 128, int $mode = IMG_GD2_RAW): void
 {
-    error_clear_last();
-    if ($mode !== IMG_GD2_RAW) {
-        $safeResult = \imagegd2($image, $file, $chunk_size, $mode);
-    } elseif ($chunk_size !== 128) {
-        $safeResult = \imagegd2($image, $file, $chunk_size);
-    } elseif ($file !== null) {
-        $safeResult = \imagegd2($image, $file);
-    } else {
-        $safeResult = \imagegd2($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($mode !== IMG_GD2_RAW) {
+            $safeResult = \imagegd2($image, $file, $chunk_size, $mode);
+        } elseif ($chunk_size !== 128) {
+            $safeResult = \imagegd2($image, $file, $chunk_size);
+        } elseif ($file !== null) {
+            $safeResult = \imagegd2($image, $file);
+        } else {
+            $safeResult = \imagegd2($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1101,14 +1245,18 @@ function imagegd2(\GdImage $image, $file = null, int $chunk_size = 128, int $mod
  */
 function imagegif(\GdImage $image, $file = null): void
 {
-    error_clear_last();
-    if ($file !== null) {
-        $safeResult = \imagegif($image, $file);
-    } else {
-        $safeResult = \imagegif($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($file !== null) {
+            $safeResult = \imagegif($image, $file);
+        } else {
+            $safeResult = \imagegif($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1120,10 +1268,14 @@ function imagegif(\GdImage $image, $file = null): void
  */
 function imagegrabscreen(): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagegrabscreen();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagegrabscreen();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1138,10 +1290,14 @@ function imagegrabscreen(): \GdImage
  */
 function imagegrabwindow(int $handle, bool $client_area = false): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagegrabwindow($handle, $client_area);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagegrabwindow($handle, $client_area);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1156,16 +1312,20 @@ function imagegrabwindow(int $handle, bool $client_area = false): \GdImage
  */
 function imagejpeg(\GdImage $image, $file = null, int $quality = -1): void
 {
-    error_clear_last();
-    if ($quality !== -1) {
-        $safeResult = \imagejpeg($image, $file, $quality);
-    } elseif ($file !== null) {
-        $safeResult = \imagejpeg($image, $file);
-    } else {
-        $safeResult = \imagejpeg($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($quality !== -1) {
+            $safeResult = \imagejpeg($image, $file, $quality);
+        } elseif ($file !== null) {
+            $safeResult = \imagejpeg($image, $file);
+        } else {
+            $safeResult = \imagejpeg($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1210,10 +1370,14 @@ function imageline(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $col
  */
 function imageloadfont(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \imageloadfont($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imageloadfont($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1229,18 +1393,22 @@ function imageloadfont(string $filename): int
  */
 function imagepng(\GdImage $image, $file = null, int $quality = -1, int $filters = -1): void
 {
-    error_clear_last();
-    if ($filters !== -1) {
-        $safeResult = \imagepng($image, $file, $quality, $filters);
-    } elseif ($quality !== -1) {
-        $safeResult = \imagepng($image, $file, $quality);
-    } elseif ($file !== null) {
-        $safeResult = \imagepng($image, $file);
-    } else {
-        $safeResult = \imagepng($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($filters !== -1) {
+            $safeResult = \imagepng($image, $file, $quality, $filters);
+        } elseif ($quality !== -1) {
+            $safeResult = \imagepng($image, $file, $quality);
+        } elseif ($file !== null) {
+            $safeResult = \imagepng($image, $file);
+        } else {
+            $safeResult = \imagepng($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1294,10 +1462,14 @@ function imageresolution(\GdImage $image, ?int $resolution_x = null, ?int $resol
  */
 function imagerotate(\GdImage $image, float $angle, int $background_color): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagerotate($image, $angle, $background_color);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagerotate($image, $angle, $background_color);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1328,10 +1500,14 @@ function imagesavealpha(\GdImage $image, bool $enable): bool
  */
 function imagescale(\GdImage $image, int $width, int $height = -1, int $mode = IMG_BILINEAR_FIXED): \GdImage
 {
-    error_clear_last();
-    $safeResult = \imagescale($image, $width, $height, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagescale($image, $width, $height, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1376,10 +1552,14 @@ function imagesetclip(\GdImage $image, int $x1, int $y1, int $x2, int $y2): bool
  */
 function imagesetinterpolation(\GdImage $image, int $method = IMG_BILINEAR_FIXED): void
 {
-    error_clear_last();
-    $safeResult = \imagesetinterpolation($image, $method);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagesetinterpolation($image, $method);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1408,10 +1588,14 @@ function imagesetpixel(\GdImage $image, int $x, int $y, int $color): bool
  */
 function imagesetstyle(\GdImage $image, array $style): void
 {
-    error_clear_last();
-    $safeResult = \imagesetstyle($image, $style);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagesetstyle($image, $style);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1515,10 +1699,14 @@ function imagesy(\GdImage $image): int
  */
 function imagetruecolortopalette(\GdImage $image, bool $dither, int $num_colors): void
 {
-    error_clear_last();
-    $safeResult = \imagetruecolortopalette($image, $dither, $num_colors);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagetruecolortopalette($image, $dither, $num_colors);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1535,10 +1723,14 @@ function imagetruecolortopalette(\GdImage $image, bool $dither, int $num_colors)
  */
 function imagettfbbox(float $size, float $angle, string $font_filename, string $string, array $options = []): array
 {
-    error_clear_last();
-    $safeResult = \imagettfbbox($size, $angle, $font_filename, $string, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagettfbbox($size, $angle, $font_filename, $string, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1560,10 +1752,14 @@ function imagettfbbox(float $size, float $angle, string $font_filename, string $
  */
 function imagettftext(\GdImage $image, float $size, float $angle, int $x, int $y, int $color, string $font_filename, string $text, array $options = []): array
 {
-    error_clear_last();
-    $safeResult = \imagettftext($image, $size, $angle, $x, $y, $color, $font_filename, $text, $options);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \imagettftext($image, $size, $angle, $x, $y, $color, $font_filename, $text, $options);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1578,16 +1774,20 @@ function imagettftext(\GdImage $image, float $size, float $angle, int $x, int $y
  */
 function imagewbmp(\GdImage $image, $file = null, ?int $foreground_color = null): void
 {
-    error_clear_last();
-    if ($foreground_color !== null) {
-        $safeResult = \imagewbmp($image, $file, $foreground_color);
-    } elseif ($file !== null) {
-        $safeResult = \imagewbmp($image, $file);
-    } else {
-        $safeResult = \imagewbmp($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($foreground_color !== null) {
+            $safeResult = \imagewbmp($image, $file, $foreground_color);
+        } elseif ($file !== null) {
+            $safeResult = \imagewbmp($image, $file);
+        } else {
+            $safeResult = \imagewbmp($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1601,16 +1801,20 @@ function imagewbmp(\GdImage $image, $file = null, ?int $foreground_color = null)
  */
 function imagewebp(\GdImage $image, $file = null, int $quality = -1): void
 {
-    error_clear_last();
-    if ($quality !== -1) {
-        $safeResult = \imagewebp($image, $file, $quality);
-    } elseif ($file !== null) {
-        $safeResult = \imagewebp($image, $file);
-    } else {
-        $safeResult = \imagewebp($image);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($quality !== -1) {
+            $safeResult = \imagewebp($image, $file, $quality);
+        } elseif ($file !== null) {
+            $safeResult = \imagewebp($image, $file);
+        } else {
+            $safeResult = \imagewebp($image);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1624,14 +1828,18 @@ function imagewebp(\GdImage $image, $file = null, int $quality = -1): void
  */
 function imagexbm(\GdImage $image, $filename, ?int $foreground_color = null): void
 {
-    error_clear_last();
-    if ($foreground_color !== null) {
-        $safeResult = \imagexbm($image, $filename, $foreground_color);
-    } else {
-        $safeResult = \imagexbm($image, $filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($foreground_color !== null) {
+            $safeResult = \imagexbm($image, $filename, $foreground_color);
+        } else {
+            $safeResult = \imagexbm($image, $filename);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -1646,10 +1854,14 @@ function imagexbm(\GdImage $image, $filename, ?int $foreground_color = null): vo
  */
 function iptcembed(string $iptc_data, string $filename, int $spool = 0)
 {
-    error_clear_last();
-    $safeResult = \iptcembed($iptc_data, $filename, $spool);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \iptcembed($iptc_data, $filename, $spool);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -1663,10 +1875,14 @@ function iptcembed(string $iptc_data, string $filename, int $spool = 0)
  */
 function iptcparse(string $iptc_block): array
 {
-    error_clear_last();
-    $safeResult = \iptcparse($iptc_block);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \iptcparse($iptc_block);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
+        throw ImageException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

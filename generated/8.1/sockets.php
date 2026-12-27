@@ -12,10 +12,14 @@ use Safe\Exceptions\SocketsException;
  */
 function socket_accept(\Socket $socket): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_accept($socket);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_accept($socket);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -29,10 +33,14 @@ function socket_accept(\Socket $socket): \Socket
  */
 function socket_addrinfo_bind(\AddressInfo $address): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_addrinfo_bind($address);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_addrinfo_bind($address);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -46,10 +54,14 @@ function socket_addrinfo_bind(\AddressInfo $address): \Socket
  */
 function socket_addrinfo_connect(\AddressInfo $address): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_addrinfo_connect($address);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_addrinfo_connect($address);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -65,16 +77,20 @@ function socket_addrinfo_connect(\AddressInfo $address): \Socket
  */
 function socket_addrinfo_lookup(string $host, $service = null, array $hints = []): array
 {
-    error_clear_last();
-    if ($hints !== []) {
-        $safeResult = \socket_addrinfo_lookup($host, $service, $hints);
-    } elseif ($service !== null) {
-        $safeResult = \socket_addrinfo_lookup($host, $service);
-    } else {
-        $safeResult = \socket_addrinfo_lookup($host);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($hints !== []) {
+            $safeResult = \socket_addrinfo_lookup($host, $service, $hints);
+        } elseif ($service !== null) {
+            $safeResult = \socket_addrinfo_lookup($host, $service);
+        } else {
+            $safeResult = \socket_addrinfo_lookup($host);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -89,10 +105,14 @@ function socket_addrinfo_lookup(string $host, $service = null, array $hints = []
  */
 function socket_bind(\Socket $socket, string $address, int $port = 0): void
 {
-    error_clear_last();
-    $safeResult = \socket_bind($socket, $address, $port);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_bind($socket, $address, $port);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -106,14 +126,18 @@ function socket_bind(\Socket $socket, string $address, int $port = 0): void
  */
 function socket_connect(\Socket $socket, string $address, ?int $port = null): void
 {
-    error_clear_last();
-    if ($port !== null) {
-        $safeResult = \socket_connect($socket, $address, $port);
-    } else {
-        $safeResult = \socket_connect($socket, $address);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($port !== null) {
+            $safeResult = \socket_connect($socket, $address, $port);
+        } else {
+            $safeResult = \socket_connect($socket, $address);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -127,10 +151,14 @@ function socket_connect(\Socket $socket, string $address, ?int $port = null): vo
  */
 function socket_create_listen(int $port, int $backlog = 128): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_create_listen($port, $backlog);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_create_listen($port, $backlog);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -146,10 +174,14 @@ function socket_create_listen(int $port, int $backlog = 128): \Socket
  */
 function socket_create_pair(int $domain, int $type, int $protocol, ?array &$pair): void
 {
-    error_clear_last();
-    $safeResult = \socket_create_pair($domain, $type, $protocol, $pair);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_create_pair($domain, $type, $protocol, $pair);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -164,10 +196,14 @@ function socket_create_pair(int $domain, int $type, int $protocol, ?array &$pair
  */
 function socket_create(int $domain, int $type, int $protocol): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_create($domain, $type, $protocol);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_create($domain, $type, $protocol);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -181,10 +217,14 @@ function socket_create(int $domain, int $type, int $protocol): \Socket
  */
 function socket_export_stream(\Socket $socket)
 {
-    error_clear_last();
-    $safeResult = \socket_export_stream($socket);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_export_stream($socket);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -200,10 +240,14 @@ function socket_export_stream(\Socket $socket)
  */
 function socket_get_option(\Socket $socket, int $level, int $option)
 {
-    error_clear_last();
-    $safeResult = \socket_get_option($socket, $level, $option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_get_option($socket, $level, $option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -218,10 +262,14 @@ function socket_get_option(\Socket $socket, int $level, int $option)
  */
 function socket_getpeername(\Socket $socket, ?string &$address, ?int &$port = null): void
 {
-    error_clear_last();
-    $safeResult = \socket_getpeername($socket, $address, $port);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_getpeername($socket, $address, $port);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -235,10 +283,14 @@ function socket_getpeername(\Socket $socket, ?string &$address, ?int &$port = nu
  */
 function socket_getsockname(\Socket $socket, ?string &$address, ?int &$port = null): void
 {
-    error_clear_last();
-    $safeResult = \socket_getsockname($socket, $address, $port);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_getsockname($socket, $address, $port);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -251,10 +303,14 @@ function socket_getsockname(\Socket $socket, ?string &$address, ?int &$port = nu
  */
 function socket_import_stream($stream): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_import_stream($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_import_stream($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -268,10 +324,14 @@ function socket_import_stream($stream): \Socket
  */
 function socket_listen(\Socket $socket, int $backlog = 0): void
 {
-    error_clear_last();
-    $safeResult = \socket_listen($socket, $backlog);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_listen($socket, $backlog);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -286,10 +346,14 @@ function socket_listen(\Socket $socket, int $backlog = 0): void
  */
 function socket_read(\Socket $socket, int $length, int $mode = PHP_BINARY_READ): string
 {
-    error_clear_last();
-    $safeResult = \socket_read($socket, $length, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_read($socket, $length, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -306,10 +370,14 @@ function socket_read(\Socket $socket, int $length, int $mode = PHP_BINARY_READ):
  */
 function socket_send(\Socket $socket, string $data, int $length, int $flags): int
 {
-    error_clear_last();
-    $safeResult = \socket_send($socket, $data, $length, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_send($socket, $data, $length, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -325,10 +393,14 @@ function socket_send(\Socket $socket, string $data, int $length, int $flags): in
  */
 function socket_sendmsg(\Socket $socket, array $message, int $flags = 0): int
 {
-    error_clear_last();
-    $safeResult = \socket_sendmsg($socket, $message, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_sendmsg($socket, $message, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -347,14 +419,18 @@ function socket_sendmsg(\Socket $socket, array $message, int $flags = 0): int
  */
 function socket_sendto(\Socket $socket, string $data, int $length, int $flags, string $address, ?int $port = null): int
 {
-    error_clear_last();
-    if ($port !== null) {
-        $safeResult = \socket_sendto($socket, $data, $length, $flags, $address, $port);
-    } else {
-        $safeResult = \socket_sendto($socket, $data, $length, $flags, $address);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($port !== null) {
+            $safeResult = \socket_sendto($socket, $data, $length, $flags, $address, $port);
+        } else {
+            $safeResult = \socket_sendto($socket, $data, $length, $flags, $address);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -367,10 +443,14 @@ function socket_sendto(\Socket $socket, string $data, int $length, int $flags, s
  */
 function socket_set_block(\Socket $socket): void
 {
-    error_clear_last();
-    $safeResult = \socket_set_block($socket);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_set_block($socket);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -382,10 +462,14 @@ function socket_set_block(\Socket $socket): void
  */
 function socket_set_nonblock(\Socket $socket): void
 {
-    error_clear_last();
-    $safeResult = \socket_set_nonblock($socket);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_set_nonblock($socket);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -400,10 +484,14 @@ function socket_set_nonblock(\Socket $socket): void
  */
 function socket_set_option(\Socket $socket, int $level, int $option, $value): void
 {
-    error_clear_last();
-    $safeResult = \socket_set_option($socket, $level, $option, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_set_option($socket, $level, $option, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -416,10 +504,14 @@ function socket_set_option(\Socket $socket, int $level, int $option, $value): vo
  */
 function socket_shutdown(\Socket $socket, int $mode = 2): void
 {
-    error_clear_last();
-    $safeResult = \socket_shutdown($socket, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_shutdown($socket, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -433,10 +525,14 @@ function socket_shutdown(\Socket $socket, int $mode = 2): void
  */
 function socket_wsaprotocol_info_export(\Socket $socket, int $process_id): string
 {
-    error_clear_last();
-    $safeResult = \socket_wsaprotocol_info_export($socket, $process_id);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_wsaprotocol_info_export($socket, $process_id);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -450,10 +546,14 @@ function socket_wsaprotocol_info_export(\Socket $socket, int $process_id): strin
  */
 function socket_wsaprotocol_info_import(string $info_id): \Socket
 {
-    error_clear_last();
-    $safeResult = \socket_wsaprotocol_info_import($info_id);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_wsaprotocol_info_import($info_id);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -466,9 +566,13 @@ function socket_wsaprotocol_info_import(string $info_id): \Socket
  */
 function socket_wsaprotocol_info_release(string $info_id): void
 {
-    error_clear_last();
-    $safeResult = \socket_wsaprotocol_info_release($info_id);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \socket_wsaprotocol_info_release($info_id);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SocketsException::createFromPhpError();
+        throw SocketsException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

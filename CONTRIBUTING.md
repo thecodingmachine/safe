@@ -55,8 +55,11 @@ Necessary changes / side effects:
 * Functions which have optional parameters without defaults (eg `cubrid_bind()` has
   `$bind_value_type`) are turned into functions with nullable parameters which
   default to `null`.
-* PHP's internal error marker (The thing retrieved by `error_get_last()`) will be cleared
-  each time a Safe function is called.
+* While the native function runs, Safe installs its own error handler to read the error
+  message for the exception. It hands every error on to the previously installed handler,
+  so a global handler still sees all warnings, but for every error level, whatever mask it
+  was registered with. Functions whose extension has its own error API (curl, json, openssl,
+  pcre) still clear PHP's internal error marker (`error_get_last()`) instead.
 
 ## Minimum Supported PHP Version
 

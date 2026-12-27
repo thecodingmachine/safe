@@ -11,10 +11,14 @@ use Safe\Exceptions\ApacheException;
  */
 function apache_get_version(): string
 {
-    error_clear_last();
-    $safeResult = \apache_get_version();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apache_get_version();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApacheException::createFromPhpError();
+        throw ApacheException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -29,10 +33,14 @@ function apache_get_version(): string
  */
 function apache_getenv(string $variable, bool $walk_to_top = false): string
 {
-    error_clear_last();
-    $safeResult = \apache_getenv($variable, $walk_to_top);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apache_getenv($variable, $walk_to_top);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApacheException::createFromPhpError();
+        throw ApacheException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -46,10 +54,14 @@ function apache_getenv(string $variable, bool $walk_to_top = false): string
  */
 function apache_lookup_uri(string $filename): object
 {
-    error_clear_last();
-    $safeResult = \apache_lookup_uri($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apache_lookup_uri($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApacheException::createFromPhpError();
+        throw ApacheException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -88,10 +100,14 @@ function apache_response_headers()
  */
 function apache_setenv(string $variable, string $value, bool $walk_to_top = false): void
 {
-    error_clear_last();
-    $safeResult = \apache_setenv($variable, $value, $walk_to_top);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apache_setenv($variable, $value, $walk_to_top);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApacheException::createFromPhpError();
+        throw ApacheException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -115,9 +131,13 @@ function getallheaders(): array
  */
 function virtual(string $uri): void
 {
-    error_clear_last();
-    $safeResult = \virtual($uri);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \virtual($uri);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApacheException::createFromPhpError();
+        throw ApacheException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

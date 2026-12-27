@@ -10,9 +10,13 @@ use Safe\Exceptions\LitespeedException;
  */
 function litespeed_finish_request(): void
 {
-    error_clear_last();
-    $safeResult = \litespeed_finish_request();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \litespeed_finish_request();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw LitespeedException::createFromPhpError();
+        throw LitespeedException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

@@ -12,10 +12,14 @@ use Safe\Exceptions\ApcuException;
  */
 function apcu_cache_info(bool $limited = false): array
 {
-    error_clear_last();
-    $safeResult = \apcu_cache_info($limited);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apcu_cache_info($limited);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApcuException::createFromPhpError();
+        throw ApcuException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -30,10 +34,14 @@ function apcu_cache_info(bool $limited = false): array
  */
 function apcu_cas(string $key, int $old, int $new): void
 {
-    error_clear_last();
-    $safeResult = \apcu_cas($key, $old, $new);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apcu_cas($key, $old, $new);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApcuException::createFromPhpError();
+        throw ApcuException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -49,10 +57,14 @@ function apcu_cas(string $key, int $old, int $new): void
  */
 function apcu_dec(string $key, int $step = 1, ?bool &$success = null, int $ttl = 0): int
 {
-    error_clear_last();
-    $safeResult = \apcu_dec($key, $step, $success, $ttl);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apcu_dec($key, $step, $success, $ttl);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApcuException::createFromPhpError();
+        throw ApcuException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -69,10 +81,14 @@ function apcu_dec(string $key, int $step = 1, ?bool &$success = null, int $ttl =
  */
 function apcu_inc(string $key, int $step = 1, ?bool &$success = null, int $ttl = 0): int
 {
-    error_clear_last();
-    $safeResult = \apcu_inc($key, $step, $success, $ttl);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apcu_inc($key, $step, $success, $ttl);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApcuException::createFromPhpError();
+        throw ApcuException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -86,10 +102,14 @@ function apcu_inc(string $key, int $step = 1, ?bool &$success = null, int $ttl =
  */
 function apcu_sma_info(bool $limited = false): array
 {
-    error_clear_last();
-    $safeResult = \apcu_sma_info($limited);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \apcu_sma_info($limited);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ApcuException::createFromPhpError();
+        throw ApcuException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

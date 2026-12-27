@@ -12,10 +12,14 @@ use Safe\Exceptions\SwooleException;
  */
 function swoole_async_dns_lookup(string $hostname, callable $callback): void
 {
-    error_clear_last();
-    $safeResult = \swoole_async_dns_lookup($hostname, $callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \swoole_async_dns_lookup($hostname, $callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,10 +32,14 @@ function swoole_async_dns_lookup(string $hostname, callable $callback): void
  */
 function swoole_async_readfile(string $filename, string $callback): void
 {
-    error_clear_last();
-    $safeResult = \swoole_async_readfile($filename, $callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \swoole_async_readfile($filename, $callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -46,16 +54,20 @@ function swoole_async_readfile(string $filename, string $callback): void
  */
 function swoole_async_write(string $filename, string $content, ?int $offset = null, ?callable $callback = null): void
 {
-    error_clear_last();
-    if ($callback !== null) {
-        $safeResult = \swoole_async_write($filename, $content, $offset, $callback);
-    } elseif ($offset !== null) {
-        $safeResult = \swoole_async_write($filename, $content, $offset);
-    } else {
-        $safeResult = \swoole_async_write($filename, $content);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($callback !== null) {
+            $safeResult = \swoole_async_write($filename, $content, $offset, $callback);
+        } elseif ($offset !== null) {
+            $safeResult = \swoole_async_write($filename, $content, $offset);
+        } else {
+            $safeResult = \swoole_async_write($filename, $content);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -70,16 +82,20 @@ function swoole_async_write(string $filename, string $content, ?int $offset = nu
  */
 function swoole_async_writefile(string $filename, string $content, ?callable $callback = null, int $flags = 0): void
 {
-    error_clear_last();
-    if ($flags !== 0) {
-        $safeResult = \swoole_async_writefile($filename, $content, $callback, $flags);
-    } elseif ($callback !== null) {
-        $safeResult = \swoole_async_writefile($filename, $content, $callback);
-    } else {
-        $safeResult = \swoole_async_writefile($filename, $content);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($flags !== 0) {
+            $safeResult = \swoole_async_writefile($filename, $content, $callback, $flags);
+        } elseif ($callback !== null) {
+            $safeResult = \swoole_async_writefile($filename, $content, $callback);
+        } else {
+            $safeResult = \swoole_async_writefile($filename, $content);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -91,10 +107,14 @@ function swoole_async_writefile(string $filename, string $content, ?callable $ca
  */
 function swoole_event_defer(callable $callback): void
 {
-    error_clear_last();
-    $safeResult = \swoole_event_defer($callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \swoole_event_defer($callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -106,10 +126,14 @@ function swoole_event_defer(callable $callback): void
  */
 function swoole_event_del(int $fd): void
 {
-    error_clear_last();
-    $safeResult = \swoole_event_del($fd);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \swoole_event_del($fd);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -122,9 +146,13 @@ function swoole_event_del(int $fd): void
  */
 function swoole_event_write(int $fd, string $data): void
 {
-    error_clear_last();
-    $safeResult = \swoole_event_write($fd, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \swoole_event_write($fd, $data);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SwooleException::createFromPhpError();
+        throw SwooleException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

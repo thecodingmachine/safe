@@ -11,10 +11,14 @@ use Safe\Exceptions\DirException;
  */
 function chdir(string $directory): void
 {
-    error_clear_last();
-    $safeResult = \chdir($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \chdir($directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw DirException::createFromPhpError();
+        throw DirException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -26,10 +30,14 @@ function chdir(string $directory): void
  */
 function chroot(string $directory): void
 {
-    error_clear_last();
-    $safeResult = \chroot($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \chroot($directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw DirException::createFromPhpError();
+        throw DirException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -43,14 +51,18 @@ function chroot(string $directory): void
  */
 function dir(string $directory, $context = null): \Directory
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \dir($directory, $context);
-    } else {
-        $safeResult = \dir($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \dir($directory, $context);
+        } else {
+            $safeResult = \dir($directory);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw DirException::createFromPhpError();
+        throw DirException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -63,10 +75,14 @@ function dir(string $directory, $context = null): \Directory
  */
 function getcwd(): string
 {
-    error_clear_last();
-    $safeResult = \getcwd();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getcwd();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw DirException::createFromPhpError();
+        throw DirException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -81,14 +97,18 @@ function getcwd(): string
  */
 function opendir(string $directory, $context = null)
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \opendir($directory, $context);
-    } else {
-        $safeResult = \opendir($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \opendir($directory, $context);
+        } else {
+            $safeResult = \opendir($directory);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw DirException::createFromPhpError();
+        throw DirException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -104,14 +124,18 @@ function opendir(string $directory, $context = null)
  */
 function scandir(string $directory, int $sorting_order = SCANDIR_SORT_ASCENDING, $context = null): array
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \scandir($directory, $sorting_order, $context);
-    } else {
-        $safeResult = \scandir($directory, $sorting_order);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \scandir($directory, $sorting_order, $context);
+        } else {
+            $safeResult = \scandir($directory, $sorting_order);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw DirException::createFromPhpError();
+        throw DirException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

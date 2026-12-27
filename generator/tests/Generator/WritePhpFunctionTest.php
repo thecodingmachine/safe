@@ -33,4 +33,66 @@ class WritePhpFunctionTest extends TestCase
         $funcStr = $writePhpFunction->getPhpFunctionalFunction();
         $this->assertStringContainsString('} else {', $funcStr);
     }
+
+    public function testPhpErrorIsCapturedAroundTheNativeCall(): void
+    {
+        $funcStr = $this->generate('/filesystem/functions/chmod.xml');
+
+        $this->assertStringContainsString(<<<'PHP'
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \chmod($filename, $permissions);
+    } finally {
+        $safeErrorCapture->release();
+    }
+    if ($safeResult === false) {
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
+    }
+PHP, $funcStr);
+        $this->assertStringNotContainsString('error_clear_last', $funcStr);
+    }
+
+    public function testOverloadedCallsAreAllInsideTheCapture(): void
+    {
+        $funcStr = $this->generate('/filesystem/functions/file-get-contents.xml');
+
+        $tryPos = strpos($funcStr, '    try {');
+        $finallyPos = strpos($funcStr, '} finally {');
+        $this->assertNotFalse($tryPos);
+        $this->assertNotFalse($finallyPos);
+        $this->assertSame(substr_count($funcStr, '$safeResult = \file_get_contents('), substr_count(substr($funcStr, $tryPos, $finallyPos - $tryPos), '$safeResult = \file_get_contents('));
+    }
+
+    public function testCurlHandleErrorsAreReadFromTheHandle(): void
+    {
+        $funcStr = $this->generate('/curl/functions/curl-copy-handle.xml');
+
+        $this->assertStringContainsString('CurlException::createFromPhpError($handle)', $funcStr);
+        $this->assertStringNotContainsString('ErrorCapture', $funcStr);
+    }
+
+    public function testCurlFunctionsWithoutHandleDoNotCapture(): void
+    {
+        $funcStr = $this->generate('/curl/functions/curl-init.xml');
+
+        $this->assertStringContainsString('CurlException::createFromPhpError()', $funcStr);
+        $this->assertStringNotContainsString('ErrorCapture', $funcStr);
+    }
+
+    public function testModulesWithTheirOwnErrorApiDoNotCapture(): void
+    {
+        $funcStr = $this->generate('/json/functions/json-encode.xml');
+
+        $this->assertStringContainsString('JsonException::createFromPhpError()', $funcStr);
+        $this->assertStringNotContainsString('ErrorCapture', $funcStr);
+    }
+
+    private function generate(string $docFile): string
+    {
+        $docPage = new DocPage(DocPage::referenceDir() . $docFile);
+        $xmlObject = $docPage->getMethodSynopsis();
+        $method = new Method($xmlObject[0], $docPage->loadAndResolveFile(), $docPage->getModule(), new PhpStanFunctionMapReader(), ErrorType::FALSY);
+
+        return (new WritePhpFunction($method))->getPhpFunctionalFunction();
+    }
 }

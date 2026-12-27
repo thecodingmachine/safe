@@ -13,14 +13,18 @@ use Safe\Exceptions\InfoException;
  */
 function assert_options(int $what, $value = null)
 {
-    error_clear_last();
-    if ($value !== null) {
-        $safeResult = \assert_options($what, $value);
-    } else {
-        $safeResult = \assert_options($what);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($value !== null) {
+            $safeResult = \assert_options($what, $value);
+        } else {
+            $safeResult = \assert_options($what);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -33,10 +37,14 @@ function assert_options(int $what, $value = null)
  */
 function cli_set_process_title(string $title): void
 {
-    error_clear_last();
-    $safeResult = \cli_set_process_title($title);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \cli_set_process_title($title);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -48,10 +56,14 @@ function cli_set_process_title(string $title): void
  */
 function dl(string $extension_filename): void
 {
-    error_clear_last();
-    $safeResult = \dl($extension_filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \dl($extension_filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -64,10 +76,14 @@ function dl(string $extension_filename): void
  */
 function get_cfg_var(string $option)
 {
-    error_clear_last();
-    $safeResult = \get_cfg_var($option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \get_cfg_var($option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -80,10 +96,14 @@ function get_cfg_var(string $option)
  */
 function get_include_path(): string
 {
-    error_clear_last();
-    $safeResult = \get_include_path();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \get_include_path();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -96,10 +116,14 @@ function get_include_path(): string
  */
 function getlastmod(): int
 {
-    error_clear_last();
-    $safeResult = \getlastmod();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getlastmod();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -112,10 +136,14 @@ function getlastmod(): int
  */
 function getmygid(): int
 {
-    error_clear_last();
-    $safeResult = \getmygid();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getmygid();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -128,10 +156,14 @@ function getmygid(): int
  */
 function getmyinode(): int
 {
-    error_clear_last();
-    $safeResult = \getmyinode();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getmyinode();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -144,10 +176,14 @@ function getmyinode(): int
  */
 function getmypid(): int
 {
-    error_clear_last();
-    $safeResult = \getmypid();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getmypid();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -160,10 +196,14 @@ function getmypid(): int
  */
 function getmyuid(): int
 {
-    error_clear_last();
-    $safeResult = \getmyuid();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getmyuid();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -179,10 +219,14 @@ function getmyuid(): int
  */
 function getopt(string $short_options, array $long_options = [], ?int &$rest_index = null): array
 {
-    error_clear_last();
-    $safeResult = \getopt($short_options, $long_options, $rest_index);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getopt($short_options, $long_options, $rest_index);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -196,10 +240,14 @@ function getopt(string $short_options, array $long_options = [], ?int &$rest_ind
  */
 function getrusage(int $mode = 0): array
 {
-    error_clear_last();
-    $safeResult = \getrusage($mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \getrusage($mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -213,10 +261,14 @@ function getrusage(int $mode = 0): array
  */
 function ini_get(string $option): string
 {
-    error_clear_last();
-    $safeResult = \ini_get($option);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ini_get($option);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -231,10 +283,14 @@ function ini_get(string $option): string
  */
 function ini_set(string $option, $value): string
 {
-    error_clear_last();
-    $safeResult = \ini_set($option, $value);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ini_set($option, $value);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -247,10 +303,14 @@ function ini_set(string $option, $value): string
  */
 function php_sapi_name(): string
 {
-    error_clear_last();
-    $safeResult = \php_sapi_name();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \php_sapi_name();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -263,10 +323,14 @@ function php_sapi_name(): string
  */
 function phpcredits(int $flags = CREDITS_ALL): void
 {
-    error_clear_last();
-    $safeResult = \phpcredits($flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \phpcredits($flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -278,10 +342,14 @@ function phpcredits(int $flags = CREDITS_ALL): void
  */
 function phpinfo(int $flags = INFO_ALL): void
 {
-    error_clear_last();
-    $safeResult = \phpinfo($flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \phpinfo($flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -293,10 +361,14 @@ function phpinfo(int $flags = INFO_ALL): void
  */
 function putenv(string $assignment): void
 {
-    error_clear_last();
-    $safeResult = \putenv($assignment);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \putenv($assignment);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -309,10 +381,14 @@ function putenv(string $assignment): void
  */
 function set_include_path(string $include_path): string
 {
-    error_clear_last();
-    $safeResult = \set_include_path($include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \set_include_path($include_path);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -325,9 +401,13 @@ function set_include_path(string $include_path): string
  */
 function set_time_limit(int $seconds): void
 {
-    error_clear_last();
-    $safeResult = \set_time_limit($seconds);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \set_time_limit($seconds);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InfoException::createFromPhpError();
+        throw InfoException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

@@ -11,10 +11,14 @@ use Safe\Exceptions\XmlException;
  */
 function xml_parser_free(\XMLParser $parser): void
 {
-    error_clear_last();
-    $safeResult = \xml_parser_free($parser);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_parser_free($parser);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -27,10 +31,14 @@ function xml_parser_free(\XMLParser $parser): void
  */
 function xml_set_character_data_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_character_data_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_character_data_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -43,10 +51,14 @@ function xml_set_character_data_handler(\XMLParser $parser, $handler): void
  */
 function xml_set_default_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_default_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_default_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -60,10 +72,14 @@ function xml_set_default_handler(\XMLParser $parser, $handler): void
  */
 function xml_set_element_handler(\XMLParser $parser, $start_handler, $end_handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_element_handler($parser, $start_handler, $end_handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_element_handler($parser, $start_handler, $end_handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -76,10 +92,14 @@ function xml_set_element_handler(\XMLParser $parser, $start_handler, $end_handle
  */
 function xml_set_end_namespace_decl_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_end_namespace_decl_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_end_namespace_decl_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -92,10 +112,14 @@ function xml_set_end_namespace_decl_handler(\XMLParser $parser, $handler): void
  */
 function xml_set_external_entity_ref_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_external_entity_ref_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_external_entity_ref_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -108,10 +132,14 @@ function xml_set_external_entity_ref_handler(\XMLParser $parser, $handler): void
  */
 function xml_set_notation_decl_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_notation_decl_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_notation_decl_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -124,10 +152,14 @@ function xml_set_notation_decl_handler(\XMLParser $parser, $handler): void
  */
 function xml_set_object(\XMLParser $parser, object $object): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_object($parser, $object);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_object($parser, $object);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -140,10 +172,14 @@ function xml_set_object(\XMLParser $parser, object $object): void
  */
 function xml_set_processing_instruction_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_processing_instruction_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_processing_instruction_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -156,10 +192,14 @@ function xml_set_processing_instruction_handler(\XMLParser $parser, $handler): v
  */
 function xml_set_start_namespace_decl_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_start_namespace_decl_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_start_namespace_decl_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -172,9 +212,13 @@ function xml_set_start_namespace_decl_handler(\XMLParser $parser, $handler): voi
  */
 function xml_set_unparsed_entity_decl_handler(\XMLParser $parser, $handler): void
 {
-    error_clear_last();
-    $safeResult = \xml_set_unparsed_entity_decl_handler($parser, $handler);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xml_set_unparsed_entity_decl_handler($parser, $handler);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlException::createFromPhpError();
+        throw XmlException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

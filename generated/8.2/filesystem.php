@@ -12,10 +12,14 @@ use Safe\Exceptions\FilesystemException;
  */
 function chgrp(string $filename, $group): void
 {
-    error_clear_last();
-    $safeResult = \chgrp($filename, $group);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \chgrp($filename, $group);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -28,10 +32,14 @@ function chgrp(string $filename, $group): void
  */
 function chmod(string $filename, int $permissions): void
 {
-    error_clear_last();
-    $safeResult = \chmod($filename, $permissions);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \chmod($filename, $permissions);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -44,10 +52,14 @@ function chmod(string $filename, int $permissions): void
  */
 function chown(string $filename, $user): void
 {
-    error_clear_last();
-    $safeResult = \chown($filename, $user);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \chown($filename, $user);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -61,14 +73,18 @@ function chown(string $filename, $user): void
  */
 function copy(string $from, string $to, $context = null): void
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \copy($from, $to, $context);
-    } else {
-        $safeResult = \copy($from, $to);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \copy($from, $to, $context);
+        } else {
+            $safeResult = \copy($from, $to);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -81,10 +97,14 @@ function copy(string $from, string $to, $context = null): void
  */
 function disk_free_space(string $directory): float
 {
-    error_clear_last();
-    $safeResult = \disk_free_space($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \disk_free_space($directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -98,10 +118,14 @@ function disk_free_space(string $directory): float
  */
 function disk_total_space(string $directory): float
 {
-    error_clear_last();
-    $safeResult = \disk_total_space($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \disk_total_space($directory);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -114,10 +138,14 @@ function disk_total_space(string $directory): float
  */
 function fclose($stream): void
 {
-    error_clear_last();
-    $safeResult = \fclose($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fclose($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -129,10 +157,14 @@ function fclose($stream): void
  */
 function fdatasync($stream): void
 {
-    error_clear_last();
-    $safeResult = \fdatasync($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fdatasync($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -144,10 +176,14 @@ function fdatasync($stream): void
  */
 function fflush($stream): void
 {
-    error_clear_last();
-    $safeResult = \fflush($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fflush($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -164,18 +200,22 @@ function fflush($stream): void
  */
 function file_get_contents(string $filename, bool $use_include_path = false, $context = null, int $offset = 0, ?int $length = null): string
 {
-    error_clear_last();
-    if ($length !== null) {
-        $safeResult = \file_get_contents($filename, $use_include_path, $context, $offset, $length);
-    } elseif ($offset !== 0) {
-        $safeResult = \file_get_contents($filename, $use_include_path, $context, $offset);
-    } elseif ($context !== null) {
-        $safeResult = \file_get_contents($filename, $use_include_path, $context);
-    } else {
-        $safeResult = \file_get_contents($filename, $use_include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($length !== null) {
+            $safeResult = \file_get_contents($filename, $use_include_path, $context, $offset, $length);
+        } elseif ($offset !== 0) {
+            $safeResult = \file_get_contents($filename, $use_include_path, $context, $offset);
+        } elseif ($context !== null) {
+            $safeResult = \file_get_contents($filename, $use_include_path, $context);
+        } else {
+            $safeResult = \file_get_contents($filename, $use_include_path);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -192,14 +232,18 @@ function file_get_contents(string $filename, bool $use_include_path = false, $co
  */
 function file_put_contents(string $filename, $data, int $flags = 0, $context = null): int
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \file_put_contents($filename, $data, $flags, $context);
-    } else {
-        $safeResult = \file_put_contents($filename, $data, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \file_put_contents($filename, $data, $flags, $context);
+        } else {
+            $safeResult = \file_put_contents($filename, $data, $flags);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -215,14 +259,18 @@ function file_put_contents(string $filename, $data, int $flags = 0, $context = n
  */
 function file(string $filename, int $flags = 0, $context = null): array
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \file($filename, $flags, $context);
-    } else {
-        $safeResult = \file($filename, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \file($filename, $flags, $context);
+        } else {
+            $safeResult = \file($filename, $flags);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -236,10 +284,14 @@ function file(string $filename, int $flags = 0, $context = null): array
  */
 function fileatime(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \fileatime($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fileatime($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -253,10 +305,14 @@ function fileatime(string $filename): int
  */
 function filectime(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \filectime($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \filectime($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -270,10 +326,14 @@ function filectime(string $filename): int
  */
 function fileinode(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \fileinode($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fileinode($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -287,10 +347,14 @@ function fileinode(string $filename): int
  */
 function filemtime(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \filemtime($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \filemtime($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -304,10 +368,14 @@ function filemtime(string $filename): int
  */
 function fileowner(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \fileowner($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fileowner($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -321,10 +389,14 @@ function fileowner(string $filename): int
  */
 function fileperms(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \fileperms($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fileperms($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -338,10 +410,14 @@ function fileperms(string $filename): int
  */
 function filesize(string $filename): int
 {
-    error_clear_last();
-    $safeResult = \filesize($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \filesize($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -355,10 +431,14 @@ function filesize(string $filename): int
  */
 function filetype(string $filename): string
 {
-    error_clear_last();
-    $safeResult = \filetype($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \filetype($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -373,10 +453,14 @@ function filetype(string $filename): string
  */
 function flock($stream, int $operation, ?int &$would_block = null): void
 {
-    error_clear_last();
-    $safeResult = \flock($stream, $operation, $would_block);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \flock($stream, $operation, $would_block);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -392,14 +476,18 @@ function flock($stream, int $operation, ?int &$would_block = null): void
  */
 function fopen(string $filename, string $mode, bool $use_include_path = false, $context = null)
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \fopen($filename, $mode, $use_include_path, $context);
-    } else {
-        $safeResult = \fopen($filename, $mode, $use_include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \fopen($filename, $mode, $use_include_path, $context);
+        } else {
+            $safeResult = \fopen($filename, $mode, $use_include_path);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -414,10 +502,14 @@ function fopen(string $filename, string $mode, bool $use_include_path = false, $
  */
 function fread($stream, int $length): string
 {
-    error_clear_last();
-    $safeResult = \fread($stream, $length);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fread($stream, $length);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -431,10 +523,14 @@ function fread($stream, int $length): string
  */
 function fstat($stream): array
 {
-    error_clear_last();
-    $safeResult = \fstat($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fstat($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -447,10 +543,14 @@ function fstat($stream): array
  */
 function fsync($stream): void
 {
-    error_clear_last();
-    $safeResult = \fsync($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \fsync($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -463,10 +563,14 @@ function fsync($stream): void
  */
 function ftell($stream): int
 {
-    error_clear_last();
-    $safeResult = \ftell($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ftell($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -480,10 +584,14 @@ function ftell($stream): int
  */
 function ftruncate($stream, int $size): void
 {
-    error_clear_last();
-    $safeResult = \ftruncate($stream, $size);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \ftruncate($stream, $size);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -498,14 +606,18 @@ function ftruncate($stream, int $size): void
  */
 function fwrite($stream, string $data, ?int $length = null): int
 {
-    error_clear_last();
-    if ($length !== null) {
-        $safeResult = \fwrite($stream, $data, $length);
-    } else {
-        $safeResult = \fwrite($stream, $data);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($length !== null) {
+            $safeResult = \fwrite($stream, $data, $length);
+        } else {
+            $safeResult = \fwrite($stream, $data);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -520,10 +632,14 @@ function fwrite($stream, string $data, ?int $length = null): int
  */
 function glob(string $pattern, int $flags = 0): array
 {
-    error_clear_last();
-    $safeResult = \glob($pattern, $flags);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \glob($pattern, $flags);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -537,10 +653,14 @@ function glob(string $pattern, int $flags = 0): array
  */
 function lchgrp(string $filename, $group): void
 {
-    error_clear_last();
-    $safeResult = \lchgrp($filename, $group);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \lchgrp($filename, $group);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -553,10 +673,14 @@ function lchgrp(string $filename, $group): void
  */
 function lchown(string $filename, $user): void
 {
-    error_clear_last();
-    $safeResult = \lchown($filename, $user);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \lchown($filename, $user);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -569,10 +693,14 @@ function lchown(string $filename, $user): void
  */
 function link(string $target, string $link): void
 {
-    error_clear_last();
-    $safeResult = \link($target, $link);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \link($target, $link);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -585,10 +713,14 @@ function link(string $target, string $link): void
  */
 function lstat(string $filename): array
 {
-    error_clear_last();
-    $safeResult = \lstat($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \lstat($filename);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -604,14 +736,18 @@ function lstat(string $filename): array
  */
 function mkdir(string $directory, int $permissions = 0777, bool $recursive = false, $context = null): void
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \mkdir($directory, $permissions, $recursive, $context);
-    } else {
-        $safeResult = \mkdir($directory, $permissions, $recursive);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \mkdir($directory, $permissions, $recursive, $context);
+        } else {
+            $safeResult = \mkdir($directory, $permissions, $recursive);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -626,10 +762,14 @@ function mkdir(string $directory, int $permissions = 0777, bool $recursive = fal
  */
 function parse_ini_file(string $filename, bool $process_sections = false, int $scanner_mode = INI_SCANNER_NORMAL): array
 {
-    error_clear_last();
-    $safeResult = \parse_ini_file($filename, $process_sections, $scanner_mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \parse_ini_file($filename, $process_sections, $scanner_mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -645,10 +785,14 @@ function parse_ini_file(string $filename, bool $process_sections = false, int $s
  */
 function parse_ini_string(string $ini_string, bool $process_sections = false, int $scanner_mode = INI_SCANNER_NORMAL): array
 {
-    error_clear_last();
-    $safeResult = \parse_ini_string($ini_string, $process_sections, $scanner_mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \parse_ini_string($ini_string, $process_sections, $scanner_mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -662,10 +806,14 @@ function parse_ini_string(string $ini_string, bool $process_sections = false, in
  */
 function pclose($handle): int
 {
-    error_clear_last();
-    $safeResult = \pclose($handle);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \pclose($handle);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === -1) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -680,10 +828,14 @@ function pclose($handle): int
  */
 function popen(string $command, string $mode)
 {
-    error_clear_last();
-    $safeResult = \popen($command, $mode);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \popen($command, $mode);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -699,14 +851,18 @@ function popen(string $command, string $mode)
  */
 function readfile(string $filename, bool $use_include_path = false, $context = null): int
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \readfile($filename, $use_include_path, $context);
-    } else {
-        $safeResult = \readfile($filename, $use_include_path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \readfile($filename, $use_include_path, $context);
+        } else {
+            $safeResult = \readfile($filename, $use_include_path);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -720,10 +876,14 @@ function readfile(string $filename, bool $use_include_path = false, $context = n
  */
 function readlink(string $path): string
 {
-    error_clear_last();
-    $safeResult = \readlink($path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \readlink($path);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -737,10 +897,14 @@ function readlink(string $path): string
  */
 function realpath(string $path): string
 {
-    error_clear_last();
-    $safeResult = \realpath($path);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \realpath($path);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -755,14 +919,18 @@ function realpath(string $path): string
  */
 function rename(string $from, string $to, $context = null): void
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \rename($from, $to, $context);
-    } else {
-        $safeResult = \rename($from, $to);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \rename($from, $to, $context);
+        } else {
+            $safeResult = \rename($from, $to);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -774,10 +942,14 @@ function rename(string $from, string $to, $context = null): void
  */
 function rewind($stream): void
 {
-    error_clear_last();
-    $safeResult = \rewind($stream);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \rewind($stream);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -790,14 +962,18 @@ function rewind($stream): void
  */
 function rmdir(string $directory, $context = null): void
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \rmdir($directory, $context);
-    } else {
-        $safeResult = \rmdir($directory);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \rmdir($directory, $context);
+        } else {
+            $safeResult = \rmdir($directory);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -810,10 +986,14 @@ function rmdir(string $directory, $context = null): void
  */
 function symlink(string $target, string $link): void
 {
-    error_clear_last();
-    $safeResult = \symlink($target, $link);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \symlink($target, $link);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -827,10 +1007,14 @@ function symlink(string $target, string $link): void
  */
 function tempnam(string $directory, string $prefix): string
 {
-    error_clear_last();
-    $safeResult = \tempnam($directory, $prefix);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \tempnam($directory, $prefix);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -843,10 +1027,14 @@ function tempnam(string $directory, string $prefix): string
  */
 function tmpfile()
 {
-    error_clear_last();
-    $safeResult = \tmpfile();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \tmpfile();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -861,16 +1049,20 @@ function tmpfile()
  */
 function touch(string $filename, ?int $mtime = null, ?int $atime = null): void
 {
-    error_clear_last();
-    if ($atime !== null) {
-        $safeResult = \touch($filename, $mtime, $atime);
-    } elseif ($mtime !== null) {
-        $safeResult = \touch($filename, $mtime);
-    } else {
-        $safeResult = \touch($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($atime !== null) {
+            $safeResult = \touch($filename, $mtime, $atime);
+        } elseif ($mtime !== null) {
+            $safeResult = \touch($filename, $mtime);
+        } else {
+            $safeResult = \touch($filename);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -883,13 +1075,17 @@ function touch(string $filename, ?int $mtime = null, ?int $atime = null): void
  */
 function unlink(string $filename, $context = null): void
 {
-    error_clear_last();
-    if ($context !== null) {
-        $safeResult = \unlink($filename, $context);
-    } else {
-        $safeResult = \unlink($filename);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($context !== null) {
+            $safeResult = \unlink($filename, $context);
+        } else {
+            $safeResult = \unlink($filename);
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw FilesystemException::createFromPhpError();
+        throw FilesystemException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

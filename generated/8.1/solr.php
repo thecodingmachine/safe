@@ -11,10 +11,14 @@ use Safe\Exceptions\SolrException;
  */
 function solr_get_version(): string
 {
-    error_clear_last();
-    $safeResult = \solr_get_version();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \solr_get_version();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SolrException::createFromPhpError();
+        throw SolrException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

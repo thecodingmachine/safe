@@ -11,10 +11,14 @@ use Safe\Exceptions\MysqliException;
  */
 function mysqli_get_client_stats(): array
 {
-    error_clear_last();
-    $safeResult = \mysqli_get_client_stats();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \mysqli_get_client_stats();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw MysqliException::createFromPhpError();
+        throw MysqliException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }

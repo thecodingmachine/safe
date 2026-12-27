@@ -12,10 +12,14 @@ use Safe\Exceptions\ArrayException;
  */
 function array_all(array $array, callable $callback): void
 {
-    error_clear_last();
-    $safeResult = \array_all($array, $callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \array_all($array, $callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw ArrayException::createFromPhpError();
+        throw ArrayException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 

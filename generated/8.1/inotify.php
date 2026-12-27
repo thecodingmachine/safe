@@ -11,10 +11,14 @@ use Safe\Exceptions\InotifyException;
  */
 function inotify_init()
 {
-    error_clear_last();
-    $safeResult = \inotify_init();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \inotify_init();
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InotifyException::createFromPhpError();
+        throw InotifyException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -28,9 +32,13 @@ function inotify_init()
  */
 function inotify_rm_watch($inotify_instance, int $watch_descriptor): void
 {
-    error_clear_last();
-    $safeResult = \inotify_rm_watch($inotify_instance, $watch_descriptor);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \inotify_rm_watch($inotify_instance, $watch_descriptor);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw InotifyException::createFromPhpError();
+        throw InotifyException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

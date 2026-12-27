@@ -12,9 +12,13 @@ use Safe\Exceptions\XmlrpcException;
  */
 function xmlrpc_set_type(&$value, string $type): void
 {
-    error_clear_last();
-    $safeResult = \xmlrpc_set_type($value, $type);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \xmlrpc_set_type($value, $type);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw XmlrpcException::createFromPhpError();
+        throw XmlrpcException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

@@ -13,10 +13,14 @@ use Safe\Exceptions\SplException;
  */
 function class_implements($object_or_class, bool $autoload = true): array
 {
-    error_clear_last();
-    $safeResult = \class_implements($object_or_class, $autoload);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \class_implements($object_or_class, $autoload);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SplException::createFromPhpError();
+        throw SplException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -31,10 +35,14 @@ function class_implements($object_or_class, bool $autoload = true): array
  */
 function class_parents($object_or_class, bool $autoload = true): array
 {
-    error_clear_last();
-    $safeResult = \class_parents($object_or_class, $autoload);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \class_parents($object_or_class, $autoload);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SplException::createFromPhpError();
+        throw SplException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -49,10 +57,14 @@ function class_parents($object_or_class, bool $autoload = true): array
  */
 function class_uses($object_or_class, bool $autoload = true): array
 {
-    error_clear_last();
-    $safeResult = \class_uses($object_or_class, $autoload);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \class_uses($object_or_class, $autoload);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SplException::createFromPhpError();
+        throw SplException::createFromPhpError($safeErrorCapture->lastError());
     }
     return $safeResult;
 }
@@ -67,18 +79,22 @@ function class_uses($object_or_class, bool $autoload = true): array
  */
 function spl_autoload_register(?callable $callback = null, bool $throw = true, bool $prepend = false): void
 {
-    error_clear_last();
-    if ($prepend !== false) {
-        $safeResult = \spl_autoload_register($callback, $throw, $prepend);
-    } elseif ($throw !== true) {
-        $safeResult = \spl_autoload_register($callback, $throw);
-    } elseif ($callback !== null) {
-        $safeResult = \spl_autoload_register($callback);
-    } else {
-        $safeResult = \spl_autoload_register();
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        if ($prepend !== false) {
+            $safeResult = \spl_autoload_register($callback, $throw, $prepend);
+        } elseif ($throw !== true) {
+            $safeResult = \spl_autoload_register($callback, $throw);
+        } elseif ($callback !== null) {
+            $safeResult = \spl_autoload_register($callback);
+        } else {
+            $safeResult = \spl_autoload_register();
+        }
+    } finally {
+        $safeErrorCapture->release();
     }
     if ($safeResult === false) {
-        throw SplException::createFromPhpError();
+        throw SplException::createFromPhpError($safeErrorCapture->lastError());
     }
 }
 
@@ -90,9 +106,13 @@ function spl_autoload_register(?callable $callback = null, bool $throw = true, b
  */
 function spl_autoload_unregister($callback): void
 {
-    error_clear_last();
-    $safeResult = \spl_autoload_unregister($callback);
+    $safeErrorCapture = new \Safe\Internal\ErrorCapture();
+    try {
+        $safeResult = \spl_autoload_unregister($callback);
+    } finally {
+        $safeErrorCapture->release();
+    }
     if ($safeResult === false) {
-        throw SplException::createFromPhpError();
+        throw SplException::createFromPhpError($safeErrorCapture->lastError());
     }
 }

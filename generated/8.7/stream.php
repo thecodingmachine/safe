@@ -195,16 +195,14 @@ function stream_get_line($stream, int $length, string $ending = ""): string
 
 /**
  * @param resource $stream
- * @throws StreamException
+ * @return bool
  *
  */
-function stream_isatty($stream): void
+function stream_isatty($stream): bool
 {
     error_clear_last();
     $safeResult = \stream_isatty($stream);
-    if ($safeResult === false) {
-        throw StreamException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 

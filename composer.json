@@ -103,6 +103,12 @@
         "php-parallel-lint/php-parallel-lint": "^1.4"
     },
     "scripts": {
+        "check": [
+            "@lint",
+            "@cs-check",
+            "@phpstan",
+            "@test"
+        ],
         "lint": "parallel-lint lib/ tests/",
         "test": "phpunit",
         "phpstan": "phpstan analyse",

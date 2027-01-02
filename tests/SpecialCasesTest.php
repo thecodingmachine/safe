@@ -41,6 +41,32 @@ class SpecialCasesTest extends TestCase
         \fclose($handle);
     }
 
+    public function testOpenSslEncryptAcceptsPhpParameterNames(): void
+    {
+        $data = 'test';
+        $cipherAlgo = 'aes-256-cbc';
+        $passphrase = pack('H*', 'a2e8ccd0e7985cc0b6213a55815a1034afc252980e970ca90e5202689f9473b0');
+        $iv = pack('H*', '123ce954203b7caaaa9da67f59839456');
+
+        // PHP 8 renamed $method to $cipher_algo and $key to $passphrase, so the
+        // names have to match for a call with named arguments to work.
+        $expected = \openssl_encrypt(
+            data: $data,
+            cipher_algo: $cipherAlgo,
+            passphrase: $passphrase,
+            options: \OPENSSL_RAW_DATA,
+            iv: $iv
+        );
+
+        $this->assertSame($expected, \Safe\openssl_encrypt(
+            data: $data,
+            cipher_algo: $cipherAlgo,
+            passphrase: $passphrase,
+            options: \OPENSSL_RAW_DATA,
+            iv: $iv
+        ));
+    }
+
     public function testUnserialize(): void
     {
         $data = new stdClass();

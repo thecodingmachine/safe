@@ -157,8 +157,8 @@ function preg_replace($pattern, $replacement, $subject, int $limit = -1, ?int &$
  * or base64 encoded string
  *
  * @param string $data The plaintext message data to be encrypted.
- * @param string $method The cipher method. For a list of available cipher methods, use openssl_get_cipher_methods.
- * @param string $key The key.
+ * @param string $cipher_algo The cipher method. For a list of available cipher methods, use openssl_get_cipher_methods.
+ * @param string $passphrase The key.
  * @param int $options options is a bitwise disjunction of the flags
  * OPENSSL_RAW_DATA and
  * OPENSSL_ZERO_PADDING.
@@ -170,14 +170,14 @@ function preg_replace($pattern, $replacement, $subject, int $limit = -1, ?int &$
  * @throws OpensslException
  *
  */
-function openssl_encrypt(string $data, string $method, string $key, int $options = 0, string $iv = "", ?string &$tag = "", string $aad = "", int $tag_length = 16): string
+function openssl_encrypt(string $data, string $cipher_algo, string $passphrase, int $options = 0, string $iv = "", ?string &$tag = "", string $aad = "", int $tag_length = 16): string
 {
     error_clear_last();
     // The $tag parameter is handled in a weird way by openssl_encrypt. It cannot be provided unless encoding is AEAD
     if (func_num_args() <= 5) {
-        $result = \openssl_encrypt($data, $method, $key, $options, $iv);
+        $result = \openssl_encrypt($data, $cipher_algo, $passphrase, $options, $iv);
     } else {
-        $result = \openssl_encrypt($data, $method, $key, $options, $iv, $tag, $aad, $tag_length);
+        $result = \openssl_encrypt($data, $cipher_algo, $passphrase, $options, $iv, $tag, $aad, $tag_length);
     }
     if ($result === false) {
         throw OpensslException::createFromPhpError();
